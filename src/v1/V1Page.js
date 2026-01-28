@@ -221,13 +221,6 @@ const V1Page = () => {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = isResumeOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isResumeOpen]);
-
   const handleResumeOpen = () => {
     setIsResumeOpen(true);
     setIsResumeLoading(true);
