@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import "../static/styles/common/navBar.css";
 import "../static/styles/desktop_styles.css";
 import Logo from "../static/icons/logo.png";
-import { withBasePath, withV1BasePath, SITE_VERSION } from "./siteMeta";
+import { withBasePath, withV1BasePath } from "./siteMeta";
 
 const Navbar = ({ handleContactClick }) => {
   return (

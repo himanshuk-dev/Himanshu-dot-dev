@@ -38,7 +38,7 @@ const Work = () => {
                     />
                   )}
                 </div>
-                <img src={project.image} alt={project.title} />
+                <img src={project.image} alt={project.imageAlt || project.title} />
               </div>
             </Link>
           ))}

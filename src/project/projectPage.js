@@ -1,3 +1,5 @@
+import ProjectEvidence from "./ProjectEvidence";
+import ProjectMetadata from "./ProjectMetadata";
 import React, { useEffect, useRef } from "react";
 import ProjectHeader from "./projectHeader";
 import List from "./list";
@@ -44,6 +46,7 @@ const ProjectPage = ({ projectData }) => {
 
   return (
     <div className="ProjectPage">
+      <ProjectMetadata project={projectData} />
       <ProjectHeader
         projectName={projectName}
         backgroundColor={backgroundColor}
@@ -58,6 +61,8 @@ const ProjectPage = ({ projectData }) => {
         handleButtonClick={handleButtonClick}
         badge={projectData.badge}
       />
+
+      <ProjectEvidence project={projectData} />
 
       <div ref={devProcessRef} className="section Development-process">
         <Title />

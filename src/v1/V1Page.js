@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import profileImage from "../static/images/himanshu.jpg";
 import Projects from "../homepage/projects";
 import ProjectData from "../project/projectData";
-import { withBasePath } from "../common/siteMeta";
 import V1Nav from "./V1Nav";
 import useTiltHover from "./useTiltHover";
 import ResumeModal from "./ResumeModal";
@@ -16,6 +15,7 @@ import "./v1.css";
 import { Box } from "@mui/material";
 
 const featuredProjectKeys = [
+  "ctxsplice",
   "beyondsnack",
   "elitekitchenfinds",
   "pathos",
@@ -43,6 +43,9 @@ const storyTldr = [
 ];
 
 const featuredCaseStudyMeta = {
+  ctxsplice: {
+    impact: ["252 selected conversations migrated and verified across 15 folders.", "Local processing, branch preservation and independent integrity audits."],
+  },
   beyondsnack: {
     impact: [
       "Launched full-stack e-commerce brand with Stripe checkout.",

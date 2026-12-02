@@ -1,3 +1,4 @@
+import CtxSpliceData from "../project/projectData/ctxspliceData";
 import jobFindr from "../static/projects/Job-findr.webp";
 import currencyConverter from "../static/projects/CurrencyConvertor.webp";
 import jeopardy from "../static/projects/Jeopardy.webp";
@@ -10,6 +11,16 @@ import craftMyCardImage from "../static/projects/craftmycard.png";
 import beyondSnackImage from "../static/projects/BeyondSnack.webp"; 
 
 const Projects = [
+  {
+    id: "ctxsplice",
+    title: "CtxSplice | AI Conversation Portability",
+    linkData: "ctxsplice",
+    description: CtxSpliceData.description,
+    image: CtxSpliceData.backgroundImage,
+    imageAlt: CtxSpliceData.imageAlt,
+    backgroundColor: CtxSpliceData.backgroundColor,
+    ctaLabel: "Explore Project",
+  },
   {
     id: 0,
     title: "Beyond Snack | Healthy Snacking E-commerce",

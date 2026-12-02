@@ -1,3 +1,5 @@
+import ProjectEvidence from "../project/ProjectEvidence";
+import ProjectMetadata from "../project/ProjectMetadata";
 import React, { useEffect } from "react";
 import { Box, Button, Container, Typography } from "@mui/material";
 import V1Nav from "./V1Nav";
@@ -34,8 +36,8 @@ const V1ProjectPage = ({ projectData }) => {
   } = projectData;
 
   const links = [
-    { label: "Live Site", href: liveLink },
-    { label: "GitHub", href: github },
+    { label: projectData.liveLinkLabel || "Live Site", href: liveLink },
+    { label: projectData.githubLabel || "GitHub", href: github },
     { label: "API", href: API },
   ].filter((link) => link.href);
 
@@ -48,6 +50,7 @@ const V1ProjectPage = ({ projectData }) => {
 
   return (
     <Box className="v1-page v1-project-page">
+      <ProjectMetadata project={projectData} />
       <V1Nav />
       <Box component="header" className="v1-project-hero">
         <Box className="v1-project-hero-content">
@@ -60,7 +63,7 @@ const V1ProjectPage = ({ projectData }) => {
           </Typography>
           {badge && (
             <Box className="v1-project-badge">
-              <Box component="img" src={badge} alt="Project badge" />
+              <Box component="img" src={badge} alt={`${projectName} logo or badge`} />
             </Box>
           )}
           <Box className="v1-project-meta">
@@ -122,11 +125,13 @@ const V1ProjectPage = ({ projectData }) => {
             </Box>
           ) : (
             backgroundImage && (
-              <Box component="img" src={backgroundImage} alt={projectName} />
+              <Box component="img" src={backgroundImage} alt={projectData.imageAlt || projectName} />
             )
           )}
         </Box>
       </Box>
+
+      <ProjectEvidence project={projectData} />
 
       <Box component="section" className="v1-project-section">
         <Container className="v1-section-inner" disableGutters maxWidth={false}>

@@ -1,3 +1,4 @@
+import CtxSpliceData from "./projectData/ctxspliceData";
 import JobFindrData from "./projectData/jobFindrData";
 import RemplrData from "./projectData/remplrData";
 import RemplrVegData from "./projectData/remplrVegData";
@@ -9,6 +10,7 @@ import CraftMyCardData from "./projectData/CraftMyCardData";
 import BeyondSnackData from './projectData/BeyondSnackData'
 
 const ProjectData = {
+  ctxsplice: CtxSpliceData,
   remplr: RemplrData,
   "Job-Findr": JobFindrData,
   "remplr-veg": RemplrVegData,

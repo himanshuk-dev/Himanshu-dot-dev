@@ -24,7 +24,7 @@ const WorkSection = ({ featuredProjects }) => {
               <Box className="v1-work-copy">
                 <Box className="v1-work-header">
                   <Box className="v1-work-thumb">
-                    <Box component="img" src={project.image} alt={project.title} />
+                    <Box component="img" src={project.image} alt={project.imageAlt || project.title} />
                     <Typography component="h3">{project.title}</Typography>
                   </Box>
                 </Box>
@@ -61,7 +61,7 @@ const WorkSection = ({ featuredProjects }) => {
                 </Box>
               </Box>
               <Typography className="v1-card-cta" component="span">
-                Click to view project details →
+                {project.ctaLabel || "Click to view project details"} →
               </Typography>
             </Card>
           ))}

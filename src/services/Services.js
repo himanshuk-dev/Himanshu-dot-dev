@@ -40,10 +40,11 @@ const Services = () => (
         a discovery call with me!
       </p>
       <iframe
+        title="Book a discovery call with Himanshu"
         src="https://calendly.com/bookwithhimanshu/discovery-call-with-himanshu"
         width="100%"
         height="900"
-        frameborder="0"
+        frameBorder="0"
         scrolling="no"
       ></iframe>
     </div>
