@@ -39,3 +39,25 @@ test('existing case studies still render without CtxSplice evidence', () => {
   expect(screen.getByRole('heading', { level: 1, name: /CraftMyCard/ })).toBeInTheDocument();
   expect(screen.queryByRole('region', { name: /CtxSplice architecture/ })).not.toBeInTheDocument();
 });
+
+test('HomeAI is featured and opens the dedicated showcase links with bounded claims', () => {
+  render(<App />);
+  const featured = screen.getByRole('link', { name: /View HomeAI.*project details/i });
+  expect(featured).toHaveAttribute('href', '/v1/projects/homeai');
+  fireEvent.click(featured);
+  expect(screen.getByRole('heading', { level: 1, name: 'HomeAI' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Explore HomeAI Showcase' })).toHaveAttribute('href', 'https://homeai.himanshu.dev');
+  expect(screen.getByRole('link', { name: 'Showcase Source' })).toHaveAttribute('href', 'https://github.com/himanshuk-dev/homeai');
+  expect(screen.getByText(/including one documented lossy conversation/)).toBeInTheDocument();
+  expect(screen.getByText(/Scoped retrieval, cross-chat memory, approved agents and NAS storage remain planned/)).toBeInTheDocument();
+  expect(screen.queryByRole('region', { name: /HomeAI architecture and validation/ })).not.toBeInTheDocument();
+  expect(document.title).toMatch(/^HomeAI \| Engineering Case Study/);
+});
+
+test('HomeAI is available through the legacy project listing and route', () => {
+  window.history.replaceState({}, '', '/v0/projects');
+  render(<App />);
+  fireEvent.click(screen.getByRole('link', { name: /HomeAI.*Private Household AI Ecosystem/ }));
+  expect(screen.getByRole('heading', { level: 1, name: 'HomeAI' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /Live Link/ })).toHaveAttribute('href', 'https://homeai.himanshu.dev');
+});

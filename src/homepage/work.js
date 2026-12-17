@@ -18,7 +18,7 @@ const Work = () => {
         </div>
         <div className="projects-container">
           {Projects.map((project) => (
-            <Link to={withBasePath(`/projects/${project.linkData}`)} key={project.id}>
+            <Link to={withBasePath(`/projects/${project.linkData}`)} key={project.linkData}>
               <div
                 className="project"
                 style={{ backgroundColor: project.backgroundColor }}

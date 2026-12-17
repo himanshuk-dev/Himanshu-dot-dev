@@ -1,3 +1,4 @@
+import HomeAIData from "../project/projectData/homeaiData";
 import CtxSpliceData from "../project/projectData/ctxspliceData";
 import jobFindr from "../static/projects/Job-findr.webp";
 import currencyConverter from "../static/projects/CurrencyConvertor.webp";
@@ -11,6 +12,16 @@ import craftMyCardImage from "../static/projects/craftmycard.png";
 import beyondSnackImage from "../static/projects/BeyondSnack.webp"; 
 
 const Projects = [
+  {
+    id: "homeai",
+    title: "HomeAI | Private Household AI Ecosystem",
+    linkData: "homeai",
+    description: HomeAIData.description,
+    image: HomeAIData.backgroundImage,
+    imageAlt: HomeAIData.imageAlt,
+    backgroundColor: HomeAIData.backgroundColor,
+    ctaLabel: "Explore Case Study",
+  },
   {
     id: "ctxsplice",
     title: "CtxSplice | AI Conversation Portability",

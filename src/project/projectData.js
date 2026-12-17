@@ -1,3 +1,4 @@
+import HomeAIData from "./projectData/homeaiData";
 import CtxSpliceData from "./projectData/ctxspliceData";
 import JobFindrData from "./projectData/jobFindrData";
 import RemplrData from "./projectData/remplrData";
@@ -10,6 +11,7 @@ import CraftMyCardData from "./projectData/CraftMyCardData";
 import BeyondSnackData from './projectData/BeyondSnackData'
 
 const ProjectData = {
+  homeai: HomeAIData,
   ctxsplice: CtxSpliceData,
   remplr: RemplrData,
   "Job-Findr": JobFindrData,

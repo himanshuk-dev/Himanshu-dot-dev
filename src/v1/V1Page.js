@@ -15,6 +15,7 @@ import "./v1.css";
 import { Box } from "@mui/material";
 
 const featuredProjectKeys = [
+  "homeai",
   "ctxsplice",
   "beyondsnack",
   "elitekitchenfinds",
@@ -43,6 +44,12 @@ const storyTldr = [
 ];
 
 const featuredCaseStudyMeta = {
+  homeai: {
+    impact: [
+      "Integrated local AI, smart home and notes across isolated Proxmox guests.",
+      "Recovered and verified 252 selected chats across 15 folders, with one documented lossy conversation.",
+    ],
+  },
   ctxsplice: {
     impact: ["252 selected conversations migrated and verified across 15 folders.", "Local processing, branch preservation and independent integrity audits."],
   },

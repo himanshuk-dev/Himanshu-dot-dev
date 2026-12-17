@@ -5,7 +5,7 @@ import { useLocation } from "react-router-dom";
 const ProjectMetadata = ({ project }) => {
   const { pathname } = useLocation();
   useEffect(() => {
-    if (!project.pipeline) return undefined;
+    if (!project.pipeline && !project.enableMetadata) return undefined;
     const title = document.title;
     const undo = [];
     const set = (selector, attribute, value) => {
