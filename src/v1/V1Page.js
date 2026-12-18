@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import profileImage from "../static/images/himanshu.jpg";
 import Projects from "../homepage/projects";
 import ProjectData from "../project/projectData";
@@ -190,25 +190,6 @@ const V1Page = () => {
       ],
     },
   ];
-
-  useEffect(() => {
-    const elements = document.querySelectorAll(".v1-reveal");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
 
   const handleResumeOpen = () => {
     setIsResumeOpen(true);

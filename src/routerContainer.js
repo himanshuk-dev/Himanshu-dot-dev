@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useRef, useEffect } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -24,6 +24,11 @@ import V1ProjectPageContainer from "./v1/V1ProjectPageContainer";
 
 const RouteShell = ({ footerRef, handleContactClick }) => {
   const location = useLocation();
+  useEffect(() => {
+    if (!location.hash) return;
+    const target = document.getElementById(location.hash.slice(1));
+    target?.scrollIntoView({ behavior: "auto", block: "start" });
+  }, [location.pathname, location.hash]);
   const isV1 = location.pathname.startsWith(SITE_V1_BASE_PATH);
 
   return (

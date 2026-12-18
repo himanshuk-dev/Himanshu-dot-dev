@@ -20,3 +20,15 @@ checks, consolidate superseded CSS, centralize approved professional content,
 verify employment claims and resume currency, then implement the assistant as a
 separate server-backed feature. The homepage must remain useful independently of it.
 No deployment or publication is included in this iteration.
+
+## Navigation and case-study refinement
+
+Section navigation now uses actual route/hash links, including when returning from
+case studies. Shared route handling scrolls to the requested section. Case studies
+have a main landmark and skip link. Theme selection follows system preference when
+no valid preference is saved, and remains usable if local storage is unavailable.
+Unused intersection-observer reveal logic has been removed. Case-study surfaces
+now follow the same restrained styling as the homepage.
+
+Six deterministic tests pass. Browser review remains blocked because the computer
+browser host is unavailable; no visual or WCAG conformance claim is made.

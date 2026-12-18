@@ -51,7 +51,9 @@ const V1ProjectPage = ({ projectData }) => {
   return (
     <Box className="v1-page v1-project-page">
       <ProjectMetadata project={projectData} />
+      <a className="engineering-skip" href="#case-study-main">Skip to case study</a>
       <V1Nav />
+      <main id="case-study-main">
       <Box component="header" className="v1-project-hero">
         <Box className="v1-project-hero-content">
           <Typography className="v1-eyebrow" component="p">
@@ -214,6 +216,7 @@ const V1ProjectPage = ({ projectData }) => {
           </Container>
         </Box>
       )}
+      </main>
     </Box>
   );
 };

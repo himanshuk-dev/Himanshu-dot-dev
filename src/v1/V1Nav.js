@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { withBasePath, withV1BasePath } from "../common/siteMeta";
 import "./v1.css";
 import "./engineering.css";
@@ -17,12 +17,13 @@ const V1_SECTIONS = [
 const V1Nav = () => {
   const [theme, setTheme] = useState("light");
   const location = useLocation();
-  const navigate = useNavigate();
   const isV1Home = location.pathname === "/v1";
 
   useEffect(() => {
-    const stored = window.localStorage.getItem("v1-theme");
-    const initial = stored || "light";
+    let stored;
+    try { stored = window.localStorage.getItem("v1-theme"); } catch {}
+    const initial = ["light", "dark"].includes(stored) ? stored :
+      (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     setTheme(initial);
     document.documentElement.setAttribute("data-theme", initial);
   }, []);
@@ -31,19 +32,7 @@ const V1Nav = () => {
     const next = theme === "dark" ? "light" : "dark";
     setTheme(next);
     document.documentElement.setAttribute("data-theme", next);
-    window.localStorage.setItem("v1-theme", next);
-  };
-
-  const handleSectionClick = (sectionId) => {
-    if (isV1Home) {
-      const target = document.getElementById(sectionId);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-      return;
-    }
-
-    navigate(`/v1#${sectionId}`);
+    try { window.localStorage.setItem("v1-theme", next); } catch {}
   };
 
   return (
@@ -69,7 +58,8 @@ const V1Nav = () => {
           <Button
             key={section.id}
             className="v1-nav-link"
-            onClick={() => handleSectionClick(section.id)}
+            component={Link}
+            to={`${isV1Home ? "" : "/v1"}#${section.id}`}
             disableElevation
             disableRipple
             sx={{
@@ -108,7 +98,8 @@ const V1Nav = () => {
         </ButtonBase>
         <Button
           className="v1-button primary"
-          onClick={() => handleSectionClick("v1-contact")}
+          component={Link}
+          to="/v1#v1-contact"
           disableElevation
           disableRipple
         >

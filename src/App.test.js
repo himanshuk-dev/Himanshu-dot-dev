@@ -61,3 +61,11 @@ test('HomeAI is available through the legacy project listing and route', () => {
   expect(screen.getByRole('heading', { level: 1, name: 'HomeAI' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /Live Link/ })).toHaveAttribute('href', 'https://homeai.himanshu.dev');
 });
+
+test('engineering navigation exposes real section links and an accessible main landmark', () => {
+  render(<App />);
+  expect(screen.getByRole('main')).toHaveAttribute('id', 'portfolio-main');
+  expect(screen.getByRole('link', { name: 'Expertise' })).toHaveAttribute('href', '/v1#v1-skills');
+  expect(screen.getByRole('heading', { name: 'Engineering across the stack.' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#portfolio-main');
+});

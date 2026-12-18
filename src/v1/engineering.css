@@ -53,3 +53,11 @@
 @media(max-width:900px) { .v1-nav { flex-wrap:wrap; } .v1-nav-links { display:flex; order:3; width:100%; overflow-x:auto; padding:8px 0; gap:20px; } .v1-nav-actions { margin-left:auto; } .v1-hero { padding:48px 0; gap:24px; } .v1-hero-portrait { max-width:240px; } }
 @media(max-width:600px) { .v1-hero { grid-template-columns:1fr; } .v1-hero-portrait { display:none; } .v1-work-grid,.engineering-competencies { grid-template-columns:1fr; } .v1-section { padding:48px 6vw; } .v1-work-card.MuiCard-root { padding:20px; } .v1-nav-actions > .v1-button { display:none; } .v1-work-thumb img { height:180px; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .v1-page *, .v1-page *::before, .v1-page *::after { animation:none !important; transition:none !important; } }
+.v1-page [id] { scroll-margin-top:160px; }
+.v1-project-page .v1-project-hero { max-width:1440px; margin:auto; }
+.v1-project-page .v1-project-section { max-width:1440px; margin:auto; }
+.v1-project-page :is(.v1-project-step,.v1-project-challenge,.v1-project-learning,.v1-project-notes,.v1-project-image) { border-radius:4px; box-shadow:none; }
+.v1-project-page :is(.v1-project-hero-media img,.v1-project-video iframe) { border-radius:4px; box-shadow:none; }
+.v1-project-page img { max-width:100%; }
+.v1-page .v1-stats:empty { display:none; margin:0; }
+@media(max-width:600px) { .v1-nav { position:relative; } .v1-page [id] { scroll-margin-top:24px; } }
