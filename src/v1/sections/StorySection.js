@@ -5,7 +5,7 @@ const StorySection = ({ storyBeats, storyTldr }) => {
   return (
     <Box component="section" className="v1-section v1-story v1-reveal" id="v1-story">
       <Container className="v1-section-inner" disableGutters maxWidth={false}>
-        <Typography component="h2">Story</Typography>
+        <Typography component="h2">Background & approach</Typography>
         <Box className="v1-story-grid">
           {storyBeats.map((beat, index) => (
             <Typography component="p" key={index}>
@@ -15,7 +15,7 @@ const StorySection = ({ storyBeats, storyTldr }) => {
         </Box>
         <Box className="v1-tldr">
           <Typography className="v1-label" component="span">
-            TL;DR
+            At a glance
           </Typography>
           <Stack
             className="v1-tldr-pills"

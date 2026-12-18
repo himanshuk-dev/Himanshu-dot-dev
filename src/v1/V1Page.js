@@ -3,15 +3,16 @@ import profileImage from "../static/images/himanshu.jpg";
 import Projects from "../homepage/projects";
 import ProjectData from "../project/projectData";
 import V1Nav from "./V1Nav";
-import useTiltHover from "./useTiltHover";
+import CompetenciesSection from "./sections/CompetenciesSection";
 import ResumeModal from "./ResumeModal";
 import HeroSection from "./sections/HeroSection";
 import StorySection from "./sections/StorySection";
 import CredibilitySection from "./sections/CredibilitySection";
 import WorkSection from "./sections/WorkSection";
-import ProofSection from "./sections/ProofSection";
+
 import ContactSection from "./sections/ContactSection";
 import "./v1.css";
+import "./engineering.css";
 import { Box } from "@mui/material";
 
 const featuredProjectKeys = [
@@ -24,17 +25,13 @@ const featuredProjectKeys = [
   "remplr-veg",
 ];
 const storyBeats = [
-  "Vancouver-based front-end and full-stack engineer with an IT leadership background.",
+  "Vancouver-based software engineer with a background spanning application development and IT operations.",
   "Started self-learning in July 2021 and completed LinkedIn Learning in November 2021 to build web fundamentals.",
   "Completed the 1-year Full Stack Software Engineering program at Springboard to transition into software engineering.",
   "I turn ambiguous ideas into shippable products with strong UX and clear architecture, focused on reliability and collaboration.",
 ];
 
-const credibilityStats = [
-  { label: "Frontend Experience", value: "3+ years" },
-  { label: "Full-stack Experience", value: "2+ years" },
-  { label: "Focus Areas", value: "E-commerce + AI" },
-];
+const credibilityStats = [];
 
 const storyTldr = [
   "Frontend + full-stack engineer",
@@ -85,26 +82,8 @@ const featuredCaseStudyMeta = {
   },
 };
 
-const proofPoints = [
-  {
-    title: "Springboard Hackathon Winner",
-    detail:
-      "Co-led an award-winning AI platform selected out of hundreds of ideas.",
-  },
-  {
-    title: "Beyond Snack Launch",
-    detail:
-      "Built and launched a full-stack e-commerce brand with Stripe and AWS.",
-  },
-  {
-    title: "Client-first Delivery",
-    detail:
-      "Shipped multiple production apps across retail, AI, and service brands.",
-  },
-];
-
 const V1Page = () => {
-  useTiltHover();
+
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isResumeLoading, setIsResumeLoading] = useState(false);
   const resumeUrl =
@@ -242,16 +221,19 @@ const V1Page = () => {
 
   return (
     <Box className="v1-page">
+      <a className="engineering-skip" href="#portfolio-main">Skip to content</a>
       <V1Nav />
+      <main id="portfolio-main">
       <HeroSection profileImage={profileImage} onResumeOpen={handleResumeOpen} />
-      <StorySection storyBeats={storyBeats} storyTldr={storyTldr} />
+      <WorkSection featuredProjects={featuredProjects} />
+      <CompetenciesSection />
       <CredibilitySection
         credibilityStats={credibilityStats}
         timelineHighlights={timelineHighlights}
       />
-      <WorkSection featuredProjects={featuredProjects} />
-      <ProofSection proofPoints={proofPoints} />
+      <StorySection storyBeats={storyBeats} storyTldr={storyTldr} />
       <ContactSection />
+      </main>
       <ResumeModal
         isOpen={isResumeOpen}
         isLoading={isResumeLoading}

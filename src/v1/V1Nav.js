@@ -2,14 +2,15 @@ import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { withBasePath, withV1BasePath } from "../common/siteMeta";
 import "./v1.css";
+import "./engineering.css";
 import Logo from "../static/icons/logo.png";
 import { Box, Button, ButtonBase, Link as MuiLink, Typography } from "@mui/material";
 
 const V1_SECTIONS = [
-  { id: "v1-story", label: "Story" },
-  { id: "v1-timeline", label: "Credibility" },
   { id: "v1-work", label: "Work" },
-  { id: "v1-proof", label: "Proof" },
+  { id: "v1-skills", label: "Expertise" },
+  { id: "v1-timeline", label: "Experience" },
+  { id: "v1-story", label: "About" },
   { id: "v1-contact", label: "Contact" },
 ];
 
@@ -52,7 +53,7 @@ const V1Nav = () => {
           component={Link}
           to={withV1BasePath("/")}
           underline="none"
-          aria-label="Go to V1 home"
+          aria-label="Himanshu Kumar home"
           sx={{ display: "inline-flex", alignItems: "center" }}
         >
           <Box

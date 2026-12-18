@@ -7,9 +7,9 @@ const WorkSection = ({ featuredProjects }) => {
   return (
     <Box component="section" className="v1-section v1-work v1-reveal" id="v1-work">
       <Container className="v1-section-inner" disableGutters maxWidth={false}>
-        <Typography component="h2">Featured Work</Typography>
+        <Typography component="h2">Selected engineering work</Typography>
         <Typography className="v1-section-lead" component="p">
-          A few deep-dive case studies focused on impact, role, and stack.
+          Explore the problems, architecture and trade-offs behind the work.
         </Typography>
         <Box className="v1-work-grid">
           {featuredProjects.map((project) => (
@@ -24,7 +24,7 @@ const WorkSection = ({ featuredProjects }) => {
               <Box className="v1-work-copy">
                 <Box className="v1-work-header">
                   <Box className="v1-work-thumb">
-                    <Box component="img" src={project.image} alt={project.imageAlt || project.title} />
+                    <Box component="img" loading="lazy" src={project.image} alt={project.imageAlt || project.title} />
                     <Typography component="h3">{project.title}</Typography>
                   </Box>
                 </Box>

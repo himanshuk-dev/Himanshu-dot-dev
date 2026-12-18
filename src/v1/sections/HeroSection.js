@@ -6,12 +6,12 @@ const HeroSection = ({ profileImage, onResumeOpen }) => {
     <Box component="header" className="v1-hero v1-reveal" id="v1-hero">
       <Box className="v1-hero-content">
         <Typography className="v1-eyebrow" component="p">
-          Product-minded engineer
+          Software engineering · Vancouver, Canada
         </Typography>
-        <Typography component="h1">Himanshu Kumar</Typography>
+        <Typography className="engineering-name" component="p">Himanshu Kumar</Typography>
+        <Typography component="h1">Intelligent systems.<br />Reliable applications.<br /><span>Better developer experiences.</span></Typography>
         <Typography className="v1-subtitle" component="p">
-          I design and build full-stack experiences that feel effortless and
-          ship fast.
+          I build full-stack applications and AI-enabled systems, bringing together software development, infrastructure and a background in IT operations.
         </Typography>
         <Stack className="v1-hero-actions" direction="row" sx={{ flexWrap: "wrap" }}>
           <Box className="v1-cta-group">
@@ -25,7 +25,7 @@ const HeroSection = ({ profileImage, onResumeOpen }) => {
               View case studies
             </Button>
             <Typography className="v1-cta-detail" component="span">
-              5 featured projects
+              Software · Applied AI · Infrastructure
             </Typography>
           </Box>
           <Box className="v1-cta-group">
@@ -39,7 +39,7 @@ const HeroSection = ({ profileImage, onResumeOpen }) => {
               Contact me
             </Button>
             <Typography className="v1-cta-detail" component="span">
-              Reply in 24–48 hours
+              Let’s talk engineering
             </Typography>
           </Box>
           <Box className="v1-cta-group">

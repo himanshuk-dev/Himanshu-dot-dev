@@ -1,0 +1,55 @@
+/* Engineering portfolio direction. Shared by the homepage and case studies. */
+:root { --v1-ink:#192923; --v1-cream:#f5f6f2; --v1-surface:#fff; --v1-surface-strong:#fff; --v1-surface-alt:#ebeee7; --v1-border:#ccd4ca; --v1-sage:#305c45; --v1-gold:#305c45; --v1-font-serif:var(--v1-font-sans); }
+[data-theme="dark"] { --v1-ink:#e5ece5; --v1-cream:#101b16; --v1-surface:#17241d; --v1-surface-strong:#17241d; --v1-surface-alt:#203128; --v1-border:#405447; --v1-sage:#afd5b6; --v1-gold:#afd5b6; }
+.v1-page, [data-theme="dark"] .v1-page { background:var(--v1-cream); }
+.v1-page::before,.v1-page::after { display:none; }
+.v1-page h1,.v1-page h2,.v1-page h3 { font-family:var(--v1-font-sans); letter-spacing:-.045em; }
+.v1-page h2 { font-size:clamp(2rem,4vw,3.5rem); line-height:1.15; }
+.v1-page h3 { font-size:1.35rem; line-height:1.35; }
+.v1-page p,.v1-page li { line-height:1.75; }
+.v1-nav,[data-theme="dark"] .v1-nav { background:var(--v1-cream); border-bottom:1px solid var(--v1-border); padding:12px 6vw; backdrop-filter:none; gap:24px; }
+.v1-nav-left img { width:48px; height:48px; }
+.v1-nav-links { gap:24px; }
+.v1-nav-link.MuiButton-root { color:var(--v1-ink); font-size:.9rem; }
+.v1-link-pill { display:none; }
+.v1-hero { width:min(1280px,88%); padding:90px 0; grid-template-columns:minmax(0,1.7fr) minmax(180px,.6fr); gap:5vw; }
+.v1-hero h1 { font-size:clamp(2.5rem,4.6vw,5rem); line-height:1.09; margin:20px 0 24px; font-weight:600; }
+.v1-hero h1 span { color:var(--v1-sage); }
+.v1-eyebrow { text-transform:uppercase; font-size:.72rem; letter-spacing:.14em; font-weight:700; }
+.engineering-name { font-size:1.15rem; margin-top:28px !important; }
+.v1-subtitle { max-width:620px; font-size:1.05rem; }
+.v1-hero-portrait { padding:0; background:none; border:0; box-shadow:none; transform:none; }
+.v1-hero-portrait img { width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:2px; filter:grayscale(1); box-shadow:none; }
+.v1-button.MuiButton-root { border-radius:3px; transform:none; box-shadow:none; text-transform:none; padding:12px 20px; }
+.v1-button.primary.MuiButton-root { background:var(--v1-ink); color:var(--v1-cream); }
+.v1-button.ghost.MuiButton-root { color:var(--v1-ink); border:1px solid var(--v1-border); }
+.v1-cta-detail { display:none; }
+.v1-section { padding:72px 6vw; border-top:1px solid var(--v1-border); }
+.v1-section-inner { max-width:1280px; margin:auto; }
+.v1-work-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.v1-work-card.MuiCard-root { background:var(--v1-surface); color:var(--v1-ink); border:1px solid var(--v1-border); border-radius:4px; box-shadow:none; padding:28px; transform:none; }
+.v1-work-card:hover { border-color:var(--v1-sage); }
+.v1-work-thumb { display:flex; flex-direction:column; align-items:stretch; gap:20px; }
+.v1-work-thumb img { width:100%; height:220px; object-fit:cover; border-radius:2px; }
+.v1-work-meta { grid-template-columns:1fr; }
+.v1-card-cta { margin-top:24px; color:var(--v1-sage); }
+.engineering-competencies { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 48px; margin-top:32px; }
+.engineering-competencies article { padding:28px 0; border-top:1px solid var(--v1-border); }
+.engineering-index { font-family:monospace; color:var(--v1-sage); }
+.engineering-competencies a,.engineering-leadership a { color:var(--v1-sage); text-underline-offset:5px; }
+.engineering-leadership { margin-top:24px; padding:28px; background:var(--v1-surface-alt); border-left:3px solid var(--v1-sage); }
+.v1-timeline { display:grid; gap:0; }
+.v1-timeline-card.MuiCard-root { border:0; border-top:1px solid var(--v1-border); border-radius:0; box-shadow:none; background:transparent; color:var(--v1-ink); padding:32px 0; }
+.v1-timeline-card-inner { transform:none; }
+.v1-stats:empty { display:none; }
+.v1-contact { background:var(--v1-surface-alt); }
+.v1-reveal { opacity:1; transform:none; transition:none; }
+.v1-page :is(a,button):focus-visible { outline:3px solid var(--v1-sage); outline-offset:5px; }
+.engineering-skip { position:absolute; top:0; left:20px; transform:translateY(-150%); z-index:100; padding:12px; background:var(--v1-ink); color:var(--v1-cream); }
+.engineering-skip:focus { transform:translateY(0); }
+.v1-project-hero { padding-top:64px; }
+.v1-project-hero h1 { font-size:clamp(3rem,7vw,6rem); }
+.v1-project-section { border-top:1px solid var(--v1-border); }
+@media(max-width:900px) { .v1-nav { flex-wrap:wrap; } .v1-nav-links { display:flex; order:3; width:100%; overflow-x:auto; padding:8px 0; gap:20px; } .v1-nav-actions { margin-left:auto; } .v1-hero { padding:48px 0; gap:24px; } .v1-hero-portrait { max-width:240px; } }
+@media(max-width:600px) { .v1-hero { grid-template-columns:1fr; } .v1-hero-portrait { display:none; } .v1-work-grid,.engineering-competencies { grid-template-columns:1fr; } .v1-section { padding:48px 6vw; } .v1-work-card.MuiCard-root { padding:20px; } .v1-nav-actions > .v1-button { display:none; } .v1-work-thumb img { height:180px; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .v1-page *, .v1-page *::before, .v1-page *::after { animation:none !important; transition:none !important; } }
