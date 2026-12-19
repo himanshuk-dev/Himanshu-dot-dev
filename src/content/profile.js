@@ -17,7 +17,7 @@ export const profile = {
 };
 
 export const competencies = [
-  { id: 'software', title: 'Software engineering', description: 'Applications built around clear boundaries, useful interfaces and maintainable APIs.', skills: ['React', 'Python', 'Flask', 'PostgreSQL', 'REST APIs'], project: 'remplr-veg', evidence: 'Remplr Vegetarian' },
+  { id: 'software', title: 'Software engineering', description: 'Applications built around clear boundaries, useful interfaces and maintainable APIs.', skills: ['React', 'Node.js', 'Express', 'PostgreSQL', 'REST APIs'], project: 'remplr', evidence: 'Remplr 2.0' },
   { id: 'ai', title: 'Applied AI', description: 'Connecting AI capabilities to practical applications, with explicit privacy and operational boundaries.', skills: ['Local inference', 'Ollama', 'Open WebUI', 'AI integration'], project: 'homeai', evidence: 'HomeAI' },
   { id: 'platform', title: 'Platform & infrastructure', description: 'Self-hosted services, isolated workloads and an honest account of reliability trade-offs.', skills: ['Proxmox', 'Linux', 'Docker', 'Virtual machines', 'Containers'], project: 'homeai', evidence: 'HomeAI architecture' },
   { id: 'devex', title: 'Developer experience', description: 'Tools that make complex workflows easier to inspect, recover and repeat.', skills: ['Python CLI', 'Diagnostics', 'Resumable workflows', 'Automated testing'], project: 'ctxsplice', evidence: 'CtxSplice' },

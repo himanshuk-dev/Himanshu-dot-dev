@@ -1,3 +1,4 @@
+import DemoVideo from "../project/DemoVideo";
 import ProjectEvidence from "../project/ProjectEvidence";
 import ProjectMetadata from "../project/ProjectMetadata";
 import React, { useEffect } from "react";
@@ -115,16 +116,7 @@ const V1ProjectPage = ({ projectData }) => {
         </Box>
         <Box className="v1-project-hero-media">
           {demoVideo ? (
-            <Box className="v1-project-video">
-              <Box
-                component="iframe"
-                src={demoVideo}
-                title={`${projectName} demo`}
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
-            </Box>
+            <DemoVideo src={demoVideo} title={`${projectName} demo`} />
           ) : (
             backgroundImage && (
               <Box component="img" src={backgroundImage} alt={projectData.imageAlt || projectName} />

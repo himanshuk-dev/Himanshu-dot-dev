@@ -1,3 +1,4 @@
+import DemoVideo from "./DemoVideo";
 import "../static/styles/project/projectHeader.css";
 import Links from "./links";
 import Title from "../common/title";
@@ -47,18 +48,7 @@ const ProjectHeader = ({
           </div>
           <div className="ProjectHeader-items-demo">
             {demoVideo && (
-              <div>
-                <iframe
-                  width="560"
-                  height="315"
-                  src={demoVideo}
-                  title="YouTube video player"
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  autoPlay
-                ></iframe>
-              </div>
+              <DemoVideo src={demoVideo} title={`${projectName} demo`} />
             )}
             <Links github={github} liveLink={liveLink} API={API} />
           </div>
