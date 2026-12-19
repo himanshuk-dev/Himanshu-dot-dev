@@ -41,3 +41,10 @@ overlays/positioned project titles. These are visual checks, not a full accessib
 Existing homepage editorial content now lives in `src/content/portfolio.js`; project
 records remain in their existing modules. This is an incremental extraction, not yet
 a validated or approved assistant knowledge base. Six regression tests pass.
+
+## Project discovery
+
+Project filters now group the selected work by full-stack, applied AI, infrastructure
+and developer tools. Buttons expose their selected state and announce result counts.
+Case studies include a return link to selected work and no longer run tilt handlers.
+Nine regression tests pass, including filtering and restoring the project selection.

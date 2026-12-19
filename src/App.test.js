@@ -69,3 +69,13 @@ test('engineering navigation exposes real section links and an accessible main l
   expect(screen.getByRole('heading', { name: 'Engineering across the stack.' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#portfolio-main');
 });
+
+test('project filters show relevant evidence and can restore the full selection', () => {
+  render(<App />);
+  fireEvent.click(screen.getByRole('button', { name: 'Infrastructure', exact: true }));
+  expect(screen.getByRole('link', { name: /View HomeAI.*project details/i })).toBeInTheDocument();
+  expect(screen.queryByRole('link', { name: /View CtxSplice.*project details/i })).not.toBeInTheDocument();
+  expect(screen.getByRole('status')).toHaveTextContent('1 case study');
+  fireEvent.click(screen.getByRole('button', { name: 'All work', exact: true }));
+  expect(screen.getByRole('link', { name: /View CtxSplice.*project details/i })).toBeInTheDocument();
+});

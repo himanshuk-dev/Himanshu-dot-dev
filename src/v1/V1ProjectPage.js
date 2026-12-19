@@ -3,11 +3,10 @@ import ProjectMetadata from "../project/ProjectMetadata";
 import React, { useEffect } from "react";
 import { Box, Button, Container, Typography } from "@mui/material";
 import V1Nav from "./V1Nav";
-import useTiltHover from "./useTiltHover";
+import { Link } from "react-router-dom";
 import "./v1Project.css";
 
 const V1ProjectPage = ({ projectData }) => {
-  useTiltHover();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -54,6 +53,7 @@ const V1ProjectPage = ({ projectData }) => {
       <a className="engineering-skip" href="#case-study-main">Skip to case study</a>
       <V1Nav />
       <main id="case-study-main">
+      <div className="engineering-case-back"><Link to="/v1#v1-work">← All engineering work</Link></div>
       <Box component="header" className="v1-project-hero">
         <Box className="v1-project-hero-content">
           <Typography className="v1-eyebrow" component="p">
@@ -137,7 +137,7 @@ const V1ProjectPage = ({ projectData }) => {
 
       <Box component="section" className="v1-project-section">
         <Container className="v1-section-inner" disableGutters maxWidth={false}>
-          <Typography component="h2">Development Process</Typography>
+          <Typography component="h2">Engineering approach</Typography>
           {processImages.length > 0 && (
             <Box className="v1-project-gallery">
               {processImages.map((item) => (
@@ -192,7 +192,7 @@ const V1ProjectPage = ({ projectData }) => {
       {learnings && (
         <Box component="section" className="v1-project-section">
           <Container className="v1-section-inner" disableGutters maxWidth={false}>
-            <Typography component="h2">What I Learned</Typography>
+            <Typography component="h2">Lessons learned</Typography>
             <Box className="v1-project-learnings">
               {learnings.map((item) => (
                 <Box className="v1-project-learning" key={item.header || item.text}>

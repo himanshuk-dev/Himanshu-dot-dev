@@ -154,3 +154,13 @@ export const timelineHighlights = [
       ],
     },
   ];
+
+export const projectTracks = {
+  homeai: ['Applied AI', 'Infrastructure'],
+  ctxsplice: ['Developer tools', 'Applied AI'],
+  beyondsnack: ['Full-stack'],
+  elitekitchenfinds: ['Full-stack'],
+  pathos: ['Applied AI', 'Full-stack'],
+  remplr: ['Full-stack'],
+  'remplr-veg': ['Full-stack'],
+};

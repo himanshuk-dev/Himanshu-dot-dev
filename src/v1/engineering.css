@@ -80,3 +80,9 @@
 }
 .engineering-skill-list { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:20px 0; }
 .engineering-skill-list li { padding:3px 10px; border:1px solid var(--v1-border); border-radius:3px; font-size:.8rem; }
+.engineering-filters { display:flex; flex-wrap:wrap; gap:8px; margin-top:28px; }
+.engineering-filters button { padding:10px 16px; font:inherit; font-size:.85rem; border:1px solid var(--v1-border); background:transparent; color:var(--v1-ink); border-radius:3px; cursor:pointer; }
+.engineering-filters button[aria-pressed="true"] { background:var(--v1-ink); color:var(--v1-cream); }
+.engineering-results { font-size:.8rem; color:var(--v1-sage); }
+.engineering-case-back { max-width:1280px; margin:32px auto 0; padding:0 6vw; }
+.engineering-case-back a { color:var(--v1-sage); text-underline-offset:5px; }
