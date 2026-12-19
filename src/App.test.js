@@ -79,3 +79,14 @@ test('project filters show relevant evidence and can restore the full selection'
   fireEvent.click(screen.getByRole('button', { name: 'All work', exact: true }));
   expect(screen.getByRole('link', { name: /View CtxSplice.*project details/i })).toBeInTheDocument();
 });
+
+test('Remplr case study includes section navigation and project-specific metadata', () => {
+  window.history.replaceState({}, '', '/v1/projects/remplr');
+  render(<App />);
+  expect(document.title).toMatch(/^Remplr.*Engineering Case Study/);
+  const navigation = screen.getByRole('navigation', { name: 'Case study sections' });
+  expect(within(navigation).getByRole('link', { name: 'Engineering approach' })).toHaveAttribute('href', '#case-approach');
+  expect(document.getElementById('case-approach')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /Play Remplr.*demo/ })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /Watch demo on YouTube/ })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=8b2YMKrCO0w');
+});

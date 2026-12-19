@@ -48,3 +48,12 @@ Project filters now group the selected work by full-stack, applied AI, infrastru
 and developer tools. Buttons expose their selected state and announce result counts.
 Case studies include a return link to selected work and no longer run tilt handlers.
 Nine regression tests pass, including filtering and restoring the project selection.
+
+## Demo playback and case-study reading
+
+A shared click-to-load YouTube embed now serves both versions of project pages,
+with a direct watch link. Remplr playback was exercised in Chrome: advancing time
+and pause controls were observed. Project headings are sized to fit the hero.
+Case studies now link to their available engineering, challenge and lesson sections.
+Client-side metadata applies to every project. Social crawlers that do not execute
+JavaScript still require a later static rendering solution. Ten tests pass.

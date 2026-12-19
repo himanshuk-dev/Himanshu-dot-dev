@@ -48,6 +48,11 @@ const V1ProjectPage = ({ projectData }) => {
     { label: "Component Design", src: componentStructure },
   ].filter((item) => item.src);
 
+  const sections = [
+    { id: 'case-approach', label: 'Engineering approach' },
+    ...(keyChallenges?.length ? [{ id: 'case-challenges', label: 'Challenges' }] : []),
+    ...(learnings?.length ? [{ id: 'case-lessons', label: 'Lessons learned' }] : []),
+  ];
   return (
     <Box className="v1-page v1-project-page">
       <ProjectMetadata project={projectData} />
@@ -125,9 +130,12 @@ const V1ProjectPage = ({ projectData }) => {
         </Box>
       </Box>
 
+      <nav className="engineering-case-nav" aria-label="Case study sections">
+        {sections.map(section => <a key={section.id} href={`#${section.id}`}>{section.label}</a>)}
+      </nav>
       <ProjectEvidence project={projectData} />
 
-      <Box component="section" className="v1-project-section">
+      <Box component="section" className="v1-project-section" id="case-approach">
         <Container className="v1-section-inner" disableGutters maxWidth={false}>
           <Typography component="h2">Engineering approach</Typography>
           {processImages.length > 0 && (
@@ -161,7 +169,7 @@ const V1ProjectPage = ({ projectData }) => {
       </Box>
 
       {keyChallenges && (
-        <Box component="section" className="v1-project-section">
+        <Box component="section" className="v1-project-section" id="case-challenges">
           <Container className="v1-section-inner" disableGutters maxWidth={false}>
             <Typography component="h2">Key Challenges</Typography>
             <Box className="v1-project-challenges">
@@ -182,7 +190,7 @@ const V1ProjectPage = ({ projectData }) => {
       )}
 
       {learnings && (
-        <Box component="section" className="v1-project-section">
+        <Box component="section" className="v1-project-section" id="case-lessons">
           <Container className="v1-section-inner" disableGutters maxWidth={false}>
             <Typography component="h2">Lessons learned</Typography>
             <Box className="v1-project-learnings">

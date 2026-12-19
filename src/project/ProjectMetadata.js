@@ -5,7 +5,6 @@ import { useLocation } from "react-router-dom";
 const ProjectMetadata = ({ project }) => {
   const { pathname } = useLocation();
   useEffect(() => {
-    if (!project.pipeline && !project.enableMetadata) return undefined;
     const title = document.title;
     const undo = [];
     const set = (selector, attribute, value) => {
@@ -17,7 +16,7 @@ const ProjectMetadata = ({ project }) => {
     };
     const projectTitle = `${project.projectName} | Engineering Case Study | Himanshu Kumar`;
     const url = `https://himanshu.dev${pathname}`;
-    const image = new URL(project.backgroundImage, window.location.origin).href;
+    const image = new URL(project.backgroundImage, "https://himanshu.dev").href;
     document.title = projectTitle;
     set('meta[name="description"]', 'content', project.description);
     ['og:title', 'twitter:title'].forEach(key => set(`meta[${key.startsWith('og:') ? 'property' : 'name'}="${key}"]`, 'content', projectTitle));
