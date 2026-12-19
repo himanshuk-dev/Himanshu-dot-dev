@@ -61,3 +61,20 @@
 .v1-project-page img { max-width:100%; }
 .v1-page .v1-stats:empty { display:none; margin:0; }
 @media(max-width:600px) { .v1-nav { position:relative; } .v1-page [id] { scroll-margin-top:24px; } }
+/* Keep project titles in document flow rather than over screenshots. */
+.v1-page .v1-work-header h3 { position:static; inset:auto; z-index:auto; color:var(--v1-ink); padding:0; margin:0; text-shadow:none; }
+.v1-page .v1-work-thumb { border-radius:2px; overflow:visible; }
+.v1-page .v1-work-thumb::after { display:none; }
+.v1-page .v1-work-thumb img { box-shadow:none; }
+.v1-page .v1-card-cta { opacity:1; }
+.v1-page .v1-hero-content { min-width:0; width:100%; }
+.v1-page .v1-hero h1,.v1-page .v1-subtitle,.v1-page .v1-eyebrow { max-width:100%; overflow-wrap:anywhere; white-space:normal; }
+.v1-page .v1-hero-actions { width:100%; min-width:0; gap:12px; }
+@media(max-width:600px) {
+  .v1-page .v1-hero { width:88%; grid-template-columns:minmax(0,1fr); }
+  .v1-page .v1-nav { flex-direction:row; align-items:center; }
+  .v1-page .v1-nav-links { justify-content:flex-start; flex-wrap:nowrap; }
+  .v1-page .v1-hero h1 { font-size:2.35rem; }
+  .v1-page .v1-hero-actions { display:flex; flex-wrap:wrap; }
+  .v1-page .v1-cta-group { min-width:0; }
+}

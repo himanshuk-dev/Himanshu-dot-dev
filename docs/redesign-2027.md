@@ -32,3 +32,12 @@ now follow the same restrained styling as the homepage.
 
 Six deterministic tests pass. Browser review remains blocked because the computer
 browser host is unavailable; no visual or WCAG conformance claim is made.
+
+## Browser-reviewed layout fixes
+
+Reviewed the homepage in Chrome at 390×844 (dark) and 1440×1000 (light).
+Fixed mobile hero clipping and wrapping, mobile navigation, and inherited screenshot
+overlays/positioned project titles. These are visual checks, not a full accessibility audit.
+Existing homepage editorial content now lives in `src/content/portfolio.js`; project
+records remain in their existing modules. This is an incremental extraction, not yet
+a validated or approved assistant knowledge base. Six regression tests pass.
