@@ -10,6 +10,7 @@ const V1_SECTIONS = [
   { id: "v1-work", label: "Work" },
   { id: "v1-skills", label: "Expertise" },
   { id: "v1-timeline", label: "Experience" },
+  { id: "v1-leadership", label: "Leadership" },
   { id: "v1-story", label: "About" },
   { id: "v1-contact", label: "Contact" },
 ];

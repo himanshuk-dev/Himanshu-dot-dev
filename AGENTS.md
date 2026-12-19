@@ -1,0 +1,14 @@
+# Repository guidance
+
+- React 18 / Create React App. Primary portfolio: `/v1`; retain `/v0` links.
+- Public identity and competency data: `src/content/profile.js`. Editorial content:
+  `src/content/portfolio.js`. Project records: `src/project/projectData/`.
+- Keep factual claims bounded by evidence; do not infer qualifications from career strategy.
+- Never add private planning documents, credentials, government internals, household
+  endpoints or conversations to source, public assets, build output or retrieval.
+- The AI assistant is planned, not implemented. Future provider secrets belong only
+  on a server; it must remain read-only and independent of private HomeAI systems.
+- Validate with `CI=true npm test -- --watchAll=false --runInBand` and
+  `BUILD_PATH=/private/tmp/himanshu-portfolio-validation npm run build`.
+- Build output is tracked: use a temporary BUILD_PATH for validation.
+- Do not deploy or create PRs without user authorization.

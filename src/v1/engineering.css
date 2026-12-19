@@ -78,3 +78,5 @@
   .v1-page .v1-hero-actions { display:flex; flex-wrap:wrap; }
   .v1-page .v1-cta-group { min-width:0; }
 }
+.engineering-skill-list { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:20px 0; }
+.engineering-skill-list li { padding:3px 10px; border:1px solid var(--v1-border); border-radius:3px; font-size:.8rem; }

@@ -1,3 +1,5 @@
+import LeadershipSection from "./sections/LeadershipSection";
+import { profile } from "../content/profile";
 import { featuredProjectKeys, storyBeats, storyTldr, credibilityStats, featuredCaseStudyMeta, timelineHighlights } from "../content/portfolio";
 import React, { useState } from "react";
 import profileImage from "../static/images/himanshu.jpg";
@@ -20,10 +22,8 @@ const V1Page = () => {
 
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isResumeLoading, setIsResumeLoading] = useState(false);
-  const resumeUrl =
-  "https://drive.google.com/file/d/19EwcyrWnL7H6x_HtCieXFjNImxGAoHOI/view?usp=sharing";
-  const resumePreviewUrl =
-    "https://drive.google.com/file/d/19EwcyrWnL7H6x_HtCieXFjNImxGAoHOI/preview";
+  const resumeUrl = profile.resume.url;
+  const resumePreviewUrl = profile.resume.preview;
 
   const featuredProjects = Projects.filter((project) =>
     featuredProjectKeys.includes(project.linkData)
@@ -58,6 +58,7 @@ const V1Page = () => {
         credibilityStats={credibilityStats}
         timelineHighlights={timelineHighlights}
       />
+      <LeadershipSection />
       <StorySection storyBeats={storyBeats} storyTldr={storyTldr} />
       <ContactSection />
       </main>

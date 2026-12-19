@@ -1,3 +1,4 @@
+import { profile } from "../../content/profile";
 import React from "react";
 import { Box, Button, Stack, Typography } from "@mui/material";
 
@@ -6,12 +7,12 @@ const HeroSection = ({ profileImage, onResumeOpen }) => {
     <Box component="header" className="v1-hero v1-reveal" id="v1-hero">
       <Box className="v1-hero-content">
         <Typography className="v1-eyebrow" component="p">
-          Software engineering · Vancouver, Canada
+          {profile.designation} · {profile.location}
         </Typography>
-        <Typography className="engineering-name" component="p">Himanshu Kumar</Typography>
-        <Typography component="h1">Intelligent systems.<br />Reliable applications.<br /><span>Better developer experiences.</span></Typography>
+        <Typography className="engineering-name" component="p">{profile.name}</Typography>
+        <Typography component="h1">{profile.headline[0]}<br />{profile.headline[1]}<br /><span>{profile.headline[2]}</span></Typography>
         <Typography className="v1-subtitle" component="p">
-          I build full-stack applications and AI-enabled systems, bringing together software development, infrastructure and a background in IT operations.
+          {profile.summary}
         </Typography>
         <Stack className="v1-hero-actions" direction="row" sx={{ flexWrap: "wrap" }}>
           <Box className="v1-cta-group">

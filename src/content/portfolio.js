@@ -9,7 +9,7 @@ export const featuredProjectKeys = [
   "remplr-veg",
 ];
 export const storyBeats = [
-  "Vancouver-based software engineer with a background spanning application development and IT operations.",
+  "Vancouver-based software engineer with 3+ years of software engineering experience and approximately eight years in IT operations and support.",
   "Started self-learning in July 2021 and completed LinkedIn Learning in November 2021 to build web fundamentals.",
   "Completed the 1-year Full Stack Software Engineering program at Springboard to transition into software engineering.",
   "I turn ambiguous ideas into shippable products with strong UX and clear architecture, focused on reliability and collaboration.",
@@ -20,7 +20,7 @@ export const credibilityStats = [];
 export const storyTldr = [
   "Software engineer",
   "Product-minded, impact-driven",
-  "E-commerce and AI experience",
+  "Applied AI & developer experience",
   "Springboard 1-year program",
 ];
 
@@ -71,9 +71,9 @@ export const timelineHighlights = [
     {
       date: "August 2025 - Present",
       role: "Software Engineer",
-      company: "CanAI Garage (PSPC)",
+      company: "Shared Services Canada",
       description:
-        "At CanAI Garage (PSPC), I design and deliver AI-enabled and rule-based systems that support federal operational decision-making. I own full-stack delivery across React/MUI frontends and Django/PostgreSQL services, translating policy and business rules into auditable workflows and building data-driven tools for intake, evaluation, and reporting.",
+        "At Shared Services Canada, I design and deliver AI-enabled and rule-based systems that support federal operational decision-making. I own full-stack delivery across React/MUI frontends and Django/PostgreSQL services, translating policy and business rules into auditable workflows and building data-driven tools for intake, evaluation, and reporting.",
       impact: [
         "Shipped production systems across predictive AI, rule-based engines, and risk/fraud detection workflows.",
         "Delivered secure, scalable APIs and data-driven interfaces for analytics, automation, and evaluation logic.",
