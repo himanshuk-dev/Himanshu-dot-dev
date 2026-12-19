@@ -83,9 +83,9 @@ const Blog = ({ username }) => {
                   X
                 </button>
                 <h2>{selectedPost.title}</h2>
-                <div
-                  dangerouslySetInnerHTML={{ __html: selectedPost.content }}
-                />
+                <p style={{ whiteSpace: "pre-wrap" }}>
+                  {new DOMParser().parseFromString(selectedPost.content || "", "text/html").body.textContent}
+                </p>
                 <a
                   href={selectedPost.link}
                   target="_blank"

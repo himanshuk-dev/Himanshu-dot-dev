@@ -1,3 +1,5 @@
+import knowledge from "../content/knowledge.json";
+import { useLocation } from "react-router-dom";
 import DemoVideo from "../project/DemoVideo";
 import ProjectEvidence from "../project/ProjectEvidence";
 import ProjectMetadata from "../project/ProjectMetadata";
@@ -13,6 +15,8 @@ const V1ProjectPage = ({ projectData }) => {
     window.scrollTo(0, 0);
   }, []);
 
+  const { pathname } = useLocation();
+  const publicRecord = knowledge.find(record => record.url === pathname);
   const {
     projectName,
     description,
@@ -133,6 +137,7 @@ const V1ProjectPage = ({ projectData }) => {
       <nav className="engineering-case-nav" aria-label="Case study sections">
         {sections.map(section => <a key={section.id} href={`#${section.id}`}>{section.label}</a>)}
       </nav>
+      {publicRecord && <section className="v1-project-section" aria-label="Public project summary"><h2>Project at a glance</h2><p>{publicRecord.text}</p></section>}
       <ProjectEvidence project={projectData} />
 
       <Box component="section" className="v1-project-section" id="case-approach">

@@ -21,7 +21,9 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "start:api": "node server/index.mjs",
+    "test:api": "node --test server/*.test.mjs"
   },
   "eslintConfig": {
     "extends": [
@@ -41,7 +43,7 @@
       "last 1 safari version"
     ]
   },
-  "description": "Portfolio site for Himanshu Kumar.✨",
+  "description": "Portfolio site for Himanshu Kumar.\u2728",
   "main": "index.js",
   "author": "",
   "license": "ISC"

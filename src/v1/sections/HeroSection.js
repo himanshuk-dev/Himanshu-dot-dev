@@ -15,6 +15,7 @@ const HeroSection = ({ profileImage, onResumeOpen }) => {
           {profile.summary}
         </Typography>
         <Stack className="v1-hero-actions" direction="row" sx={{ flexWrap: "wrap" }}>
+          <Box className="v1-cta-group"><Button component="a" href="/v1/assistant" className="v1-button ghost">Ask Himanshu AI</Button></Box>
           <Box className="v1-cta-group">
             <Button
               className="v1-button primary v1-cta"

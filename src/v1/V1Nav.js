@@ -74,6 +74,7 @@ const V1Nav = () => {
         ))}
       </Box>
       <Box className="v1-nav-actions">
+        <MuiLink component={Link} to="/v1/assistant">Ask AI</MuiLink>
         <MuiLink
           className="v1-link-pill"
           component={Link}

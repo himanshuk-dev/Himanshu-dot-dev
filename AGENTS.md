@@ -6,9 +6,10 @@
 - Keep factual claims bounded by evidence; do not infer qualifications from career strategy.
 - Never add private planning documents, credentials, government internals, household
   endpoints or conversations to source, public assets, build output or retrieval.
-- The AI assistant is planned, not implemented. Future provider secrets belong only
+- Assistant API: `server/`; UI: `src/assistant/`; knowledge: `src/content/knowledge.json`. Provider secrets belong only
   on a server; it must remain read-only and independent of private HomeAI systems.
 - Validate with `CI=true npm test -- --watchAll=false --runInBand` and
   `BUILD_PATH=/private/tmp/himanshu-portfolio-validation npm run build`.
 - Build output is tracked: use a temporary BUILD_PATH for validation.
+- Backend tests: `npm run test:api`. See `docs/ai-assistant.md` for deployment limitations.
 - Do not deploy or create PRs without user authorization.

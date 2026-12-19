@@ -26,6 +26,7 @@ Current employment confirmed by the owner: Software Engineer, Shared Services
 Canada, August 2025–Present. Other employment details and résumé currency still
 need review. Existing public content is not automatically approved for AI retrieval.
 
-No assistant knowledge index or provider integration exists yet. A future index must
-use an explicit reviewed record allowlist, stable IDs, source links and review dates.
-Never index all source files or private attachments. Recruiter Mode remains deferred.
+The assistant uses an explicit record allowlist in `src/content/knowledge.json`,
+plus shared profile and competency data. Project pages render these public summaries
+from the same records. Keep stable IDs and public source links when updating entries.
+Never index all source files or private attachments. Recruiter Mode is implemented as an MVP; see `ai-assistant.md` for limitations.

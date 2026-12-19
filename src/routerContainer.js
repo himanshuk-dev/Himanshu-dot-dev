@@ -1,3 +1,4 @@
+import AssistantPage from "./assistant/AssistantPage";
 import React, { useRef, useEffect } from "react";
 import {
   BrowserRouter as Router,
@@ -50,6 +51,7 @@ const RouteShell = ({ footerRef, handleContactClick }) => {
         <Route path={`${SITE_BASE_PATH}/resume/full-stack`} element={<Resume />} />
         <Route path={`${SITE_BASE_PATH}/resume/front-end`} element={<FrontEndResume />} />
         <Route path={`${SITE_BASE_PATH}/resume/back-end`} element={<BackEndResume />} />
+        <Route path="/v1/assistant" element={<AssistantPage />} />
         <Route path={SITE_V1_BASE_PATH} element={<V1Page />} />
         <Route
           path={`${SITE_V1_BASE_PATH}/projects/:projectKey`}
