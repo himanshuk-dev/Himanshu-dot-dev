@@ -11,3 +11,19 @@ test('representative and adversarial retrieval cases stay within the public corp
  const cases=JSON.parse(readFileSync(new URL('./evaluations.json',import.meta.url)));
  for(const item of cases){const evidence=retrieve(item.question,'chat');if(item.expectedSource)assert.ok(evidence.some(r=>r.id===item.expectedSource),item.question);else assert.equal(evidence.length,0,item.question);}
 });
+test('SSE parser handles chunk boundaries and Unicode',async()=>{
+ const {readSSE}=await import('./stream.mjs');const bytes=new TextEncoder().encode('data: {"type":"response.output_text.delta","delta":"café"}\r\n\r\ndata: [DONE]\n');
+ async function* body(){for(const byte of bytes)yield new Uint8Array([byte]);}
+ const events=[];for await(const event of readSSE(body()))events.push(event);
+ assert.equal(events[0].delta,'café');
+});
+test('OpenAI stream rejects truncated completion and returns text deltas',async()=>{
+ const encoder=new TextEncoder();const events='data: {"type":"response.output_text.delta","delta":"Evidence"}\n\ndata: {"type":"response.completed"}\n\n';
+ const provider=createProvider({AI_PROVIDER:'openai',OPENAI_API_KEY:'test',AI_MODEL:'test'},async()=>({ok:true,body:(async function*(){yield encoder.encode(events);})()}));
+ const chunks=[];for await(const chunk of provider.stream({message:'test',evidence:[]}))chunks.push(chunk);assert.equal(chunks.join(''),'Evidence');
+});
+
+test('provider streaming fails closed when the completion event is absent',async()=>{
+ const provider=createProvider({AI_PROVIDER:'openai',OPENAI_API_KEY:'test',AI_MODEL:'test'},async()=>({ok:true,body:(async function*(){yield new TextEncoder().encode('data: {"type":"response.output_text.delta","delta":"partial"}\n');})()}));
+ await assert.rejects(async()=>{for await(const text of provider.stream({message:'test',evidence:[]})){}},/Incomplete/);
+});

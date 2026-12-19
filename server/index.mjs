@@ -5,6 +5,7 @@ export function createServer({provider=createProvider(),origin=process.env.PUBLI
  const allow=createLimiter();let active=0,day='',calls=0;
  return http.createServer(async(req,res)=>{
   const send=(status,body)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(body));};
+  if(req.url==='/health' && req.method==='GET')return send(200,{status:'ok'});
   if(req.url!=='/api/chat')return send(404,{error:'Not found'});
   if(req.method!=='POST')return send(405,{error:'Use POST'});
   if(req.headers.origin && req.headers.origin!==origin)return send(403,{error:'Origin not allowed'});
@@ -20,10 +21,34 @@ export function createServer({provider=createProvider(),origin=process.env.PUBLI
    const today=new Date().toISOString().slice(0,10);if(today!==day){day=today;calls=0;}
    if(active>=3||calls>=dailyLimit)return send(429,{error:'Assistant capacity reached. Please try later.'});
    active++;calls++;
-   try {const answer=await provider.generate({...input,evidence});send(200,{answer,sources:evidence.map(({id,title,url})=>({id,title,url})),provider:provider.name});}
-   catch{send(502,{error:'The AI provider is unavailable. Please try again or explore the source case studies.'});}
+   const controller = new AbortController();
+   res.on('close', () => { if (!res.writableEnded) controller.abort(); });
+   const sources = evidence.map(({id,title,url})=>({id,title,url}));
+   const streaming = req.headers.accept === 'application/x-ndjson' && provider.stream;
+   try {
+     if (streaming) {
+       res.writeHead(200, {'Content-Type':'application/x-ndjson', 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff', 'X-Accel-Buffering':'no'});
+       const emit = data => res.write(JSON.stringify(data)+'\n');
+       emit({type:'sources', sources, provider:provider.name});
+       let length = 0;
+       for await (const text of provider.stream({...input,evidence,signal:controller.signal})) {
+         if (controller.signal.aborted) break;
+         length += text.length;
+         if (length > 12000) throw new Error('output limit');
+         emit({type:'delta', text});
+       }
+       if (!length) throw new Error('empty');
+       if (!controller.signal.aborted) {emit({type:'done'});res.end();}
+     } else {
+       const answer = await provider.generate({...input,evidence,signal:controller.signal});
+       send(200,{answer,sources,provider:provider.name});
+     }
+   } catch {
+     if (res.headersSent) {if (!res.destroyed) res.end(JSON.stringify({type:'error',error:'Response interrupted. Please try again.'})+'\n');}
+     else send(502,{error:'The AI provider is unavailable. Please try again or explore the source case studies.'});
+   }
    finally{active--;}
   }catch{if(!res.headersSent)send(400,{error:'Unable to read request'});}
  });
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const server=createServer();server.requestTimeout=10000;server.headersTimeout=10000;server.listen(Number(process.env.API_PORT)||3001,'127.0.0.1',()=>console.log('Portfolio API listening on loopback port '+(process.env.API_PORT||3001)));}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const server=createServer();server.requestTimeout=10000;server.headersTimeout=10000;server.listen(Number(process.env.PORT||process.env.API_PORT)||3001,process.env.API_HOST||'127.0.0.1',()=>console.log('Portfolio API listening on loopback port '+(process.env.API_PORT||3001)));}

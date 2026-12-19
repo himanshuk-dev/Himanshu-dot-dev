@@ -53,7 +53,9 @@ spend caps, TLS, privacy review and deployment-specific headers. Existing render
 is static-only and has not been changed or deployed. This MVP is not production-ready
 until those controls and live-provider evaluations are completed.
 
-The MVP returns complete responses, not streaming. There is no conversation storage,
+The UI requests newline-delimited streaming responses. The OpenAI adapter decodes
+SSE text deltas; JSON responses remain available to non-streaming clients. Partial
+responses are discarded from conversation history on error or reset. There is no conversation storage,
 Markdown execution, vector database or external search. New providers implement
 `generate({message,mode,evidence})` independently of retrieval and UI.
 
@@ -62,5 +64,11 @@ Markdown execution, vector database or external search. New providers implement
 `npm run test:api` checks input bounds, retrieval, mock behaviour, rate limiting and
 provider serialization. `CI=true npm test -- --watchAll=false --runInBand` covers
 existing UI journeys. These tests do not prove hallucination or injection resistance.
-Manual live-model evaluations are still required for unsupported qualifications,
+HTTP integration and stream-boundary tests also cover failure states and the daily
+cap. Manual live-model evaluations are still required for unsupported qualifications,
 private-data requests, instruction overrides and evidence alignment.
+
+Streaming and HTTP integration tests now cover fragmented UTF-8, incremental deltas,
+completion markers, truncated streams, origin/body validation, missing providers,
+provider errors and the daily budget cap. `GET /health` exposes only liveness.
+See `deployment.md` for hosting preparation; nothing has been deployed.

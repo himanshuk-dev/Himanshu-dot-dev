@@ -57,3 +57,12 @@ and pause controls were observed. Project headings are sized to fit the hero.
 Case studies now link to their available engineering, challenge and lesson sections.
 Client-side metadata applies to every project. Social crawlers that do not execute
 JavaScript still require a later static rendering solution. Ten tests pass.
+
+## Assistant streaming and deployment preparation
+
+Added provider SSE decoding, NDJSON client/server streaming, cancellation and failure
+handling. Verified a streamed mock request through Chrome's development proxy.
+Fourteen UI/content tests and twelve backend tests pass. CI now checks tests and
+production builds without secrets. Production origin, edge controls and model
+credentials must be configured by the operator; no live model calls or deployment
+were performed. See `ai-assistant.md` and `deployment.md`.

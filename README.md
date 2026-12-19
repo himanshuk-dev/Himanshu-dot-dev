@@ -27,3 +27,6 @@ See [content management](docs/content-management.md),
 The AI provider requires server-side configuration for live answers. Recruiter Mode
 is an evidence-comparison MVP, not a hiring recommendation system. Conversation
 storage is disabled. Production deployment and live model evaluation remain pending.
+
+The assistant supports incremental responses and cancellation. Deployment preparation
+is documented in [deployment.md](docs/deployment.md). CI runs tests and build only.
