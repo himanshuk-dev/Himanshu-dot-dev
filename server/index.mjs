@@ -1,3 +1,4 @@
+import { loadServerEnvironment } from './config.mjs';
 import http from 'node:http';
 import { pathToFileURL } from 'node:url';
 import {createProvider,createLimiter,validateRequest,retrieve} from './core.mjs';
@@ -51,4 +52,4 @@ export function createServer({provider=createProvider(),origin=process.env.PUBLI
   }catch{if(!res.headersSent)send(400,{error:'Unable to read request'});}
  });
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const server=createServer();server.requestTimeout=10000;server.headersTimeout=10000;server.listen(Number(process.env.PORT||process.env.API_PORT)||3001,process.env.API_HOST||'127.0.0.1',()=>console.log('Portfolio API listening on loopback port '+(process.env.API_PORT||3001)));}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){loadServerEnvironment();const server=createServer();server.requestTimeout=10000;server.headersTimeout=10000;server.listen(Number(process.env.PORT||process.env.API_PORT)||3001,process.env.API_HOST||'127.0.0.1',()=>console.log('Portfolio API listening on loopback port '+(process.env.API_PORT||3001)));}

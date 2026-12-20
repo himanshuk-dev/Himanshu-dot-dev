@@ -13,3 +13,7 @@
 - Build output is tracked: use a temporary BUILD_PATH for validation.
 - Backend tests: `npm run test:api`. See `docs/ai-assistant.md` for deployment limitations.
 - Do not deploy or create PRs without user authorization.
+
+- Default public assistant: `src/assistant/agent.js`, bounded local tools; optional
+  opt-in WebLLM runtime in a worker. See `docs/browser-agent.md`. No paid calls
+  from this UI. Preserve evidence-search fallback and accurate activity tracing.

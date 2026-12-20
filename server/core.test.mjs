@@ -27,3 +27,7 @@ test('provider streaming fails closed when the completion event is absent',async
  const provider=createProvider({AI_PROVIDER:'openai',OPENAI_API_KEY:'test',AI_MODEL:'test'},async()=>({ok:true,body:(async function*(){yield new TextEncoder().encode('data: {"type":"response.output_text.delta","delta":"partial"}\n');})()}));
  await assert.rejects(async()=>{for await(const text of provider.stream({message:'test',evidence:[]})){}},/Incomplete/);
 });
+test('non-streaming provider refuses incomplete responses',async()=>{
+ const p=createProvider({AI_PROVIDER:'openai',OPENAI_API_KEY:'test',AI_MODEL:'test'},async()=>({ok:true,json:async()=>({status:'incomplete',output:[{type:'message',content:[{type:'output_text',text:'Partial'}]}]})}));
+ await assert.rejects(p.generate({message:'test',evidence:[]}),/Incomplete/);
+});

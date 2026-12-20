@@ -1,5 +1,9 @@
 # Deployment preparation — not deployed
 
+Browser WebLLM mode needs static hosting, HTTPS and access to model/runtime download
+hosts. It does not need the Node API or an OpenAI key. The API topology below applies
+only if the optional server provider is enabled in a future interface.
+
 The portfolio currently has an older static-only Render configuration. It does not
 host the assistant API. No hosting resources or account settings have been changed.
 

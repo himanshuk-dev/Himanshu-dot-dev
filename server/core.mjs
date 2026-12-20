@@ -49,6 +49,7 @@ export function createProvider(env=process.env, fetcher=fetch) {
     name: 'openai',
     async generate(input) {
       const data = await (await request(input, false)).json();
+      if (data.status && data.status !== 'completed') throw new Error('Incomplete provider response');
       const text = (data.output || []).filter(x => x.type === 'message')
         .flatMap(x => x.content || []).filter(x => x.type === 'output_text')
         .map(x => x.text).join('\n');

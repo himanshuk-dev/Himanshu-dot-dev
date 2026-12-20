@@ -11,8 +11,9 @@ npm start
 ```
 
 Primary portfolio: `/v1`. Assistant: `/v1/assistant`. Legacy routes: `/v0`.
-For deterministic assistant development, run `AI_PROVIDER=mock npm run start:api`
-in another terminal. No paid model calls are required for tests.
+The default assistant runs evidence search entirely in the browser. Visitors can
+opt into WebLLM inference if their device supports WebGPU. No API key or backend is
+required for browser mode. See [browser agent architecture](docs/browser-agent.md).
 
 ```sh
 CI=true npm test -- --watchAll=false --runInBand
@@ -24,7 +25,7 @@ See [content management](docs/content-management.md),
 [assistant architecture and operational limits](docs/ai-assistant.md), and
 [redesign notes](docs/redesign-2027.md).
 
-The AI provider requires server-side configuration for live answers. Recruiter Mode
+The optional server-provider path requires server-side configuration. Recruiter Mode
 is an evidence-comparison MVP, not a hiring recommendation system. Conversation
 storage is disabled. Production deployment and live model evaluation remain pending.
 

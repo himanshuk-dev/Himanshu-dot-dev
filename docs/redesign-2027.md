@@ -66,3 +66,19 @@ Fourteen UI/content tests and twelve backend tests pass. CI now checks tests and
 production builds without secrets. Production origin, edge controls and model
 credentials must be configured by the operator; no live model calls or deployment
 were performed. See `ai-assistant.md` and `deployment.md`.
+
+## Browser-local agent implementation
+
+The public assistant now runs local evidence search by default, with opt-in WebLLM
+and Qwen3 1.7B in a worker. A live Chrome test completed model planning, validated
+public search, local answer generation and source linking for CtxSplice. A recruiter
+test exposed a model false negative; recognized requirement terms now use explicit
+record mappings instead of model-generated fit labels. The activity trace reports
+actual tool execution and fallbacks, not hidden reasoning or a claim verifier.
+
+Added the experimental portfolio-agent case study. No paid API is called by this
+interface. Model loading can be cancelled and workers unloaded. Production source
+maps are disabled; inference bundles are lazy-loaded. Twenty UI/content tests and
+fourteen backend tests pass. CI-mode build passed. Large model downloads, device
+compatibility, incomplete requirement coverage and model hallucinations remain
+explicit limitations. No public deployment occurred.

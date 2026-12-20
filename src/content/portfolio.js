@@ -1,5 +1,6 @@
 // Existing public portfolio copy. Employment details still require owner review.
 export const featuredProjectKeys = [
+  "portfolio-ai",
   "homeai",
   "ctxsplice",
   "beyondsnack",
@@ -156,6 +157,7 @@ export const timelineHighlights = [
   ];
 
 export const projectTracks = {
+  "portfolio-ai": ["Applied AI", "Developer tools", "Full-stack"],
   homeai: ['Applied AI', 'Infrastructure'],
   ctxsplice: ['Developer tools', 'Applied AI'],
   beyondsnack: ['Full-stack'],

@@ -11,3 +11,9 @@
 .assistant-answer { white-space:pre-wrap; overflow-wrap:anywhere; }
 .assistant-page aside { border-top:1px solid var(--v1-border); margin-top:48px; padding-top:24px; }
 .assistant-page button:disabled { opacity:.6; cursor:default; }
+.assistant-runtime { padding:24px; margin:28px 0; border:1px solid var(--v1-border); background:var(--v1-surface-alt); }
+.assistant-runtime h2 { font-size:1.6rem; }
+.assistant-trace { margin:24px 0; padding:20px; border:1px solid var(--v1-border); }
+.assistant-trace summary { cursor:pointer; font-weight:600; }
+.assistant-trace li { padding:10px 0; }
+.assistant-trace li p { margin:4px 0; font-size:.85rem; }

@@ -1,5 +1,9 @@
 # Ask Himanshu AI and Recruiter Mode
 
+The public UI now defaults to local evidence search with optional WebLLM inference.
+See `browser-agent.md` for the active browser-agent architecture. The server API
+below is preserved as an optional provider path; the current UI does not call it.
+
 ## Run locally
 
 Requires Node 20+. In separate terminals:
@@ -11,8 +15,9 @@ HOST=127.0.0.1 BROWSER=none npm start
 
 Open `/v1/assistant`. The CRA `src/setupProxy.js` development proxy forwards `/api/chat` to port 3001;
 restart an already-running dev server after changing the proxy configuration.
-Environment values must be exported by the operator; this server does not load .env
-files automatically. `.env.example` documents configuration without real secrets.
+The API startup loads `.env.local` and `.env` using Node’s built-in loader.
+Existing deployment environment variables take precedence, then `.env.local`, then `.env`.
+These files are ignored by Git. Node 22 or newer is recommended. `.env.example` documents configuration without real secrets.
 
 Mock mode returns deterministic public evidence. It does not simulate semantic job
 matching. To enable live inference set AI_PROVIDER=openai, OPENAI_API_KEY and an

@@ -14,5 +14,5 @@ export const initiatives = [
 export const roadmapProjects = [
   { name: 'RemplrAI', status: 'Planned showcase', description: 'Personalized AI-powered meal planning. The existing Remplr case studies document earlier meal-planning applications; this showcase will cover the AI application separately.' },
   { name: 'Job Assistant Agent', status: 'In development', description: 'An AI-powered career discovery and application assistance project exploring agentic workflows, document processing and information retrieval.' },
-  { name: 'Ask Himanshu AI', status: 'MVP · Live provider setup pending', description: 'A read-only professional portfolio assistant grounded in published experience and project case studies, with source references and replaceable provider integration.' },
+  { name: 'Ask Himanshu AI', status: 'Browser agent · Experimental', description: 'A read-only professional portfolio assistant grounded in published experience and project case studies, with a bounded browser agent, source references and optional local inference.' },
 ];
