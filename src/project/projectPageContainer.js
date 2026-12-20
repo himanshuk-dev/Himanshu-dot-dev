@@ -6,7 +6,7 @@ import ProjectData from "./projectData";
 
 const ProjectPageContainer = () => {
   const { projectKey } = useParams();
-  const projectData = ProjectData[projectKey];
+  const projectData = Object.prototype.hasOwnProperty.call(ProjectData, projectKey) ? ProjectData[projectKey] : null;
 
   if (!projectData) {
     return <NotFound withNavigation={false} />;

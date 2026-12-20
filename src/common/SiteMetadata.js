@@ -7,7 +7,7 @@ export default function SiteMetadata(){
  const pathname=location.pathname.replace(/\/+$/,'') || '/';
  useEffect(()=>{
   const key=pathname.match(/^\/v[01]\/projects\/([^/]+)\/?$/)?.[1];
-  const project=key&&projects[key];
+  const project=key&&Object.prototype.hasOwnProperty.call(projects,key)?projects[key]:null;
   const assistant=pathname==='/v1/assistant';
   const home=['/','/v1','/v0'].includes(pathname);
   const known=home||assistant||project||/^\/v0\/(about|projects|services|blog|resume\/(full-stack|front-end|back-end))\/?$/.test(pathname);

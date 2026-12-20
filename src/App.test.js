@@ -106,3 +106,10 @@ test('metadata returns to the profile after leaving a case study', () => {
  expect(document.title).toBe('Himanshu Kumar | Software Engineer');
  expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute('href','https://himanshu.dev/v1');
 });
+
+test('reserved object names are treated as missing projects', () => {
+ window.history.replaceState({}, '', '/v1/projects/toString');
+ render(<App />);
+ expect(screen.getByRole('heading',{name:'Page not found.'})).toBeInTheDocument();
+ expect(document.title).toBe('Page not found | Himanshu Kumar');
+});

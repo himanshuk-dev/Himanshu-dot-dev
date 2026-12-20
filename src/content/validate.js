@@ -10,7 +10,7 @@ export function validatePublicContent(profile, competencies, projects) {
     if (!item.id || ids.has(item.id)) errors.push(`Invalid or duplicate competency: ${item.id}`);
     ids.add(item.id);
     for (const key of ['title', 'description', 'evidence']) if (typeof item[key] !== 'string' || !item[key].trim()) errors.push(`${item.id}.${key} is required`);
-    if (!projects[item.project]) errors.push(`Unknown evidence project: ${item.project}`);
+    if (!Object.prototype.hasOwnProperty.call(projects,item.project)) errors.push(`Unknown evidence project: ${item.project}`);
     if (!Array.isArray(item.skills) || !item.skills.length || item.skills.some(x => typeof x !== 'string' || !x.trim())) errors.push(`${item.id} needs skills`);
   }
   for (const value of [profile.contact?.linkedin, profile.contact?.github, profile.resume?.url, profile.resume?.preview]) {

@@ -29,3 +29,9 @@ test('role comparison retains documented skills and does not invent certificatio
  expect(answer).toMatch(/React: Published project/);expect(answer).toMatch(/Node.js: Published project/);
  expect(answer).toMatch(/Kubernetes: Not established/);expect(answer).toMatch(/Certifications: Not established/);
 });
+
+test('common discovery questions return meaningful evidence without a model',()=>{
+ expect(searchPublicEvidence('What are his skills?').map(r=>r.id)).toEqual(['software','ai','platform','devex']);
+ expect(searchPublicEvidence('Who is Himanshu?').map(r=>r.id)).toContain('profile');
+ expect(searchPublicEvidence('What projects has he built?').map(r=>r.id)).toContain('portfolio-ai');
+});

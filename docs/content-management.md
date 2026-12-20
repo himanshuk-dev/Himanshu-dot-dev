@@ -40,3 +40,9 @@ The production build generates static page metadata, canonical links, structured
 profile/project data, and a sitemap from shared content. These files support social
 previews without executing JavaScript; the application body remains client-rendered.
 `npm run test:build` verifies generated metadata for every registered summary.
+
+Browser and optional API retrieval now share `src/content/retrieval.mjs`, using the
+same profile, competencies, approved knowledge records and project summaries. The
+fallback recognizes broad profile, skills and project-discovery questions without
+requiring model inference. Add education or qualification claims only when supplied
+by the owner; visitor statements never modify these records.

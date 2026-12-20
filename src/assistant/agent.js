@@ -1,15 +1,9 @@
+import { buildPublicRecords, searchRecords } from '../content/retrieval.mjs';
+import summaries from '../content/projectSummaries.json';
 import { profile, competencies } from '../content/profile';
 import knowledge from '../content/knowledge.json';
-export const publicRecords = [
- {id:'profile',title:'Professional profile',url:'/v1#v1-hero',text:`${profile.name}. ${profile.summary} Contact: ${profile.contact.email}`},
- ...knowledge,
- ...competencies.map(c=>({id:c.id,title:c.title,url:`/v1/projects/${c.project}`,text:`${c.description} ${c.skills.join(', ')}`}))
-];
-export function searchPublicEvidence(query, mode='chat') {
- if(mode==='recruiter')return publicRecords;
- const terms=[...new Set(query.toLowerCase().match(/[a-z0-9]+/g)||[])].filter(t=>t.length>2&&!['what','about','tell','himanshu','does','have','the','and','his'].includes(t));
- return publicRecords.map(r=>({r,score:terms.reduce((s,t)=>s+Number((r.title+' '+r.text).toLowerCase().includes(t)),0)})).filter(x=>x.score).sort((a,b)=>b.score-a.score).slice(0,4).map(x=>x.r);
-}
+export const publicRecords = buildPublicRecords({profile,competencies,knowledge,summaries});
+export function searchPublicEvidence(query,mode='chat'){return searchRecords(publicRecords,query,mode);}
 export function compareRoleEvidence(message) {
  const requirements=[
   ['React',/\breact\b/i,'remplr'],['Node.js',/\bnode(?:\.js)?\b/i,'remplr'],

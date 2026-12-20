@@ -1,23 +1,15 @@
+import { buildPublicRecords, searchRecords } from '../src/content/retrieval.mjs';
 import { readSSE } from './stream.mjs';
 import { readFileSync } from 'node:fs';
 const read = name => JSON.parse(readFileSync(new URL(`../src/content/${name}.json`, import.meta.url)));
 const { profile, competencies } = read('profile');
-export const records = [
-  { id:'profile', title:'Professional profile', url:'/v1#v1-hero', text:`${profile.name}. ${profile.designation}. ${profile.summary} Public contact: ${profile.contact.email}, ${profile.contact.linkedin}` },
-  ...read('knowledge'),
-  ...competencies.map(c => ({id:c.id,title:c.title,url:`/v1/projects/${c.project}`,text:`${c.description} Demonstrated technologies: ${c.skills.join(', ')}. Evidence: ${c.evidence}.`}))
-];
+export const records = buildPublicRecords({profile,competencies,knowledge:read('knowledge'),summaries:read('projectSummaries')});
 export const instructions = readFileSync(new URL('./instructions.txt', import.meta.url),'utf8');
 export function validateRequest(body) {
   if (!body || typeof body !== 'object' || !['chat','recruiter'].includes(body.mode) || typeof body.message !== 'string' || !body.message.trim() || body.message.length > (body.mode === 'recruiter' ? 10000 : 2000)) throw new Error('invalid');
   return {mode:body.mode,message:body.message.trim()};
 }
-export function retrieve(message, mode) {
-  if (mode === 'recruiter') return records;
-  const stop = new Set(['what','does','have','with','about','tell','himanshu','experience','the','and','for','his']);
-  const terms=[...new Set(message.toLowerCase().match(/[a-z0-9]+/g)||[])].filter(t=>t.length>2&&!stop.has(t));
-  return records.map(r=>({r,score:terms.reduce((n,t)=>n+(r.title+' '+r.text).toLowerCase().includes(t),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4).map(x=>x.r);
-}
+export function retrieve(message,mode){return searchRecords(records,message,mode);}
 export function createLimiter({limit=10,windowMs=60000,maxKeys=1000}={}) {
  const entries=new Map();
  return (key,now=Date.now())=>{for(const [k,v] of entries)if(v.until<=now)entries.delete(k);let v=entries.get(key);if(!v){if(entries.size>=maxKeys)return false;v={count:0,until:now+windowMs};entries.set(key,v);}return ++v.count<=limit;};

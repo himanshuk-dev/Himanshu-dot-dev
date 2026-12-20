@@ -1,8 +1,44 @@
 [
-  {"id":"experience","title":"Professional experience","url":"/v1#v1-timeline","text":"Himanshu Kumar is a Software Engineer at Shared Services Canada, August 2025–Present. His background spans full-stack applications, React, Django, PostgreSQL, AI-enabled and rule-based systems, mentoring and delivery coordination. He has 3+ years of software engineering experience and approximately eight years of prior IT operations and support."},
-  {"id":"leadership","title":"Technical leadership","url":"/v1#v1-leadership","text":"Himanshu has acting Software Team Lead responsibilities, sprint planning, code reviews, mentoring, knowledge sharing, technical interviews and engineering standards experience. Developer experience and agentic workflow strategy is strategy work, not proof of deployed multi-agent systems."},
-  {"id":"homeai","title":"HomeAI","url":"/v1/projects/homeai","text":"HomeAI is an ongoing private self-hosted AI and household infrastructure project using Proxmox, Linux, Docker, Open WebUI, Ollama and Home Assistant. It separates application hosting from local inference. Mac availability is a dependency. Independent backups and restore validation remain necessary. Scoped retrieval, cross-chat memory and approved agents are planned. Its public showcase is isolated from private runtime systems."},
-  {"id":"ctxsplice","title":"CtxSplice","url":"/v1/projects/ctxsplice","text":"CtxSplice is a Python CLI and browser Studio for AI conversation portability, canonical JSON and Markdown export, selective Open WebUI migration, checkpoints, recovery and readback verification. A documented migration verified 252 selected conversations across 15 folders, including one lossy conversation. It was not byte-exact preservation. Attachments, memories and project instructions are not migrated."},
-  {"id":"remplr","title":"Remplr 2.0","url":"/v1/projects/remplr","text":"Remplr 2.0 is a meal planning platform for nutritionists, built with React, Node.js, Express, PostgreSQL and REST APIs. It includes authentication, recipe discovery, meal planning and backend client-to-nutritionist relationships. The client-linking feature was not implemented on the frontend in the documented snapshot. Remplr 2.0 does not establish AI-powered RemplrAI functionality."},
-  {"id":"roadmap","title":"Projects in development","url":"/v1#v1-roadmap","text":"Job Assistant Agent is in development for career discovery and application assistance. RemplrAI is a planned showcase for AI-powered meal planning. These are distinct from demonstrated deployed capabilities."}
+  {
+    "id": "experience",
+    "title": "Professional experience",
+    "url": "/v1#v1-timeline",
+    "text": "Himanshu Kumar is a Software Engineer at Shared Services Canada, August 2025–Present. His background spans full-stack applications, React, Django, PostgreSQL, AI-enabled and rule-based systems, mentoring and delivery coordination. He has 3+ years of software engineering experience and approximately eight years of prior IT operations and support."
+  },
+  {
+    "id": "leadership",
+    "title": "Technical leadership",
+    "url": "/v1#v1-leadership",
+    "text": "Himanshu has acting Software Team Lead responsibilities, sprint planning, code reviews, mentoring, knowledge sharing, technical interviews and engineering standards experience. Developer experience and agentic workflow strategy is strategy work, not proof of deployed multi-agent systems."
+  },
+  {
+    "id": "homeai",
+    "title": "HomeAI",
+    "url": "/v1/projects/homeai",
+    "text": "HomeAI is an ongoing private self-hosted AI and household infrastructure project using Proxmox, Linux, Docker, Open WebUI, Ollama and Home Assistant. It separates application hosting from local inference. Mac availability is a dependency. Independent backups and restore validation remain necessary. Scoped retrieval, cross-chat memory and approved agents are planned. Its public showcase is isolated from private runtime systems."
+  },
+  {
+    "id": "ctxsplice",
+    "title": "CtxSplice",
+    "url": "/v1/projects/ctxsplice",
+    "text": "CtxSplice is a Python CLI and browser Studio for AI conversation portability, canonical JSON and Markdown export, selective Open WebUI migration, checkpoints, recovery and readback verification. A documented migration verified 252 selected conversations across 15 folders, including one lossy conversation. It was not byte-exact preservation. Attachments, memories and project instructions are not migrated."
+  },
+  {
+    "id": "remplr",
+    "title": "Remplr 2.0",
+    "url": "/v1/projects/remplr",
+    "text": "Remplr 2.0 is a meal planning platform for nutritionists, built with React, Node.js, Express, PostgreSQL and REST APIs. It includes authentication, recipe discovery, meal planning and backend client-to-nutritionist relationships. The client-linking feature was not implemented on the frontend in the documented snapshot. Remplr 2.0 does not establish AI-powered RemplrAI functionality."
+  },
+  {
+    "id": "roadmap",
+    "title": "Projects in development",
+    "url": "/v1#v1-roadmap",
+    "text": "Job Assistant Agent is in development for career discovery and application assistance. RemplrAI is a planned showcase for AI-powered meal planning. These are distinct from demonstrated deployed capabilities."
+  },
+  {
+    "id": "education",
+    "title": "Education and learning",
+    "url": "/v1#v1-story",
+    "text": "Himanshu completed the one-year Full Stack Software Engineering program at Springboard, November 2022–October 2023. He also completed the LinkedIn Learning Front-End Web Development program in November 2021."
+  }
 ]

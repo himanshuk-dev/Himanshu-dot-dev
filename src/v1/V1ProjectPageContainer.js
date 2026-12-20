@@ -6,7 +6,7 @@ import V1ProjectPage from "./V1ProjectPage";
 
 const V1ProjectPageContainer = () => {
   const { projectKey } = useParams();
-  const projectData = ProjectData[projectKey];
+  const projectData = Object.prototype.hasOwnProperty.call(ProjectData, projectKey) ? ProjectData[projectKey] : null;
 
   if (!projectData) {
     return <NotFound />;
