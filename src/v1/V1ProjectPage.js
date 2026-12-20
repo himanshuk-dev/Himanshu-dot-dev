@@ -2,7 +2,6 @@ import knowledge from "../content/knowledge.json";
 import { useLocation } from "react-router-dom";
 import DemoVideo from "../project/DemoVideo";
 import ProjectEvidence from "../project/ProjectEvidence";
-import ProjectMetadata from "../project/ProjectMetadata";
 import React, { useEffect } from "react";
 import { Box, Button, Container, Typography } from "@mui/material";
 import V1Nav from "./V1Nav";
@@ -59,7 +58,6 @@ const V1ProjectPage = ({ projectData }) => {
   ];
   return (
     <Box className="v1-page v1-project-page">
-      <ProjectMetadata project={projectData} />
       <a className="engineering-skip" href="#case-study-main">Skip to case study</a>
       <V1Nav />
       <main id="case-study-main">

@@ -2,8 +2,8 @@ import projectSummaries from '../../content/projectSummaries.json';
 import mark from '../../static/icons/logo.png';
 const PortfolioAIData = {
   ...projectSummaries["portfolio-ai"],
- 
- 
+
+
  role:'Creator and Software Engineer',
  techStack:'React, JavaScript, WebLLM, WebGPU, Web Workers, Node.js, Jest, node:test',
  timeline:'In development · Browser agent evaluation',

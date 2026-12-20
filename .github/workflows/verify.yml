@@ -15,6 +15,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npm run test:build
       - run: npm run test:api
       - run: npm test -- --watchAll=false --runInBand
         env:

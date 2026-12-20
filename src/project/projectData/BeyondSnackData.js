@@ -3,10 +3,10 @@ import beyondSnackImage from "../../static/projects/BeyondSnack.webp";
 
 const BeyondSnackData = {
   ...projectSummaries["beyondsnack"],
-  
+
   backgroundColor: "#EAEDE9",
   backgroundImage: beyondSnackImage,
-  
+
   demoVideo: "https://www.youtube.com/embed/p0tarplxRV0?si=wzlcRTXrHUXat7rG",
 //   github: "", // Add link if public
   liveLink: "https://beyondsnack.ca",
@@ -60,7 +60,7 @@ const BeyondSnackData = {
             header: "User & Product Management",
             text: "Developed APIs to manage user roles and CRUD operations for products, including media uploads to AWS S3.",
           },
-        
+
         },
       },
       {

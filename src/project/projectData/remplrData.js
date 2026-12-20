@@ -5,9 +5,9 @@ import Remplr2ComponentStructure from "../../static/projectData/Remplr-component
 
 const RemplrData = {
   ...projectSummaries["remplr"],
-  
+
   backgroundColor: "#ECEFED",
-  
+
   demoVideo: "https://www.youtube.com/embed/8b2YMKrCO0w?si=hyAOQjOHRTwCUEw8",
   github: "https://github.com/coderhimanshu1/REMPLR-2.0",
   liveLink: "https://remplr.com/",

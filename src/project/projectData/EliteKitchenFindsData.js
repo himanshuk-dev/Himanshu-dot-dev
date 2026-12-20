@@ -6,10 +6,10 @@ import eliteKitchenFindsImage from "../../static/images/elitekitchenfinds.png";
 
 const EliteKitchenFindsData = {
   ...projectSummaries["elitekitchenfinds"],
-  
+
   backgroundColor: "#ECEFED",
   backgroundImage: eliteKitchenFindsImage,
-  
+
   demoVideo: "https://www.youtube.com/embed/MMCMi9ZtZEA?si=f1hkY2vQ7KRxhtw2",
   github: "",
   liveLink: "https://elitekitchenfinds.com/",

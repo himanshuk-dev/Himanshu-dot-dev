@@ -1,3 +1,4 @@
+import NotFound from "../common/NotFound";
 import React from "react";
 import { useParams } from "react-router-dom";
 import ProjectPage from "./projectPage";
@@ -8,7 +9,7 @@ const ProjectPageContainer = () => {
   const projectData = ProjectData[projectKey];
 
   if (!projectData) {
-    return <div>Project not found</div>;
+    return <NotFound withNavigation={false} />;
   }
 
   return <ProjectPage projectData={projectData} />;

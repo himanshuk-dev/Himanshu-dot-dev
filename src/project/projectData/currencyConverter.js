@@ -1,9 +1,9 @@
 import projectSummaries from '../../content/projectSummaries.json';
 const CurrencyConverter = {
   ...projectSummaries["currency-converter"],
-  
+
   backgroundColor: "#F2F4E7",
-  
+
   demoVideo: "https://www.youtube.com/embed/wR_DxD0ZGW4?si=DZQ2P8SUOQNgPX2j",
   liveLink: "https://currency-converter-ukgv.onrender.com/",
   role: "Full-stack Engineer",

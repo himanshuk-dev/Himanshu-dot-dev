@@ -6,13 +6,13 @@ import mark from "../../static/projects/ctxsplice-mark.svg";
 // and release-readiness review on 2026-12-01. Screenshot and mark are upstream assets.
 const CtxSpliceData = {
   ...projectSummaries["ctxsplice"],
-  
+
   tagline: "Your AI conversations. Your data. Your control.",
   backgroundColor: "#e5eeea",
   backgroundImage: studio,
   imageAlt: "CtxSplice Migration Studio showing archive selection, privacy controls and the conversation workspace",
   badge: mark,
-  
+
   github: "https://github.com/himanshuk-dev/ctxsplice",
   liveLink: "https://ctxsplice.himanshu.dev",
   liveLinkLabel: "Explore Project",

@@ -3,9 +3,9 @@ import pathosBadge from "../../static/icons/Pathos-badge.PNG";
 
 const PathosData = {
   ...projectSummaries["pathos"],
-  
+
   backgroundColor: "#F7F0F9",
-  
+
   demoVideo: "https://www.youtube.com/embed/LbjaO1Lkncc?si=OEo8Cf-yhRpqSyYA",
   github: "https://github.com/coderhimanshu1/Pathos",
   liveLink: "",

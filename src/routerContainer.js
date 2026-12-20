@@ -1,3 +1,5 @@
+import SiteMetadata from "./common/SiteMetadata";
+import NotFound from "./common/NotFound";
 import AssistantPage from "./assistant/AssistantPage";
 import React, { useRef, useEffect } from "react";
 import {
@@ -28,12 +30,13 @@ const RouteShell = ({ footerRef, handleContactClick }) => {
   useEffect(() => {
     if (!location.hash) return;
     const target = document.getElementById(location.hash.slice(1));
-    target?.scrollIntoView({ behavior: "auto", block: "start" });
+    target?.scrollIntoView?.({ behavior: "auto", block: "start" });
   }, [location.pathname, location.hash]);
-  const isV1 = location.pathname.startsWith(SITE_V1_BASE_PATH);
+  const isV1 = !location.pathname.startsWith(SITE_BASE_PATH);
 
   return (
     <>
+      <SiteMetadata />
       {!isV1 && <Navbar handleContactClick={handleContactClick} />}
       <Routes>
         <Route path="/" element={<Navigate to={SITE_V1_BASE_PATH} replace />} />
@@ -57,6 +60,7 @@ const RouteShell = ({ footerRef, handleContactClick }) => {
           path={`${SITE_V1_BASE_PATH}/projects/:projectKey`}
           element={<V1ProjectPageContainer />}
         />
+        <Route path="*" element={<NotFound withNavigation={isV1} />} />
       </Routes>
       {!isV1 && <Footer footerRef={footerRef} />}
     </>

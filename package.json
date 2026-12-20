@@ -24,7 +24,8 @@
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "start:api": "node server/index.mjs",
-    "test:api": "node --test server/*.test.mjs"
+    "test:api": "node --test server/*.test.mjs",
+    "test:build": "node --test scripts/*.test.cjs"
   },
   "eslintConfig": {
     "extends": [

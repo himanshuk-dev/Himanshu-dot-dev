@@ -1,0 +1,5 @@
+const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');const os=require('node:os');const {generatePages}=require('./generate-pages.cjs');
+test('static metadata includes every project, canonical URLs, structured data and sitemap',()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'portfolio-pages-'));
+ try{fs.writeFileSync(path.join(root,'index.html'),fs.readFileSync(path.join(__dirname,'../public/index.html')));const count=generatePages(root);const summaries=require('../src/content/projectSummaries.json');assert.equal(count,Object.keys(summaries).length+2);for(const key of Object.keys(summaries)){const html=fs.readFileSync(path.join(root,'v1/projects',key,'index.html'),'utf8');assert.ok(html.includes(`https://himanshu.dev/v1/projects/${key}`));assert.ok(html.includes('application/ld+json'));assert.ok(!html.includes('<title>Himanshu Kumar | Software Engineer</title>'));}const map=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');assert.ok(map.includes('/v1/assistant'));assert.ok(!map.includes('/v0'));}finally{fs.rmSync(root,{recursive:true,force:true});}
+});

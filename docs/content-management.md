@@ -35,3 +35,8 @@ Project titles and overview descriptions are centralized in
 `src/content/projectSummaries.json`. Detailed project modules spread their matching
 record, so metadata generation and case-study rendering use the same text. Add new
 projects to both the registry and this summary file.
+
+The production build generates static page metadata, canonical links, structured
+profile/project data, and a sitemap from shared content. These files support social
+previews without executing JavaScript; the application body remains client-rendered.
+`npm run test:build` verifies generated metadata for every registered summary.

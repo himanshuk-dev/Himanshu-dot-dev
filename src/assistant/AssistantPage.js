@@ -12,7 +12,6 @@ export default function AssistantPage(){
  const cancelLoad=()=>{modelLoad.current?.abort();modelLoad.current=null;setLoadingModel(false);setProgress('');};
  const unloadModel=()=>{reset();runtime.current?.dispose();runtime.current=null;setModelReady(false);setProgress('');};
  useEffect(()=>()=>{controller.current?.abort();modelLoad.current?.abort();runtime.current?.dispose();},[]);
- useEffect(()=>{const old=document.title;document.title='Ask Himanshu AI | Professional portfolio';return()=>{document.title=old;};},[]);
  const reset=()=>{controller.current?.abort();runtime.current?.engine.interruptGenerate();controller.current=null;setBusy(false);setMessage('');setReplies([]);setError('');setPartial('');setTrace([]);};
  const submit=async(event)=>{event.preventDefault();if(!message.trim()||busy)return;const question=message.trim();const request=new AbortController();controller.current=request;setBusy(true);setError('');setPartial('');setTrace([]);
  try{const result=await runAgent({engine:runtime.current?.engine,message:question,mode,signal:request.signal,onDelta:text=>{if(controller.current===request)setPartial(text);},onTrace:step=>{if(controller.current===request)setTrace(items=>[...items,step]);}});if(controller.current!==request)return;setReplies(items=>[...items,{question,...result}]);setMessage('');}

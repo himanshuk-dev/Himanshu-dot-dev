@@ -4,9 +4,9 @@ import remplr1CustomerJourney from "../../static/projectData/Remplr1-customer-jo
 
 const RemplrData = {
   ...projectSummaries["remplr-veg"],
-  
+
   backgroundColor: "#FFF6F3",
-  
+
   demoVideo: "https://www.youtube.com/embed/9KFV8DqMros?si=vAL3LCqUQ4GNw3kI",
   github: "https://github.com/coderhimanshu1/REMPLR-1.0",
   liveLink: "https://remplr.onrender.com/",

@@ -3,10 +3,10 @@ import craftMyCardImage from "../../static/projects/craftmycard.png";
 
 const CraftMyCardData = {
   ...projectSummaries["craftmycard"],
-  
+
   backgroundColor: "#FFF8F1",
   backgroundImage: craftMyCardImage,
-  
+
   demoVideo: "",
   github: "",
   liveLink: "https://craftmycard.com/",

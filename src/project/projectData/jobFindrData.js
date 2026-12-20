@@ -1,9 +1,9 @@
 import projectSummaries from '../../content/projectSummaries.json';
 const JobFindrData = {
   ...projectSummaries["Job-Findr"],
-  
+
   backgroundColor: "#FFFAE6",
-  
+
   demoVideo: "https://www.youtube.com/embed/7PRzSLfWFjs?si=qW0Dp6FD7h4hjDOI",
   github: "https://github.com/coderhimanshu1/React-Job-Findr",
   liveLink: "https://job-findr.onrender.com/",

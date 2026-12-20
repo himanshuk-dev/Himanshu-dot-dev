@@ -5,12 +5,12 @@ import showcase from "../../static/projects/homeai-showcase.png";
 // The linked repository contains the showcase source, not the private runtime.
 const HomeAIData = {
   ...projectSummaries["homeai"],
-  
+
   tagline: "Personal AI. Private by design. Built at home.",
   backgroundColor: "#e5eeea",
   backgroundImage: showcase,
   imageAlt: "HomeAI engineering showcase with its private-by-design introduction and conceptual infrastructure diagram",
-  
+
   liveLink: "https://homeai.himanshu.dev",
   liveLinkLabel: "Explore HomeAI Showcase",
   github: "https://github.com/himanshuk-dev/homeai",

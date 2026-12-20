@@ -1,9 +1,9 @@
 import projectSummaries from '../../content/projectSummaries.json';
 const Jeopardy = {
   ...projectSummaries["jeopardy"],
-  
+
   backgroundColor: "#F2F4E7",
-  
+
   demoVideo: "https://www.youtube.com/embed/YSdi5E9yQ_I?si=zsG0sVRkxNpNA4gn",
   liveLink: "https://jeopardy-game1.surge.sh/",
   role: "Frontend Engineer",

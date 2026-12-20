@@ -90,3 +90,19 @@ test('Remplr case study includes section navigation and project-specific metadat
   expect(screen.getByRole('button', { name: /Play Remplr.*demo/ })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /Watch demo on YouTube/ })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=8b2YMKrCO0w');
 });
+
+test('unknown project routes provide a recovery link', () => {
+ window.history.replaceState({}, '', '/v1/projects/not-a-project');
+ render(<App />);
+ expect(screen.getByRole('heading',{name:'Page not found.'})).toBeInTheDocument();
+ expect(screen.getByRole('link',{name:'Return to portfolio'})).toHaveAttribute('href','/v1');
+});
+
+test('metadata returns to the profile after leaving a case study', () => {
+ window.history.replaceState({}, '', '/v1/projects/ctxsplice');
+ render(<App />);
+ expect(document.title).toMatch(/^CtxSplice/);
+ fireEvent.click(screen.getByRole('link',{name:'← All engineering work'}));
+ expect(document.title).toBe('Himanshu Kumar | Software Engineer');
+ expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute('href','https://himanshu.dev/v1');
+});
