@@ -88,14 +88,11 @@ const V1Nav = () => {
           onClick={toggleTheme}
           aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
         >
-          <Typography className="v1-theme-label" component="span">
-            Light
-          </Typography>
           <Box className="v1-theme-track">
             <Box className="v1-theme-thumb" />
           </Box>
           <Typography className="v1-theme-label" component="span">
-            Dark
+            {theme === "dark" ? "Light mode" : "Dark mode"}
           </Typography>
         </ButtonBase>
         <Button
