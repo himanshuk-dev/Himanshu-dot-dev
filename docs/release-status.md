@@ -1,53 +1,55 @@
-# Release status — 2026-12-19
+# Release status — 2026-12-20
 
-Branch: `portfolio-2027-redesign`. Prepared as a static release candidate; not published.
+Branch: `portfolio-2027-redesign`. Ready for owner publication review; not deployed.
 
 ## Completed
 
-- Engineering-focused homepage, current SSC title/dates, leadership and public
-  initiative summaries, evidence-linked competencies and project filtering.
-- Detailed existing case studies plus the browser-agent architecture case study.
-- Shared profile, project summaries and retrieval records. Public-only knowledge.
-- Read-only browser agent with optional WebLLM/Qwen, validated public tools,
-  execution trace, evidence fallback and bounded recruiter requirement checks.
-- Video playback exercised in Chrome; agent model planning/retrieval/generation
-  and sources exercised in Chrome earlier in this implementation.
-- Generated metadata for 14 public routes, canonical navigation, sitemap,
-  structured profile/project data, valid image filenames and not-found recovery.
-- Legacy pages remain accessible with noindex on client navigation.
-- Public-link protocol checks, escaped feed content, skip links, focus styling,
-  theme refinements and a usable offline/unsupported-device assistant path.
-- Current static Render Blueprint, response headers, cache rules and report-only CSP.
-- CI checks, artifact validation and a documented dependency review.
+- Engineering-focused homepage, SSC role dated August 2025–Present, leadership,
+  competencies linked to evidence, project filtering and detailed case studies.
+- Six professional discovery questions, keyboard focus on question selection,
+  optional browser model controls and bounded recruiter evidence checks.
+- Read-only portfolio agent: validated public tools, actual execution trace,
+  evidence-search fallback and optional WebLLM/Qwen in a worker. No paid API
+  is required by the public UI.
+- Shared profile, project summaries and public-only retrieval records.
+- Printable `/v1/resume` generated from shared content replaces the outdated
+  hosted résumé as the primary résumé link.
+- Responsive navigation, accessible project links, theme and video controls.
+- Metadata for 15 public routes, sitemap, structured data, not-found recovery,
+  escaped feed content and protocol checks on public links.
+- Static Render Blueprint, prepared response headers, cache rules and report-only
+  CSP; CI checks and generated-artifact validation.
 
-## Verified for this candidate
+## Verification
 
-26 frontend/content tests, 14 backend tests and one metadata-generation test pass.
-The CI-mode production build passes. Generated artifacts have no source maps or
-.env files, and their referenced static assets exist. An earlier pushed retrieval
-commit also completed GitHub Actions successfully. Final workflow status should be
-checked for the latest pushed SHA.
+28 frontend/content tests, 14 backend tests and one metadata-generation test pass.
+The CI-mode production build passes. Artifact checks found no source maps or .env
+files and no missing referenced static assets. GitHub Actions passed for résumé
+commit `910103c` (run 50601949043).
 
-`npm run audit:browser` found no advisory matches in its tracked browser-runtime
-closure after updating React Router. The full dependency tree still has 66 reported
-advisories, including one critical legacy-tooling advisory. See dependency-review.md
-for scope and limits. Static publication does not require exposing this tooling.
+Browser control reconnected. Homepage, assistant, Remplr case study and printable
+résumé snapshot audits reported zero failed checks and scores of 100 for
+accessibility, best practices, SEO and agentic browsing. Desktop and 390px mobile
+layouts were reviewed, including navigation, theme controls and horizontal overflow.
+These are sampled automated checks, not a WCAG conformance certification or a
+performance/Core Web Vitals measurement. The résumé desktop rendering was visually
+reviewed. Video playback and optional model planning/retrieval/generation were
+exercised in Chrome during this implementation. The current production assistant
+also passed its snapshot audit.
 
-## Remaining review gates
+`npm run audit:browser` found no advisory matches in the tracked browser-runtime
+closure. The full dependency tree still has 66 reported advisories, including one
+critical legacy-tooling advisory. See [dependency review](dependency-review.md) for
+scope and limits; this remains maintenance work rather than a claim of zero risk.
 
-Final review of the current production build at desktop and mobile sizes is blocked
-by tool connectivity: Chrome DevTools timed out establishing its connection twice,
-and native Chrome access failed to start its pipe. This is not a missing user
-permission or an application error. Prior browser checks do not substitute for a
-final review after the dependency updates. No Lighthouse, Core Web Vitals or WCAG
-conformance result is claimed for this candidate.
+## Publication steps and limits
 
-Once browser control reconnects, review homepage, both themes, navigation, case
-studies, video playback, résumé modal and external résumé access, assistant model
-loading/cancel/unload, evidence-only mode, recruiter output, keyboard access and
-report-only CSP messages. Also inspect the actual hosting response headers in staging.
-Model downloads and generative outputs remain explicitly experimental and optional;
-recognized recruiter terms are bounded rather than an exhaustive job analysis.
+Owner approval is required before deployment, merge or PR creation; none has been
+performed. Follow [deployment steps](deployment.md), then verify actual hosting
+response headers and report-only CSP messages in staging. The local static preview
+cannot verify Render header behavior. Static route bodies remain client rendered.
 
-Public deployment still requires the owner's approval. No deployment, merge or PR
-creation has been performed. See deployment.md for the prepared deployment steps.
+Optional model downloads and generative answers remain experimental and depend on
+WebGPU/device capacity. Evidence search works without the download. Recruiter
+checks cover recognized terms and do not represent exhaustive job analysis or a
+hiring decision. Legacy pages retain their existing hosted résumé links.
