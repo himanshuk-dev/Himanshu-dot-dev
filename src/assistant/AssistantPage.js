@@ -4,7 +4,14 @@ import V1Nav from '../v1/V1Nav';
 import { profile } from '../content/profile';
 import knowledge from '../content/knowledge.json';
 import './assistant.css';
-const starters=['Tell me about HomeAI.','How does CtxSplice handle data integrity?','What is Himanshu’s leadership experience?'];
+const starters = [
+  'Who is Himanshu, and what is his background?',
+  'What are Himanshu’s main engineering skills?',
+  'What does Himanshu do at Shared Services Canada?',
+  'What is his technical leadership and mentoring experience?',
+  'Which projects demonstrate his AI and infrastructure experience?',
+  'How does CtxSplice reflect his approach to reliability and data integrity?',
+];
 export default function AssistantPage(){
  const [mode,setMode]=useState('chat'),[message,setMessage]=useState(''),[replies,setReplies]=useState([]),[busy,setBusy]=useState(false),[error,setError]=useState(''),[partial,setPartial]=useState('');const controller=useRef(null);const runtime=useRef(null);const modelLoad=useRef(null);
  const [loadingModel,setLoadingModel]=useState(false),[modelReady,setModelReady]=useState(false),[progress,setProgress]=useState(''),[trace,setTrace]=useState([]);
