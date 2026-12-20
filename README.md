@@ -31,3 +31,8 @@ storage is disabled. Production deployment and live model evaluation remain pend
 
 The assistant supports incremental responses and cancellation. Deployment preparation
 is documented in [deployment.md](docs/deployment.md). CI runs tests and build only.
+
+Release preparation and remaining review gates: [release status](docs/release-status.md).
+Project metadata is generated at build time. Use `npm run check:artifacts` with the
+same BUILD_PATH to verify the output. See [dependency review](docs/dependency-review.md)
+for the remaining CRA/tooling advisories; do not expose the dev server publicly.

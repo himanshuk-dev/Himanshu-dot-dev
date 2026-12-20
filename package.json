@@ -26,7 +26,8 @@
     "start:api": "node server/index.mjs",
     "test:api": "node --test server/*.test.mjs",
     "test:build": "node --test scripts/*.test.cjs",
-    "audit:browser": "node scripts/audit-browser.cjs"
+    "audit:browser": "node scripts/audit-browser.cjs",
+    "check:artifacts": "node scripts/check-artifacts.cjs"
   },
   "eslintConfig": {
     "extends": [

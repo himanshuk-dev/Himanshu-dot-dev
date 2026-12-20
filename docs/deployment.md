@@ -1,55 +1,65 @@
-# Deployment preparation — not deployed
+# Static deployment guide
 
-Browser WebLLM mode needs static hosting, HTTPS and access to model/runtime download
-hosts. It does not need the Node API or an OpenAI key. The API topology below applies
-only if the optional server provider is enabled in a future interface.
+The active portfolio and browser agent require static hosting and HTTPS. They do not
+require the optional Node API, an OpenAI key, or a paid inference provider.
 
-The portfolio currently has an older static-only Render configuration. It does not
-host the assistant API. No hosting resources or account settings have been changed.
+## Prepared Render configuration
 
-Recommended topology: serve static frontend assets independently, and route
-`/api/chat` to the Node service under the same public origin. Proxy responses without
-buffering so NDJSON arrives incrementally. Route `/health` for backend liveness.
-Keep the static site available if the backend is down. Never rewrite `/api/*` errors
-to the SPA's HTML fallback.
+`render.yaml` defines one static service using the current Blueprint format:
 
-## Operator configuration
+- Build: `npm ci && npm run build`, using Node 22+.
+- Publish: `build`.
+- SPA fallback: rewrite unknown paths to `/index.html`.
+- Public project and assistant routes also have generated metadata HTML files.
+- Hashed static assets receive immutable cache headers.
+- Nosniff, strict-origin referrers, frame protection and restricted device permissions
+  are configured. CSP is report-only until browser/header compatibility is reviewed.
 
-- Node 22 recommended; run `npm ci`, then `npm run build` for the frontend.
-- Start API with `npm run start:api`.
-- Set AI_PROVIDER=openai, OPENAI_API_KEY, AI_MODEL, PUBLIC_ORIGIN, and
-  AI_DAILY_REQUEST_LIMIT in the hosting secret/environment store.
-- API_HOST defaults to loopback. A container platform may require 0.0.0.0; set that
-  explicitly in its runtime environment. PORT is supported for platform binding.
-- Configure a provider spending cap and edge rate limiting before enabling public
-  inference. The app's in-memory counters do not survive restart or coordinate
-  across instances. Forwarded IP headers are not trusted.
-- Enable TLS at the edge. Disable request/response body logging for `/api/chat`.
-- Disable proxy buffering for `/api/chat`, allow at least the 25-second upstream
-  timeout, and bound inbound request bodies to 16 KiB.
-- Check cost limits, origin validation, 429 behaviour, cancellation, disconnects,
-  model failure, reset, unsupported claims and privacy boundaries in staging.
+No hosting resources or account settings have been changed. Applying this Blueprint
+or publishing the branch is a separate, owner-approved deployment action. Check the
+existing service name and production branch before applying it to an existing site.
+Never put keys in REACT_APP_ variables or upload `.env`, source directories or private
+reference documents. Publish only the generated `build` directory.
 
-Render's current Blueprint format uses `services` with `type: web`, `runtime: static`,
-`staticPublishPath`, and `routes` with `type: rewrite` for SPA fallback. Review the
-actual hosting topology before replacing the older `render.yaml`. Official references:
+## Model delivery
+
+Visitors must opt into downloading WebLLM/Qwen assets. Model and runtime files come
+from the dependency's configured remote hosts and may be cached by the browser.
+WebGPU, sufficient GPU memory and a compatible browser are required. Keep the
+public-evidence fallback available for every visitor. Test loading, cancel, unload,
+reset and unsupported-device behaviour after deployment. Serve over HTTPS so WebGPU
+can operate. The initial portfolio bundle does not load the inference runtime.
+
+## Release checks
+
+```sh
+npm ci
+npm run test:build
+npm run test:api
+CI=true npm test -- --watchAll=false --runInBand
+CI=true BUILD_PATH=/private/tmp/himanshu-portfolio-validation npm run build
+npm run audit:browser
+```
+
+Review homepage, project pages, assistant, legacy routes and résumé access at mobile
+and desktop widths in both themes. Confirm videos play, keyboard focus is visible,
+modal focus returns, source links work, and unknown routes provide recovery. Inspect
+social previews, sitemap and the deployed response headers. No WCAG conformance or
+Core Web Vitals certification is claimed by the unit tests.
+
+The current dependency report and limitations are in `dependency-review.md`. Do not
+expose the CRA development server publicly. CI builds trusted source and does not
+deploy. A future tooling migration should address the remaining development-tree
+advisories without npm's destructive forced replacement of react-scripts.
+
+## Optional server provider
+
+The preserved Node provider path is not used by the public browser UI. If enabled
+in a future interface, configure same-origin `/api/chat` routing, a funded provider
+project, server-only secrets, shared/edge abuse limits, spending controls and privacy
+review. The server supports loopback by default, API_HOST/PORT overrides and
+`GET /health`. See `ai-assistant.md` for its request and streaming contracts.
+
+Official hosting references:
 https://render.com/docs/blueprint-spec
 https://render.com/docs/redirects-rewrites
-
-Recommended edge headers: X-Content-Type-Options: nosniff;
-Referrer-Policy: strict-origin-when-cross-origin; X-Frame-Options: DENY for portfolio
-pages (this does not prevent outbound video embeds); and a CSP first in report-only
-mode. CSP must account for MUI/Emotion styles, Google fonts, YouTube embeds, Google
-Drive résumé previews, Calendly and legacy blog images. Test both versions before
-enforcement; do not use a policy that silently breaks the existing features.
-
-## Pending release gates
-
-No live key/model is configured in this session. Mock browser checks and automated
-tests do not validate live-model grounding. Run the questions in
-`server/evaluations.json` against the selected model and inspect claims and source
-alignment manually. Test recruiter descriptions containing misleading qualifications
-and embedded instructions. Do not paste private reference materials into evaluations.
-
-GitHub Actions verifies tests and build without model keys. It does not deploy.
-Public deployment requires owner approval after staging review.
