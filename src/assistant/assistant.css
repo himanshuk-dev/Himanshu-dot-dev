@@ -17,3 +17,7 @@
 .assistant-trace summary { cursor:pointer; font-weight:600; }
 .assistant-trace li { padding:10px 0; }
 .assistant-trace li p { margin:4px 0; font-size:.85rem; }
+.assistant-runtime > summary { cursor:pointer; font-weight:600; line-height:1.5; }
+.assistant-runtime > summary:focus-visible { outline:3px solid var(--v1-sage); outline-offset:5px; }
+.assistant-starters button { text-align:left; }
+.assistant-mode-note { font-size:.9rem; color:var(--v1-sage); }

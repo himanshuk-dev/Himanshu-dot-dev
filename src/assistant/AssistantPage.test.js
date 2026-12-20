@@ -26,3 +26,12 @@ test('recruiter mode uses the bounded local workflow and reports errors',async()
  expect(await screen.findByRole('alert')).toHaveTextContent('Browser model unavailable');
  expect(runAgent.mock.calls[0][0].mode).toBe('recruiter');
 });
+
+test('suggested questions fill and focus the editor without submitting',()=>{
+ render(<MemoryRouter><AssistantPage/></MemoryRouter>);
+ fireEvent.click(screen.getByRole('button',{name:'Who is Himanshu, and what is his background?'}));
+ const input=screen.getByLabelText('Your question');
+ expect(input).toHaveValue('Who is Himanshu, and what is his background?');
+ expect(input).toHaveFocus();
+ expect(runAgent).not.toHaveBeenCalled();
+});
