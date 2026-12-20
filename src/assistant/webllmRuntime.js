@@ -10,7 +10,7 @@ export async function createBrowserRuntime(onProgress, signal) {
   if (signal.aborted) cancel();
   try {
     const engine = await Promise.race([aborted, CreateWebWorkerMLCEngine(worker, MODEL_ID, {
-      initProgressCallback: report => { if(!signal.aborted) onProgress(report.text); },
+      initProgressCallback: report => { if(!signal.aborted) onProgress(`Preparing browser model: ${Math.round(Math.max(0, Math.min(1, report.progress || 0))*100)}%`); },
     }, { context_window_size: 4096 })]);
     return { engine, dispose: () => worker.terminate() };
   } catch (error) {worker.terminate();throw error;}

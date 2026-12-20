@@ -11,6 +11,7 @@ const ContactSection = () => {
           Ready to collaborate? Reach out via LinkedIn or send an email.
         </Typography>
         <Box className="v1-contact-actions">
+          <Button className="v1-button ghost" component="a" href={profile.contact.github} target="_blank" rel="noopener noreferrer">Explore GitHub</Button>
           <Button
             className="v1-button primary"
             component="a"

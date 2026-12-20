@@ -93,3 +93,8 @@
 .v1-project-page .v1-project-hero h1 { font-size:clamp(2.25rem,4vw,4rem); line-height:1.12; margin:20px 0 24px; overflow-wrap:break-word; }
 .engineering-case-nav { display:flex; flex-wrap:wrap; gap:12px 24px; padding:20px 8vw; border-top:1px solid var(--v1-border); }
 .engineering-case-nav a { color:var(--v1-sage); font-size:.9rem; text-underline-offset:5px; }
+[data-theme="dark"] .v1-nav-left img { filter:invert(1); }
+.v1-modal.MuiPaper-root { color:var(--v1-ink); background:var(--v1-surface-strong); }
+.v1-modal .v1-button.MuiButton-root { color:var(--v1-ink); }
+.v1-modal :is(a,button):focus-visible { outline:3px solid var(--v1-sage); outline-offset:4px; }
+@media(max-width:600px) { .v1-modal.MuiPaper-root { margin:12px; padding:12px; } .v1-modal-actions { flex-wrap:wrap; } }
