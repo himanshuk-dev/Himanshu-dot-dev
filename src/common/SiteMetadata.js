@@ -1,9 +1,10 @@
 import {useEffect} from 'react';
-import {useLocation} from 'react-router-dom';
+import {useLocation} from 'react-router';
 import {profile} from '../content/profile';
 import projects from '../content/projectSummaries.json';
 export default function SiteMetadata(){
- const {pathname}=useLocation();
+ const location=useLocation();
+ const pathname=location.pathname.replace(/\/+$/,'') || '/';
  useEffect(()=>{
   const key=pathname.match(/^\/v[01]\/projects\/([^/]+)\/?$/)?.[1];
   const project=key&&projects[key];

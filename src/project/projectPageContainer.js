@@ -1,6 +1,6 @@
 import NotFound from "../common/NotFound";
 import React from "react";
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import ProjectPage from "./projectPage";
 import ProjectData from "./projectData";
 

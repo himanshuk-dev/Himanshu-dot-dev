@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router";
 import { withBasePath, withV1BasePath } from "../common/siteMeta";
 import "./v1.css";
 import "./engineering.css";
@@ -18,7 +18,7 @@ const V1_SECTIONS = [
 const V1Nav = () => {
   const [theme, setTheme] = useState("light");
   const location = useLocation();
-  const isV1Home = location.pathname === "/v1";
+  const isV1Home = /^\/v1\/?$/.test(location.pathname);
 
   useEffect(() => {
     let stored;

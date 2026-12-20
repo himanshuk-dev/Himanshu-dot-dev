@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import "../static/styles/common/navBar.css";
 import "../static/styles/desktop_styles.css";
 import Logo from "../static/icons/logo.png";

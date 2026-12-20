@@ -1,6 +1,6 @@
 import { competencies } from "../../content/profile";
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 export default function CompetenciesSection() {
   return <section className="v1-section engineering-expertise" id="v1-skills" aria-labelledby="expertise-title">

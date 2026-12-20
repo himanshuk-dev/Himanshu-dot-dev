@@ -1,11 +1,11 @@
 import knowledge from "../content/knowledge.json";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 import DemoVideo from "../project/DemoVideo";
 import ProjectEvidence from "../project/ProjectEvidence";
 import React, { useEffect } from "react";
 import { Box, Button, Container, Typography } from "@mui/material";
 import V1Nav from "./V1Nav";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import "./v1Project.css";
 
 const V1ProjectPage = ({ projectData }) => {
@@ -15,7 +15,7 @@ const V1ProjectPage = ({ projectData }) => {
   }, []);
 
   const { pathname } = useLocation();
-  const publicRecord = knowledge.find(record => record.url === pathname);
+  const publicRecord = knowledge.find(record => record.url === pathname.replace(/\/+$/, ''));
   const {
     projectName,
     description,
