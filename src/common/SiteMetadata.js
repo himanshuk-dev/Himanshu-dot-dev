@@ -25,7 +25,7 @@ export default function SiteMetadata(){
   canonicalLink.href=`https://himanshu.dev${canonical}`;
   let robots=document.querySelector('meta[name="robots"]');
   if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.appendChild(robots);}
-  robots.content=known?'index,follow':'noindex,follow';
+  robots.content=known&&!pathname.startsWith('/v0')?'index,follow':'noindex,follow';
   let schema=document.getElementById('portfolio-schema');
   if(!schema){schema=document.createElement('script');schema.id='portfolio-schema';schema.type='application/ld+json';document.head.appendChild(schema);}
   schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':project?'CreativeWork':home?'Person':'WebPage',name:home?profile.name:title,description,url:`https://himanshu.dev${canonical}`});

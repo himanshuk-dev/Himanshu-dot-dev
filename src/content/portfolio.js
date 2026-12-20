@@ -74,11 +74,11 @@ export const timelineHighlights = [
       role: "Software Engineer",
       company: "Shared Services Canada",
       description:
-        "At Shared Services Canada, I design and deliver AI-enabled and rule-based systems that support federal operational decision-making. I own full-stack delivery across React/MUI frontends and Django/PostgreSQL services, translating policy and business rules into auditable workflows and building data-driven tools for intake, evaluation, and reporting.",
+        "At Shared Services Canada, I build AI-enabled applications and rule-based workflows, working across React/MUI interfaces, Django services and PostgreSQL. I also contribute to technical reviews, engineering practices and delivery coordination.",
       impact: [
-        "Shipped production systems across predictive AI, rule-based engines, and risk/fraud detection workflows.",
-        "Delivered secure, scalable APIs and data-driven interfaces for analytics, automation, and evaluation logic.",
-        "Led UI/UX implementation for internal tools (job management, rule configuration, and reporting).",
+        "Contributed to AI-enabled application delivery and rule-based workflows.",
+        "Built API-driven interfaces and backend services.",
+        "Supported UI/UX implementation for internal applications.",
         "Mentored engineers, led sprint initiatives, and aligned delivery with policy and operational standards.",
       ],
     },

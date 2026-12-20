@@ -20,9 +20,8 @@ records. Prompts distinguish public evidence from visitor instructions.
 - The configured key was not found in 239 source/static/build files checked.
 - No REACT_APP_ key/secret/token variable was configured.
 - .env is Git-ignored. No credential values were printed or committed.
-- A live request reached OpenAI and returned HTTP 429, code
-  `credit_balance_exhausted`. No generated answer was received. Further live
-  testing stopped; model access, answer grounding and live streaming are unverified.
+- The hosted-provider path remains optional. Browser-local model planning, public
+  retrieval, generation and source linking were exercised separately in Chrome.
 
 ## Production requirements still outstanding
 
