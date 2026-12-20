@@ -24,16 +24,14 @@ const WorkSection = ({ featuredProjects }) => {
             <Card
               key={project.title}
               className="v1-work-card v1-reveal"
-              component={Link}
-              to={withV1BasePath(`/projects/${project.linkData}`)}
-              aria-label={`View ${project.title} project details`}
+              component="article"
               elevation={0}
             >
               <Box className="v1-work-copy">
                 <Box className="v1-work-header">
                   <Box className="v1-work-thumb">
                     <Box component="img" loading="lazy" src={project.image} alt={project.imageAlt || project.title} />
-                    <Typography component="h3">{project.title}</Typography>
+                    <Typography component="h3"><Link className="engineering-project-link" to={withV1BasePath(`/projects/${project.linkData}`)}>{project.title}</Link></Typography>
                   </Box>
                 </Box>
                 <Typography component="p">{project.description}</Typography>

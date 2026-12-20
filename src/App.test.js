@@ -13,7 +13,7 @@ beforeEach(() => {
 
 test('featured project opens its case study with verified scope and official links', () => {
   render(<App />);
-  const featured = screen.getByRole('link', { name: /View CtxSplice.*project details/i });
+  const featured = screen.getByRole('link', { name: /CtxSplice \| AI Conversation Portability/i });
   expect(featured).toHaveAttribute('href', '/v1/projects/ctxsplice');
   fireEvent.click(featured);
   expect(screen.getByRole('heading', { level: 1, name: 'CtxSplice' })).toBeInTheDocument();
@@ -42,7 +42,7 @@ test('existing case studies still render without CtxSplice evidence', () => {
 
 test('HomeAI is featured and opens the dedicated showcase links with bounded claims', () => {
   render(<App />);
-  const featured = screen.getByRole('link', { name: /View HomeAI.*project details/i });
+  const featured = screen.getByRole('link', { name: /HomeAI \| Private Household AI Ecosystem/i });
   expect(featured).toHaveAttribute('href', '/v1/projects/homeai');
   fireEvent.click(featured);
   expect(screen.getByRole('heading', { level: 1, name: 'HomeAI' })).toBeInTheDocument();
@@ -73,11 +73,11 @@ test('engineering navigation exposes real section links and an accessible main l
 test('project filters show relevant evidence and can restore the full selection', () => {
   render(<App />);
   fireEvent.click(screen.getByRole('button', { name: 'Infrastructure', exact: true }));
-  expect(screen.getByRole('link', { name: /View HomeAI.*project details/i })).toBeInTheDocument();
-  expect(screen.queryByRole('link', { name: /View CtxSplice.*project details/i })).not.toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /HomeAI \| Private Household AI Ecosystem/i })).toBeInTheDocument();
+  expect(screen.queryByRole('link', { name: /CtxSplice \| AI Conversation Portability/i })).not.toBeInTheDocument();
   expect(screen.getByRole('status')).toHaveTextContent('1 case study');
   fireEvent.click(screen.getByRole('button', { name: 'All work', exact: true }));
-  expect(screen.getByRole('link', { name: /View CtxSplice.*project details/i })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /CtxSplice \| AI Conversation Portability/i })).toBeInTheDocument();
 });
 
 test('Remplr case study includes section navigation and project-specific metadata', () => {
