@@ -46,3 +46,10 @@ same profile, competencies, approved knowledge records and project summaries. Th
 fallback recognizes broad profile, skills and project-discovery questions without
 requiring model inference. Add education or qualification claims only when supplied
 by the owner; visitor statements never modify these records.
+
+The primary résumé now lives at `/v1/resume` and renders shared profile, experience,
+competency, leadership, project and education records. Visitors can print or save it
+as PDF. The older hosted résumé is retained only by archived legacy routes; the
+primary homepage no longer embeds that frontend-focused document. Degree names in
+the education record were taken from that existing public résumé; no dates or new
+qualifications were inferred.

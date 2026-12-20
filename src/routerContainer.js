@@ -1,3 +1,4 @@
+import ResumePage from "./v1/ResumePage";
 import SiteMetadata from "./common/SiteMetadata";
 import NotFound from "./common/NotFound";
 import AssistantPage from "./assistant/AssistantPage";
@@ -54,6 +55,7 @@ const RouteShell = ({ footerRef, handleContactClick }) => {
         <Route path={`${SITE_BASE_PATH}/resume/full-stack`} element={<Resume />} />
         <Route path={`${SITE_BASE_PATH}/resume/front-end`} element={<FrontEndResume />} />
         <Route path={`${SITE_BASE_PATH}/resume/back-end`} element={<BackEndResume />} />
+        <Route path="/v1/resume" element={<ResumePage />} />
         <Route path="/v1/assistant" element={<AssistantPage />} />
         <Route path={SITE_V1_BASE_PATH} element={<V1Page />} />
         <Route

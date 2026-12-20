@@ -113,3 +113,10 @@ test('reserved object names are treated as missing projects', () => {
  expect(screen.getByRole('heading',{name:'Page not found.'})).toBeInTheDocument();
  expect(document.title).toBe('Page not found | Himanshu Kumar');
 });
+
+test('resume page uses the current shared professional content',()=>{
+ window.history.replaceState({}, '', '/v1/resume');render(<App/>);
+ expect(screen.getByRole('heading',{name:'Software Engineer · Shared Services Canada'})).toBeInTheDocument();
+ expect(screen.getByRole('button',{name:'Print or save as PDF'})).toBeInTheDocument();
+ expect(document.title).toBe('Resume | Himanshu Kumar');
+});

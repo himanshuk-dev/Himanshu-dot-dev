@@ -15,8 +15,9 @@
       "email": "himanshuk.kumar01@gmail.com"
     },
     "resume": {
-      "url": "https://drive.google.com/file/d/19EwcyrWnL7H6x_HtCieXFjNImxGAoHOI/view?usp=sharing",
-      "preview": "https://drive.google.com/file/d/19EwcyrWnL7H6x_HtCieXFjNImxGAoHOI/preview"
+      "path": "/v1/resume",
+      "url": "https://himanshu.dev/v1/resume",
+      "preview": "https://himanshu.dev/v1/resume"
     }
   },
   "competencies": [

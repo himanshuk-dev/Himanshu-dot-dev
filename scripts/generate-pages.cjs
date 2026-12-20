@@ -6,10 +6,10 @@ const base = 'https://himanshu.dev';
 const escape = value => String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function generatePages(root) {
  const template=fs.readFileSync(path.join(root,'index.html'),'utf8');
- const pages=[{route:'/v1',title:`${profile.name} | Software Engineer`,description:profile.summary,type:'Person'},
+ const pages=[{route:'/v1/resume',title:`Resume | ${profile.name}`,description:profile.summary,type:'WebPage'},{route:'/v1',title:`${profile.name} | Software Engineer`,description:profile.summary,type:'Person'},
  {route:'/v1/assistant',title:`Ask Himanshu AI | ${profile.name}`,description:'Explore published professional evidence with a read-only browser agent and optional local AI.',type:'WebPage'},
  ...Object.entries(projects).map(([key,p])=>({route:`/v1/projects/${key}`,title:`${p.projectName} | Engineering Case Study | ${profile.name}`,description:p.description,type:'CreativeWork'}))];
- const home=pages[0];
+ const home=pages.find(page=>page.route==='/v1');
  const render=page=>{
   let html=template.replace(/<title>[^<]*<\/title>/,`<title>${escape(page.title)}</title>`);
   for(const [selector,value]of [['name="description"',page.description],['property="og:title"',page.title],['property="og:description"',page.description],['property="og:url"',base+page.route],['name="twitter:title"',page.title],['name="twitter:description"',page.description]]) {

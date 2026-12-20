@@ -2,7 +2,7 @@ import { profile } from "../../content/profile";
 import React from "react";
 import { Box, Button, Stack, Typography } from "@mui/material";
 
-const HeroSection = ({ profileImage, onResumeOpen }) => {
+const HeroSection = ({ profileImage }) => {
   return (
     <Box component="header" className="v1-hero v1-reveal" id="v1-hero">
       <Box className="v1-hero-content">
@@ -48,7 +48,8 @@ const HeroSection = ({ profileImage, onResumeOpen }) => {
             <Button
               type="button"
               className="v1-button ghost v1-cta"
-              onClick={onResumeOpen}
+              component="a"
+              href={profile.resume.path}
               disableElevation
               disableRipple
             >
