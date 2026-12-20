@@ -1,7 +1,9 @@
+import projectSummaries from '../../content/projectSummaries.json';
 import mark from '../../static/icons/logo.png';
 const PortfolioAIData = {
- projectName:'Ask Himanshu AI',
- description:'An experimental read-only portfolio agent with public-content tools, optional browser-local inference and an inspectable execution trace. The default evidence-search mode requires no model download or paid API.',
+  ...projectSummaries["portfolio-ai"],
+ 
+ 
  role:'Creator and Software Engineer',
  techStack:'React, JavaScript, WebLLM, WebGPU, Web Workers, Node.js, Jest, node:test',
  timeline:'In development · Browser agent evaluation',

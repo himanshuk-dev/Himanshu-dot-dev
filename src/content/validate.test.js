@@ -12,3 +12,11 @@ test('content validation rejects broken evidence, duplicate identities and unsaf
     'Invalid or duplicate competency: software', 'Unknown evidence project: missing', 'Public external links must use HTTPS',
   ]));
 });
+
+test('every case study has centralized title and summary', () => {
+  for (const project of Object.values(projects)) {
+    expect(typeof project.projectName).toBe('string');
+    expect(project.projectName.length).toBeGreaterThan(0);
+    expect(typeof project.description).toBe('string');
+  }
+});

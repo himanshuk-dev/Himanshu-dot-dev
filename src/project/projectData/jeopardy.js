@@ -1,8 +1,9 @@
+import projectSummaries from '../../content/projectSummaries.json';
 const Jeopardy = {
-  projectName: "Jeopardy",
+  ...projectSummaries["jeopardy"],
+  
   backgroundColor: "#F2F4E7",
-  description:
-    "Jeopardy quiz show replica based on Javascript and DOM manipulation. The game utilized fundamentals of Object oriented programming and populate the game board by get request from Joepardy API. The questions are hidden at start. Once player start playing and select category, the first click displays the question and second click reveals the answer.",
+  
   demoVideo: "https://www.youtube.com/embed/YSdi5E9yQ_I?si=zsG0sVRkxNpNA4gn",
   liveLink: "https://jeopardy-game1.surge.sh/",
   role: "Frontend Engineer",

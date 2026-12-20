@@ -1,14 +1,15 @@
+import projectSummaries from '../../content/projectSummaries.json';
 // import eliteKitchenFindsArchitecture from "../../static/projectData/EliteKitchenFinds-Architecture.png";
 // import eliteKitchenFindsDbSchema from "../../static/projectData/EliteKitchenFinds-Database-Schema.png";
 // import EliteKitchenFindsComponentStructure from "../../static/projectData/EliteKitchenFinds-component-structure.png";
 import eliteKitchenFindsImage from "../../static/images/elitekitchenfinds.png";
 
 const EliteKitchenFindsData = {
-  projectName: "Elite Kitchen Finds | Kitchenware E-commerce Platform",
+  ...projectSummaries["elitekitchenfinds"],
+  
   backgroundColor: "#ECEFED",
   backgroundImage: eliteKitchenFindsImage,
-  description:
-    "Elite Kitchen Finds, meticulously designed and developed for a client, presents a handpicked collection of superior kitchen essentials. This e-commerce platform is crafted to provide a premier destination for high-quality kitchenware, offering a seamless shopping experience with a curated selection of top-rated products.",
+  
   demoVideo: "https://www.youtube.com/embed/MMCMi9ZtZEA?si=f1hkY2vQ7KRxhtw2",
   github: "",
   liveLink: "https://elitekitchenfinds.com/",

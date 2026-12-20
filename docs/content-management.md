@@ -30,3 +30,8 @@ The assistant uses an explicit record allowlist in `src/content/knowledge.json`,
 plus shared profile and competency data. Project pages render these public summaries
 from the same records. Keep stable IDs and public source links when updating entries.
 Never index all source files or private attachments. Recruiter Mode is implemented as an MVP; see `ai-assistant.md` for limitations.
+
+Project titles and overview descriptions are centralized in
+`src/content/projectSummaries.json`. Detailed project modules spread their matching
+record, so metadata generation and case-study rendering use the same text. Add new
+projects to both the registry and this summary file.
