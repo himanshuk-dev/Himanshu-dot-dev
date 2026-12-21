@@ -1,6 +1,7 @@
-# Release status — 2026-12-20
+# Release status — 2026-12-21
 
-Branch: `portfolio-2027-redesign`. Ready for owner publication review; not deployed.
+Release PR: [#13](https://github.com/himanshuk-dev/Himanshu-dot-dev/pull/13).
+Owner authorized PR review, merge to main and deployment on 2026-12-21.
 
 ## Completed
 
@@ -22,7 +23,7 @@ Branch: `portfolio-2027-redesign`. Ready for owner publication review; not deplo
 
 ## Verification
 
-28 frontend/content tests, 14 backend tests and one metadata-generation test pass.
+31 frontend/content tests, 14 backend tests and one metadata-generation test pass.
 The CI-mode production build passes. Artifact checks found no source maps or .env
 files and no missing referenced static assets. GitHub Actions passed for résumé
 commit `910103c` (run 50601949043).
@@ -44,10 +45,13 @@ scope and limits; this remains maintenance work rather than a claim of zero risk
 
 ## Publication steps and limits
 
-Owner approval is required before deployment, merge or PR creation; none has been
-performed. Follow [deployment steps](deployment.md), then verify actual hosting
-response headers and report-only CSP messages in staging. The local static preview
-cannot verify Render header behavior. Static route bodies remain client rendered.
+GitHub Pages is enabled with the GitHub Actions publishing source. The deployment
+workflow tests main before publishing; its run and the public HTTPS URL must be
+verified after merge. Repository-subpath links passed isolated headless Chrome
+rendering checks. Follow [deployment steps](deployment.md), then verify actual hosting
+behavior. Render-specific headers and report-only CSP are not applied by Pages.
+The custom domain still points to Render; changing its DNS is a separate cutover.
+The local static preview cannot verify hosting behavior. Static route bodies remain client rendered.
 
 Optional model downloads and generative answers remain experimental and depend on
 WebGPU/device capacity. Evidence search works without the download. Recruiter
