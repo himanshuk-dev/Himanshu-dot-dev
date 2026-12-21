@@ -1,3 +1,4 @@
+import PortfolioAIData from "../project/projectData/portfolioAIData";
 import HomeAIData from "../project/projectData/homeaiData";
 import CtxSpliceData from "../project/projectData/ctxspliceData";
 import jobFindr from "../static/projects/Job-findr.webp";
@@ -12,6 +13,7 @@ import craftMyCardImage from "../static/projects/craftmycard.png";
 import beyondSnackImage from "../static/projects/BeyondSnack.webp"; 
 
 const Projects = [
+  {id:"portfolio-ai",title:"Ask Himanshu AI | Read-only portfolio agent",linkData:"portfolio-ai",description:PortfolioAIData.description,image:PortfolioAIData.backgroundImage,imageAlt:PortfolioAIData.imageAlt,backgroundColor:PortfolioAIData.backgroundColor,ctaLabel:"Explore agent architecture"},
   {
     id: "homeai",
     title: "HomeAI | Private Household AI Ecosystem",

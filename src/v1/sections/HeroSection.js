@@ -1,19 +1,22 @@
+import { withDeploymentPath } from "../../common/siteMeta";
+import { profile } from "../../content/profile";
 import React from "react";
 import { Box, Button, Stack, Typography } from "@mui/material";
 
-const HeroSection = ({ profileImage, onResumeOpen }) => {
+const HeroSection = ({ profileImage }) => {
   return (
     <Box component="header" className="v1-hero v1-reveal" id="v1-hero">
       <Box className="v1-hero-content">
         <Typography className="v1-eyebrow" component="p">
-          Product-minded engineer
+          {profile.designation} · {profile.location}
         </Typography>
-        <Typography component="h1">Himanshu Kumar</Typography>
+        <Typography className="engineering-name" component="p">{profile.name}</Typography>
+        <Typography component="h1">{profile.headline[0]}<br />{profile.headline[1]}<br /><span>{profile.headline[2]}</span></Typography>
         <Typography className="v1-subtitle" component="p">
-          I design and build full-stack experiences that feel effortless and
-          ship fast.
+          {profile.summary}
         </Typography>
         <Stack className="v1-hero-actions" direction="row" sx={{ flexWrap: "wrap" }}>
+          <Box className="v1-cta-group"><Button component="a" href={withDeploymentPath("/v1/assistant")} className="v1-button ghost">Ask Himanshu AI</Button></Box>
           <Box className="v1-cta-group">
             <Button
               className="v1-button primary v1-cta"
@@ -25,7 +28,7 @@ const HeroSection = ({ profileImage, onResumeOpen }) => {
               View case studies
             </Button>
             <Typography className="v1-cta-detail" component="span">
-              5 featured projects
+              Software · Applied AI · Infrastructure
             </Typography>
           </Box>
           <Box className="v1-cta-group">
@@ -39,21 +42,22 @@ const HeroSection = ({ profileImage, onResumeOpen }) => {
               Contact me
             </Button>
             <Typography className="v1-cta-detail" component="span">
-              Reply in 24–48 hours
+              Let’s talk engineering
             </Typography>
           </Box>
           <Box className="v1-cta-group">
             <Button
               type="button"
               className="v1-button ghost v1-cta"
-              onClick={onResumeOpen}
+              component="a"
+              href={withDeploymentPath(profile.resume.path)}
               disableElevation
               disableRipple
             >
               View resume
             </Button>
             <Typography className="v1-cta-detail" component="span">
-              Preview before opening
+              Print or save as PDF
             </Typography>
           </Box>
         </Stack>

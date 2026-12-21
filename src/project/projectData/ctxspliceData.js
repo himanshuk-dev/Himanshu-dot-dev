@@ -1,16 +1,18 @@
+import projectSummaries from '../../content/projectSummaries.json';
 import studio from "../../static/projects/ctxsplice-studio.jpg";
 import mark from "../../static/projects/ctxsplice-mark.svg";
 
 // Claims checked against the public README, architecture guide, pyproject.toml,
 // and release-readiness review on 2026-12-01. Screenshot and mark are upstream assets.
 const CtxSpliceData = {
-  projectName: "CtxSplice",
+  ...projectSummaries["ctxsplice"],
+
   tagline: "Your AI conversations. Your data. Your control.",
   backgroundColor: "#e5eeea",
   backgroundImage: studio,
   imageAlt: "CtxSplice Migration Studio showing archive selection, privacy controls and the conversation workspace",
   badge: mark,
-  description: "A privacy-first, local-first developer tool for turning ChatGPT exports into portable Markdown and canonical JSON, or selectively migrating supported conversations and mapped projects to self-hosted Open WebUI.",
+
   github: "https://github.com/himanshuk-dev/ctxsplice",
   liveLink: "https://ctxsplice.himanshu.dev",
   liveLinkLabel: "Explore Project",

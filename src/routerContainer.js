@@ -1,11 +1,15 @@
-import React, { useRef } from "react";
+import ResumePage from "./v1/ResumePage";
+import SiteMetadata from "./common/SiteMetadata";
+import NotFound from "./common/NotFound";
+import AssistantPage from "./assistant/AssistantPage";
+import React, { useRef, useEffect } from "react";
 import {
   BrowserRouter as Router,
   Routes,
   Route,
   Navigate,
   useLocation,
-} from "react-router-dom";
+} from "react-router";
 import Home from "./homepage/home";
 import Navbar from "./common/navBar";
 import ProjectPageContainer from "./project/projectPageContainer";
@@ -18,16 +22,22 @@ import Work from "./homepage/work";
 import Resume from "./common/Resume";
 import FrontEndResume from "./common/FrontEndResume";
 import BackEndResume from "./common/BackEndResume";
-import { SITE_BASE_PATH, SITE_V1_BASE_PATH } from "./common/siteMeta";
+import { SITE_BASE_PATH, SITE_V1_BASE_PATH, deploymentBase } from "./common/siteMeta";
 import V1Page from "./v1/V1Page";
 import V1ProjectPageContainer from "./v1/V1ProjectPageContainer";
 
 const RouteShell = ({ footerRef, handleContactClick }) => {
   const location = useLocation();
-  const isV1 = location.pathname.startsWith(SITE_V1_BASE_PATH);
+  useEffect(() => {
+    if (!location.hash) return;
+    const target = document.getElementById(location.hash.slice(1));
+    target?.scrollIntoView?.({ behavior: "auto", block: "start" });
+  }, [location.pathname, location.hash]);
+  const isV1 = !location.pathname.startsWith(SITE_BASE_PATH);
 
   return (
     <>
+      <SiteMetadata />
       {!isV1 && <Navbar handleContactClick={handleContactClick} />}
       <Routes>
         <Route path="/" element={<Navigate to={SITE_V1_BASE_PATH} replace />} />
@@ -45,11 +55,14 @@ const RouteShell = ({ footerRef, handleContactClick }) => {
         <Route path={`${SITE_BASE_PATH}/resume/full-stack`} element={<Resume />} />
         <Route path={`${SITE_BASE_PATH}/resume/front-end`} element={<FrontEndResume />} />
         <Route path={`${SITE_BASE_PATH}/resume/back-end`} element={<BackEndResume />} />
+        <Route path="/v1/resume" element={<ResumePage />} />
+        <Route path="/v1/assistant" element={<AssistantPage />} />
         <Route path={SITE_V1_BASE_PATH} element={<V1Page />} />
         <Route
           path={`${SITE_V1_BASE_PATH}/projects/:projectKey`}
           element={<V1ProjectPageContainer />}
         />
+        <Route path="*" element={<NotFound withNavigation={isV1} />} />
       </Routes>
       {!isV1 && <Footer footerRef={footerRef} />}
     </>
@@ -64,7 +77,7 @@ const RouteContainer = () => {
   };
 
   return (
-    <Router>
+    <Router basename={deploymentBase || "/"}>
       <RouteShell
         footerRef={footerRef}
         handleContactClick={handleContactClick}

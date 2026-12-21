@@ -1,3 +1,4 @@
+import { safeHttpsLink } from "../common/publicLinks";
 import React, { useState, useEffect } from "react";
 import $ from "jquery";
 import "../static/styles/blog/blog.css";
@@ -8,35 +9,39 @@ const Blog = ({ username }) => {
   const [posts, setPosts] = useState([]);
   const [selectedPost, setSelectedPost] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   const extractImageUrlFromContent = (content) => {
     const parser = new DOMParser();
     const htmlDoc = parser.parseFromString(content, "text/html");
     const imgTag = htmlDoc.querySelector("figure img");
-    return imgTag ? imgTag.src : null; // Return the src if an img tag is found, otherwise null
+    return imgTag ? safeHttpsLink(imgTag.src) : null; // Return the src if an img tag is found, otherwise null
   };
 
   useEffect(() => {
-    $.ajax({
+    const request = $.ajax({
       url: "https://api.rss2json.com/v1/api.json",
       method: "GET",
       dataType: "json",
       data: {
         rss_url: `https://medium.com/feed/@${username}`,
-        api_key: process.env.api_key,
       },
     })
       .done(function (response) {
         if (response.status !== "ok") {
-          throw new Error(response.message);
+          setFailed(true);
+          setIsLoading(false);
+          return;
         }
-        setPosts(response.items);
+        setPosts(Array.isArray(response.items) ? response.items : []);
         setIsLoading(false);
       })
       .fail(function (error) {
-        console.error("Error fetching Medium posts:", error);
+        if (error.statusText === "abort") return;
+        setFailed(true);
         setIsLoading(false);
       });
+    return () => request.abort();
   }, [username]);
 
   return (
@@ -47,6 +52,7 @@ const Blog = ({ username }) => {
           <h1>Recent Posts</h1>
         </div>
         <div className="Blog ">
+          {failed && <p role="status">Articles are temporarily unavailable. <a href="https://himanshu-dev.medium.com/">Read on Medium</a></p>}
           {isLoading ? (
             <Loading />
           ) : (
@@ -59,7 +65,7 @@ const Blog = ({ username }) => {
                     className="Blog-card"
                     onClick={() => setSelectedPost(post)}
                   >
-                    <img src={imageUrl} alt={post.title} />
+                    {imageUrl && <img src={imageUrl} alt={post.title} loading="lazy" />}
                     <small>By:{post.author}</small>
                     <h3>{post.title}</h3>
                     <span className="Blog-card-bottom">
@@ -83,11 +89,11 @@ const Blog = ({ username }) => {
                   X
                 </button>
                 <h2>{selectedPost.title}</h2>
-                <div
-                  dangerouslySetInnerHTML={{ __html: selectedPost.content }}
-                />
+                <p style={{ whiteSpace: "pre-wrap" }}>
+                  {new DOMParser().parseFromString(selectedPost.content || "", "text/html").body.textContent}
+                </p>
                 <a
-                  href={selectedPost.link}
+                  href={safeHttpsLink(selectedPost.link) || "https://himanshu-dev.medium.com/"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="Blog-overlay-button"

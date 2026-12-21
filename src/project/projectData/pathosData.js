@@ -1,10 +1,11 @@
+import projectSummaries from '../../content/projectSummaries.json';
 import pathosBadge from "../../static/icons/Pathos-badge.PNG";
 
 const PathosData = {
-  projectName: "Pathos | AI-powered Empathy enhancer [in progress]",
+  ...projectSummaries["pathos"],
+
   backgroundColor: "#F7F0F9",
-  description:
-    "Award winning AI-powered platform aiming to boost empathy and emotional intelligence in remote workplace environments. Pathos is designed with a keen focus on improving interpersonal communications by providing real-time suggestions, ensuring clearer, more effective conversations.",
+
   demoVideo: "https://www.youtube.com/embed/LbjaO1Lkncc?si=OEo8Cf-yhRpqSyYA",
   github: "https://github.com/coderhimanshu1/Pathos",
   liveLink: "",

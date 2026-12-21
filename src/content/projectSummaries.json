@@ -1,0 +1,50 @@
+{
+  "beyondsnack": {
+    "projectName": "Beyond Snack | Healthy Snacking E-commerce Platform",
+    "description": "Beyond Snack is a health-first e-commerce platform selling protein-rich snacks made without added sugar or preservatives. Developed with a custom full-stack architecture, it features a robust checkout system, admin dashboard, and responsive design aligned with the brand's vibrant visual identity."
+  },
+  "craftmycard": {
+    "projectName": "CraftMyCard | Handmade Greeting Cards [In progress]",
+    "description": "CraftMyCard is an online platform for creating and purchasing handmade greeting cards. It allows users to personalize their cards with custom designs, colors, and messages, making every card unique and special."
+  },
+  "elitekitchenfinds": {
+    "projectName": "Elite Kitchen Finds | Kitchenware E-commerce Platform",
+    "description": "Elite Kitchen Finds, meticulously designed and developed for a client, presents a handpicked collection of superior kitchen essentials. This e-commerce platform is crafted to provide a premier destination for high-quality kitchenware, offering a seamless shopping experience with a curated selection of top-rated products."
+  },
+  "ctxsplice": {
+    "projectName": "CtxSplice",
+    "description": "A privacy-first, local-first developer tool for turning ChatGPT exports into portable Markdown and canonical JSON, or selectively migrating supported conversations and mapped projects to self-hosted Open WebUI."
+  },
+  "currency-converter": {
+    "projectName": "Currency Converter",
+    "description": " App build on popular Python framework: Flask built using API: exchangerate.host. To start, click on start button and the form will appear. Users will now enter the currency codes and then the amount, which also accepts decimal values. Any incorrect entry or empty entry will display the corresponding error message. Click on convert to display the result."
+  },
+  "homeai": {
+    "projectName": "HomeAI",
+    "description": "An ongoing private, self-hosted household AI ecosystem combining local inference, persistent conversations, smart home integration and portable data. A dedicated engineering showcase documents the architecture, migration recovery, security boundaries and future roadmap."
+  },
+  "jeopardy": {
+    "projectName": "Jeopardy",
+    "description": "Jeopardy quiz show replica based on Javascript and DOM manipulation. The game utilized fundamentals of Object oriented programming and populate the game board by get request from Joepardy API. The questions are hidden at start. Once player start playing and select category, the first click displays the question and second click reveals the answer."
+  },
+  "Job-Findr": {
+    "projectName": "Job Findr | Job Search Platform",
+    "description": "Full-stack application leveraging ReactJS and Express. This project integrates a robust job search API I built using Express, providing seamless access to dynamic job data. The seamless data sharing across the site, accomplished using React's useContext hook, attests to my proficiency in building secure, intuitive, and interactive web applications."
+  },
+  "pathos": {
+    "projectName": "Pathos | AI-powered Empathy enhancer [in progress]",
+    "description": "Award winning AI-powered platform aiming to boost empathy and emotional intelligence in remote workplace environments. Pathos is designed with a keen focus on improving interpersonal communications by providing real-time suggestions, ensuring clearer, more effective conversations."
+  },
+  "portfolio-ai": {
+    "projectName": "Ask Himanshu AI",
+    "description": "An experimental read-only portfolio agent with public-content tools, optional browser-local inference and an inspectable execution trace. The default evidence-search mode requires no model download or paid API."
+  },
+  "remplr": {
+    "projectName": "Remplr | Meal Planner Platform",
+    "description": "Tailored for nutritionists, offering features like user authentication, recipe discovery, meal planning, and in-depth recipe information."
+  },
+  "remplr-veg": {
+    "projectName": "Remplr | Meal Planner Platform",
+    "description": "Tailored for nutritionists, offering features like user authentication, recipe discovery, meal planning, and in-depth recipe information."
+  }
+}

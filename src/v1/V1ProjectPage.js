@@ -1,18 +1,21 @@
+import knowledge from "../content/knowledge.json";
+import { useLocation } from "react-router";
+import DemoVideo from "../project/DemoVideo";
 import ProjectEvidence from "../project/ProjectEvidence";
-import ProjectMetadata from "../project/ProjectMetadata";
 import React, { useEffect } from "react";
 import { Box, Button, Container, Typography } from "@mui/material";
 import V1Nav from "./V1Nav";
-import useTiltHover from "./useTiltHover";
+import { Link } from "react-router";
 import "./v1Project.css";
 
 const V1ProjectPage = ({ projectData }) => {
-  useTiltHover();
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
+  const { pathname } = useLocation();
+  const publicRecord = knowledge.find(record => record.url === pathname.replace(/\/+$/, ''));
   const {
     projectName,
     description,
@@ -48,10 +51,17 @@ const V1ProjectPage = ({ projectData }) => {
     { label: "Component Design", src: componentStructure },
   ].filter((item) => item.src);
 
+  const sections = [
+    { id: 'case-approach', label: 'Engineering approach' },
+    ...(keyChallenges?.length ? [{ id: 'case-challenges', label: 'Challenges' }] : []),
+    ...(learnings?.length ? [{ id: 'case-lessons', label: 'Lessons learned' }] : []),
+  ];
   return (
     <Box className="v1-page v1-project-page">
-      <ProjectMetadata project={projectData} />
+      <a className="engineering-skip" href="#case-study-main">Skip to case study</a>
       <V1Nav />
+      <main id="case-study-main">
+      <div className="engineering-case-back"><Link to="/v1#v1-work">← All engineering work</Link></div>
       <Box component="header" className="v1-project-hero">
         <Box className="v1-project-hero-content">
           <Typography className="v1-eyebrow" component="p">
@@ -113,16 +123,7 @@ const V1ProjectPage = ({ projectData }) => {
         </Box>
         <Box className="v1-project-hero-media">
           {demoVideo ? (
-            <Box className="v1-project-video">
-              <Box
-                component="iframe"
-                src={demoVideo}
-                title={`${projectName} demo`}
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
-            </Box>
+            <DemoVideo src={demoVideo} title={`${projectName} demo`} />
           ) : (
             backgroundImage && (
               <Box component="img" src={backgroundImage} alt={projectData.imageAlt || projectName} />
@@ -131,11 +132,15 @@ const V1ProjectPage = ({ projectData }) => {
         </Box>
       </Box>
 
+      <nav className="engineering-case-nav" aria-label="Case study sections">
+        {sections.map(section => <a key={section.id} href={`#${section.id}`}>{section.label}</a>)}
+      </nav>
+      {publicRecord && <section className="v1-project-section" aria-label="Public project summary"><h2>Project at a glance</h2><p>{publicRecord.text}</p></section>}
       <ProjectEvidence project={projectData} />
 
-      <Box component="section" className="v1-project-section">
+      <Box component="section" className="v1-project-section" id="case-approach">
         <Container className="v1-section-inner" disableGutters maxWidth={false}>
-          <Typography component="h2">Development Process</Typography>
+          <Typography component="h2">Engineering approach</Typography>
           {processImages.length > 0 && (
             <Box className="v1-project-gallery">
               {processImages.map((item) => (
@@ -167,7 +172,7 @@ const V1ProjectPage = ({ projectData }) => {
       </Box>
 
       {keyChallenges && (
-        <Box component="section" className="v1-project-section">
+        <Box component="section" className="v1-project-section" id="case-challenges">
           <Container className="v1-section-inner" disableGutters maxWidth={false}>
             <Typography component="h2">Key Challenges</Typography>
             <Box className="v1-project-challenges">
@@ -188,9 +193,9 @@ const V1ProjectPage = ({ projectData }) => {
       )}
 
       {learnings && (
-        <Box component="section" className="v1-project-section">
+        <Box component="section" className="v1-project-section" id="case-lessons">
           <Container className="v1-section-inner" disableGutters maxWidth={false}>
-            <Typography component="h2">What I Learned</Typography>
+            <Typography component="h2">Lessons learned</Typography>
             <Box className="v1-project-learnings">
               {learnings.map((item) => (
                 <Box className="v1-project-learning" key={item.header || item.text}>
@@ -214,6 +219,7 @@ const V1ProjectPage = ({ projectData }) => {
           </Container>
         </Box>
       )}
+      </main>
     </Box>
   );
 };

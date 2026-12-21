@@ -1,0 +1,21 @@
+.resume-page { max-width:960px; margin:auto; padding:48px 6vw; }
+.resume-page h1 { font-size:clamp(2.5rem,6vw,4rem); margin:12px 0; }
+.resume-page h2 { font-size:1.6rem; border-top:1px solid var(--v1-border); padding-top:24px; margin-top:32px; }
+.resume-page h3 { margin:20px 0 4px; font-size:1.1rem; }
+.resume-page a { color:var(--v1-sage); text-underline-offset:4px; }
+.resume-page .resume-date { font-size:.85rem; margin:0; }
+.resume-actions { display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-bottom:36px; }
+.resume-actions button { font:inherit; border:1px solid var(--v1-border); border-radius:3px; padding:12px 16px; background:var(--v1-ink); color:var(--v1-cream); cursor:pointer; }
+@media print {
+ @page { margin:14mm; }
+ html,body,.v1-page { background:white !important; color:black !important; }
+ .v1-nav,.engineering-skip,.resume-actions { display:none !important; }
+ .resume-page { max-width:none; padding:0; font:10pt/1.4 Arial,sans-serif; color:black; }
+ .resume-page h1 { font-size:24pt; }
+ .resume-page h2 { font-size:13pt; margin-top:18px; padding-top:10px; break-after:avoid; }
+ .resume-page h3 { font-size:11pt; break-after:avoid; }
+ .resume-page p,.resume-page li { line-height:1.4; }
+ .resume-page a { color:black; text-decoration:none; }
+ .resume-page .resume-date,.resume-page .v1-eyebrow { color:black; }
+ .resume-page article { break-inside:avoid; }
+}

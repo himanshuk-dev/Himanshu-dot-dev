@@ -53,6 +53,7 @@ const ResumeModal = ({
           className="v1-resume-frame"
           src={previewUrl || resumeUrl}
           title="Resume preview"
+          referrerPolicy="strict-origin-when-cross-origin"
           onLoad={onLoad}
         />
       </DialogContent>

@@ -1,11 +1,12 @@
+import projectSummaries from '../../content/projectSummaries.json';
 import remplr1DbSchema from "../../static/projectData/Remplr1-Database-Schema.webp";
 import remplr1CustomerJourney from "../../static/projectData/Remplr1-customer-journey.webp";
 
 const RemplrData = {
-  projectName: "Remplr | Meal Planner Platform",
+  ...projectSummaries["remplr-veg"],
+
   backgroundColor: "#FFF6F3",
-  description:
-    "Tailored for nutritionists, offering features like user authentication, recipe discovery, meal planning, and in-depth recipe information.",
+
   demoVideo: "https://www.youtube.com/embed/9KFV8DqMros?si=vAL3LCqUQ4GNw3kI",
   github: "https://github.com/coderhimanshu1/REMPLR-1.0",
   liveLink: "https://remplr.onrender.com/",

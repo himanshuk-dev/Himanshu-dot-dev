@@ -13,7 +13,7 @@ beforeEach(() => {
 
 test('featured project opens its case study with verified scope and official links', () => {
   render(<App />);
-  const featured = screen.getByRole('link', { name: /View CtxSplice.*project details/i });
+  const featured = screen.getByRole('link', { name: /CtxSplice \| AI Conversation Portability/i });
   expect(featured).toHaveAttribute('href', '/v1/projects/ctxsplice');
   fireEvent.click(featured);
   expect(screen.getByRole('heading', { level: 1, name: 'CtxSplice' })).toBeInTheDocument();
@@ -42,7 +42,7 @@ test('existing case studies still render without CtxSplice evidence', () => {
 
 test('HomeAI is featured and opens the dedicated showcase links with bounded claims', () => {
   render(<App />);
-  const featured = screen.getByRole('link', { name: /View HomeAI.*project details/i });
+  const featured = screen.getByRole('link', { name: /HomeAI \| Private Household AI Ecosystem/i });
   expect(featured).toHaveAttribute('href', '/v1/projects/homeai');
   fireEvent.click(featured);
   expect(screen.getByRole('heading', { level: 1, name: 'HomeAI' })).toBeInTheDocument();
@@ -60,4 +60,63 @@ test('HomeAI is available through the legacy project listing and route', () => {
   fireEvent.click(screen.getByRole('link', { name: /HomeAI.*Private Household AI Ecosystem/ }));
   expect(screen.getByRole('heading', { level: 1, name: 'HomeAI' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /Live Link/ })).toHaveAttribute('href', 'https://homeai.himanshu.dev');
+});
+
+test('engineering navigation exposes real section links and an accessible main landmark', () => {
+  render(<App />);
+  expect(screen.getByRole('main')).toHaveAttribute('id', 'portfolio-main');
+  expect(screen.getByRole('link', { name: 'Expertise' })).toHaveAttribute('href', '/v1#v1-skills');
+  expect(screen.getByRole('heading', { name: 'Engineering across the stack.' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#portfolio-main');
+});
+
+test('project filters show relevant evidence and can restore the full selection', () => {
+  render(<App />);
+  fireEvent.click(screen.getByRole('button', { name: 'Infrastructure', exact: true }));
+  expect(screen.getByRole('link', { name: /HomeAI \| Private Household AI Ecosystem/i })).toBeInTheDocument();
+  expect(screen.queryByRole('link', { name: /CtxSplice \| AI Conversation Portability/i })).not.toBeInTheDocument();
+  expect(screen.getByRole('status')).toHaveTextContent('1 case study');
+  fireEvent.click(screen.getByRole('button', { name: 'All work', exact: true }));
+  expect(screen.getByRole('link', { name: /CtxSplice \| AI Conversation Portability/i })).toBeInTheDocument();
+});
+
+test('Remplr case study includes section navigation and project-specific metadata', () => {
+  window.history.replaceState({}, '', '/v1/projects/remplr');
+  render(<App />);
+  expect(document.title).toMatch(/^Remplr.*Engineering Case Study/);
+  const navigation = screen.getByRole('navigation', { name: 'Case study sections' });
+  expect(within(navigation).getByRole('link', { name: 'Engineering approach' })).toHaveAttribute('href', '#case-approach');
+  expect(document.getElementById('case-approach')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /Play project demo: Remplr.*demo/ })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /Watch demo on YouTube/ })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=8b2YMKrCO0w');
+});
+
+test('unknown project routes provide a recovery link', () => {
+ window.history.replaceState({}, '', '/v1/projects/not-a-project');
+ render(<App />);
+ expect(screen.getByRole('heading',{name:'Page not found.'})).toBeInTheDocument();
+ expect(screen.getByRole('link',{name:'Return to portfolio'})).toHaveAttribute('href','/v1');
+});
+
+test('metadata returns to the profile after leaving a case study', () => {
+ window.history.replaceState({}, '', '/v1/projects/ctxsplice');
+ render(<App />);
+ expect(document.title).toMatch(/^CtxSplice/);
+ fireEvent.click(screen.getByRole('link',{name:'← All engineering work'}));
+ expect(document.title).toBe('Himanshu Kumar | Software Engineer');
+ expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute('href','https://himanshu.dev/v1');
+});
+
+test('reserved object names are treated as missing projects', () => {
+ window.history.replaceState({}, '', '/v1/projects/toString');
+ render(<App />);
+ expect(screen.getByRole('heading',{name:'Page not found.'})).toBeInTheDocument();
+ expect(document.title).toBe('Page not found | Himanshu Kumar');
+});
+
+test('resume page uses the current shared professional content',()=>{
+ window.history.replaceState({}, '', '/v1/resume');render(<App/>);
+ expect(screen.getByRole('heading',{name:'Software Engineer · Shared Services Canada'})).toBeInTheDocument();
+ expect(screen.getByRole('button',{name:'Print or save as PDF'})).toBeInTheDocument();
+ expect(document.title).toBe('Resume | Himanshu Kumar');
 });

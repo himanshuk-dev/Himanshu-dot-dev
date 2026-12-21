@@ -1,27 +1,30 @@
 import React, { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router";
 import { withBasePath, withV1BasePath } from "../common/siteMeta";
 import "./v1.css";
+import "./engineering.css";
 import Logo from "../static/icons/logo.png";
 import { Box, Button, ButtonBase, Link as MuiLink, Typography } from "@mui/material";
 
 const V1_SECTIONS = [
-  { id: "v1-story", label: "Story" },
-  { id: "v1-timeline", label: "Credibility" },
   { id: "v1-work", label: "Work" },
-  { id: "v1-proof", label: "Proof" },
+  { id: "v1-skills", label: "Expertise" },
+  { id: "v1-timeline", label: "Experience" },
+  { id: "v1-leadership", label: "Leadership" },
+  { id: "v1-story", label: "About" },
   { id: "v1-contact", label: "Contact" },
 ];
 
 const V1Nav = () => {
   const [theme, setTheme] = useState("light");
   const location = useLocation();
-  const navigate = useNavigate();
-  const isV1Home = location.pathname === "/v1";
+  const isV1Home = /^\/v1\/?$/.test(location.pathname);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem("v1-theme");
-    const initial = stored || "light";
+    let stored;
+    try { stored = window.localStorage.getItem("v1-theme"); } catch {}
+    const initial = ["light", "dark"].includes(stored) ? stored :
+      (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     setTheme(initial);
     document.documentElement.setAttribute("data-theme", initial);
   }, []);
@@ -30,19 +33,7 @@ const V1Nav = () => {
     const next = theme === "dark" ? "light" : "dark";
     setTheme(next);
     document.documentElement.setAttribute("data-theme", next);
-    window.localStorage.setItem("v1-theme", next);
-  };
-
-  const handleSectionClick = (sectionId) => {
-    if (isV1Home) {
-      const target = document.getElementById(sectionId);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-      return;
-    }
-
-    navigate(`/v1#${sectionId}`);
+    try { window.localStorage.setItem("v1-theme", next); } catch {}
   };
 
   return (
@@ -52,7 +43,7 @@ const V1Nav = () => {
           component={Link}
           to={withV1BasePath("/")}
           underline="none"
-          aria-label="Go to V1 home"
+          aria-label="Himanshu Kumar home"
           sx={{ display: "inline-flex", alignItems: "center" }}
         >
           <Box
@@ -68,7 +59,8 @@ const V1Nav = () => {
           <Button
             key={section.id}
             className="v1-nav-link"
-            onClick={() => handleSectionClick(section.id)}
+            component={Link}
+            to={`${isV1Home ? "" : "/v1"}#${section.id}`}
             disableElevation
             disableRipple
             sx={{
@@ -82,6 +74,7 @@ const V1Nav = () => {
         ))}
       </Box>
       <Box className="v1-nav-actions">
+        <MuiLink component={Link} to="/v1/assistant">Ask AI</MuiLink>
         <MuiLink
           className="v1-link-pill"
           component={Link}
@@ -95,19 +88,17 @@ const V1Nav = () => {
           onClick={toggleTheme}
           aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
         >
-          <Typography className="v1-theme-label" component="span">
-            Light
-          </Typography>
           <Box className="v1-theme-track">
             <Box className="v1-theme-thumb" />
           </Box>
           <Typography className="v1-theme-label" component="span">
-            Dark
+            {theme === "dark" ? "Light mode" : "Dark mode"}
           </Typography>
         </ButtonBase>
         <Button
           className="v1-button primary"
-          onClick={() => handleSectionClick("v1-contact")}
+          component={Link}
+          to="/v1#v1-contact"
           disableElevation
           disableRipple
         >

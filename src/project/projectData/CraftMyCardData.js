@@ -1,11 +1,12 @@
+import projectSummaries from '../../content/projectSummaries.json';
 import craftMyCardImage from "../../static/projects/craftmycard.png";
 
 const CraftMyCardData = {
-  projectName: "CraftMyCard | Handmade Greeting Cards [In progress]",
+  ...projectSummaries["craftmycard"],
+
   backgroundColor: "#FFF8F1",
   backgroundImage: craftMyCardImage,
-  description:
-    "CraftMyCard is an online platform for creating and purchasing handmade greeting cards. It allows users to personalize their cards with custom designs, colors, and messages, making every card unique and special.",
+
   demoVideo: "",
   github: "",
   liveLink: "https://craftmycard.com/",

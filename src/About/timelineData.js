@@ -12,7 +12,7 @@ const TimelineData = [
   {
     date: "August 2025 - Present",
     event:
-      "Software Engineer / IT Developer at CanAI Garage (Public Services and Procurement Canada). Building responsible, production-oriented AI-enabled systems that support operational decision-making. Contributing across backend services, data validation workflows, and UX-focused feedback mechanisms, while supporting code reviews, agile delivery, and team enablement.",
+      "Software Engineer / IT Developer at Shared Services Canada. Building responsible, production-oriented AI-enabled systems that support operational decision-making. Contributing across backend services, data validation workflows, and UX-focused feedback mechanisms, while supporting code reviews, agile delivery, and team enablement.",
     color: "#F0F8F8",
   },
   {

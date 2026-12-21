@@ -1,3 +1,4 @@
+import { profile } from "../../content/profile";
 import React from "react";
 import { Box, Button, Container, Typography } from "@mui/material";
 
@@ -10,10 +11,11 @@ const ContactSection = () => {
           Ready to collaborate? Reach out via LinkedIn or send an email.
         </Typography>
         <Box className="v1-contact-actions">
+          <Button className="v1-button ghost" component="a" href={profile.contact.github} target="_blank" rel="noopener noreferrer">Explore GitHub</Button>
           <Button
             className="v1-button primary"
             component="a"
-            href="https://www.linkedin.com/in/himanshukumar3/"
+            href={profile.contact.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             disableElevation
@@ -24,7 +26,7 @@ const ContactSection = () => {
           <Button
             className="v1-button ghost"
             component="a"
-            href="mailto:himanshuk.kumar01@gmail.com"
+            href={`mailto:${profile.contact.email}`}
             disableElevation
             disableRipple
           >
