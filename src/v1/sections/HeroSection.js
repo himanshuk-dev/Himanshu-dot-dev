@@ -1,3 +1,4 @@
+import { withDeploymentPath } from "../../common/siteMeta";
 import { profile } from "../../content/profile";
 import React from "react";
 import { Box, Button, Stack, Typography } from "@mui/material";
@@ -15,7 +16,7 @@ const HeroSection = ({ profileImage }) => {
           {profile.summary}
         </Typography>
         <Stack className="v1-hero-actions" direction="row" sx={{ flexWrap: "wrap" }}>
-          <Box className="v1-cta-group"><Button component="a" href="/v1/assistant" className="v1-button ghost">Ask Himanshu AI</Button></Box>
+          <Box className="v1-cta-group"><Button component="a" href={withDeploymentPath("/v1/assistant")} className="v1-button ghost">Ask Himanshu AI</Button></Box>
           <Box className="v1-cta-group">
             <Button
               className="v1-button primary v1-cta"
@@ -49,14 +50,14 @@ const HeroSection = ({ profileImage }) => {
               type="button"
               className="v1-button ghost v1-cta"
               component="a"
-              href={profile.resume.path}
+              href={withDeploymentPath(profile.resume.path)}
               disableElevation
               disableRipple
             >
               View resume
             </Button>
             <Typography className="v1-cta-detail" component="span">
-              Preview before opening
+              Print or save as PDF
             </Typography>
           </Box>
         </Stack>

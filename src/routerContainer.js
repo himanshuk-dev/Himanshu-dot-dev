@@ -22,7 +22,7 @@ import Work from "./homepage/work";
 import Resume from "./common/Resume";
 import FrontEndResume from "./common/FrontEndResume";
 import BackEndResume from "./common/BackEndResume";
-import { SITE_BASE_PATH, SITE_V1_BASE_PATH } from "./common/siteMeta";
+import { SITE_BASE_PATH, SITE_V1_BASE_PATH, deploymentBase } from "./common/siteMeta";
 import V1Page from "./v1/V1Page";
 import V1ProjectPageContainer from "./v1/V1ProjectPageContainer";
 
@@ -77,7 +77,7 @@ const RouteContainer = () => {
   };
 
   return (
-    <Router>
+    <Router basename={deploymentBase || "/"}>
       <RouteShell
         footerRef={footerRef}
         handleContactClick={handleContactClick}

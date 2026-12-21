@@ -3,6 +3,25 @@
 The active portfolio and browser agent require static hosting and HTTPS. They do not
 require the optional Node API, an OpenAI key, or a paid inference provider.
 
+## GitHub Pages
+
+The Pages workflow builds and tests `main`, uploads only generated static assets,
+and deploys through the `github-pages` environment using short-lived OIDC access.
+Configure repository Settings → Pages → Source as GitHub Actions. The workflow uses
+`configure-pages` base_path so assets, router links and ordinary evidence/resume
+anchors work both at `/Himanshu-dot-dev/` and at a custom domain root.
+
+Generated directory indexes support direct visits to public and retained legacy
+routes. `404.html` provides client-side recovery for unknown paths with an HTTP 404;
+it does not turn unknown routes into a successful response. `.nojekyll` preserves
+static output. The custom-domain canonical URLs remain `https://himanshu.dev`.
+
+`himanshu.dev` currently points to Render. Verify the Pages URL first, then configure
+the custom domain and update its DNS before enforcing HTTPS. DNS migration requires
+access to the domain's DNS provider. Pages does not apply the Render headers below
+or run the optional Node server. Do not configure a custom domain before DNS cutover
+is ready: the default Pages URL redirects to the configured domain.
+
 ## Prepared Render configuration
 
 `render.yaml` defines one static service using the current Blueprint format:
@@ -48,8 +67,8 @@ social previews, sitemap and the deployed response headers. No WCAG conformance 
 Core Web Vitals certification is claimed by the unit tests.
 
 The current dependency report and limitations are in `dependency-review.md`. Do not
-expose the CRA development server publicly. CI builds trusted source and does not
-deploy. A future tooling migration should address the remaining development-tree
+expose the CRA development server publicly. The verification workflow does not deploy. The Pages workflow deploys
+trusted source after tests pass on main. A future tooling migration should address the remaining development-tree
 advisories without npm's destructive forced replacement of react-scripts.
 
 ## Optional server provider

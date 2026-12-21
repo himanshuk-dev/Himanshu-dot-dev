@@ -12,3 +12,7 @@ export const withV1BasePath = (path = "") => {
   const normalized = path.startsWith("/") ? path : `/${path}`;
   return `${SITE_V1_BASE_PATH}${normalized === "/" ? "" : normalized}`;
 };
+
+// React Router adds this prefix to Links; ordinary anchors need it explicitly.
+export const deploymentBase = new URL(process.env.PUBLIC_URL || '/', 'https://portfolio.invalid').pathname.replace(/\/$/, '');
+export const withDeploymentPath = path => path.startsWith('/') && !path.startsWith('//') ? `${deploymentBase}${path}` : path;

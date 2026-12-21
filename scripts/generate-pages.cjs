@@ -22,6 +22,13 @@ function generatePages(root) {
   return html.replace('</head>',`<script id="portfolio-schema" type="application/ld+json">${JSON.stringify(data).replace(/</g,'\\u003c')}</script></head>`);
  };
  fs.writeFileSync(path.join(root,'index.html'),render(home));
+ // Pages serves known routes as directories; retain legacy deep links too.
+ const legacy=['/v0','/v0/about','/v0/projects','/v0/services','/v0/blog','/v0/resume/full-stack','/v0/resume/front-end','/v0/resume/back-end',...Object.keys(projects).map(key=>`/v0/projects/${key}`)];
+ const fallback=template.replace('</head>','<meta name="robots" content="noindex,follow"></head>');
+ fs.writeFileSync(path.join(root,'404.html'),fallback);
+ fs.writeFileSync(path.join(root,'.nojekyll'),'');
+ for(const route of legacy){const dir=path.join(root,route.slice(1));fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),fallback);}
+
  for(const page of pages){const dir=path.join(root,page.route.slice(1));fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),render(page));}
  fs.writeFileSync(path.join(root,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+pages.map(p=>`<url><loc>${base}${p.route}</loc></url>`).join('')+'</urlset>\n');
  fs.writeFileSync(path.join(root,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
