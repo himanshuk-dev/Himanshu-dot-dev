@@ -1,5 +1,6 @@
 import { withDeploymentPath } from "../../common/siteMeta";
 import { profile } from "../../content/profile";
+import AIIcon from "../AIIcon";
 import React from "react";
 import { Box, Button, Stack, Typography } from "@mui/material";
 
@@ -15,8 +16,11 @@ const HeroSection = ({ profileImage }) => {
         <Typography className="v1-subtitle" component="p">
           {profile.summary}
         </Typography>
+        <Box className="v1-ai-invitation">
+          <Button component="a" href={withDeploymentPath("/v1/assistant")} className="v1-ai-link v1-ai-hero" startIcon={<AIIcon />} endIcon={<span aria-hidden="true">↗</span>}>Ask Himanshu AI</Button>
+          <Typography component="p">Get to know my experience, projects and engineering approach.</Typography>
+        </Box>
         <Stack className="v1-hero-actions" direction="row" sx={{ flexWrap: "wrap" }}>
-          <Box className="v1-cta-group"><Button component="a" href={withDeploymentPath("/v1/assistant")} className="v1-button ghost">Ask Himanshu AI</Button></Box>
           <Box className="v1-cta-group">
             <Button
               className="v1-button primary v1-cta"

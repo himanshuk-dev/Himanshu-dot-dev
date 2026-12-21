@@ -106,3 +106,14 @@
  .v1-page .v1-nav-links { flex-wrap:wrap; gap:4px 16px; overflow:visible; }
  .v1-page .v1-nav-links .v1-nav-link { flex:0 0 auto; min-height:36px; }
 }
+/* AI is a distinct invitation rather than another quiet navigation link. */
+.v1-ai-link.MuiButton-root { gap:4px; padding:11px 18px; min-height:44px; border:1px solid #355c48; border-radius:999px; color:#fffbed; background:#214b39; font-weight:700; font-size:.9rem; text-transform:none; white-space:nowrap; box-shadow:0 3px 0 rgba(18,43,31,.12); }
+.v1-ai-link.MuiButton-root:hover { background:#153c2b; box-shadow:0 5px 18px rgba(33,75,57,.2); }
+.v1-ai-icon { width:22px; height:22px; color:#f7d78c; flex-shrink:0; }
+.v1-ai-invitation { margin:28px 0 22px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; }
+.v1-ai-invitation p { max-width:250px; font-size:.85rem; margin:0; color:var(--v1-sage); line-height:1.5; }
+.v1-ai-hero.MuiButton-root { font-size:1rem; padding:14px 23px; }
+[data-theme="dark"] .v1-ai-link.MuiButton-root { color:#12281c; background:#c9e6bf; border-color:#c9e6bf; }
+[data-theme="dark"] .v1-ai-link.MuiButton-root:hover { background:#e1f3d9; }
+[data-theme="dark"] .v1-ai-icon { color:#36562a; }
+@media(max-width:600px) { .v1-nav-actions { gap:12px; } .v1-nav-actions .v1-ai-link { padding:10px 14px; } .v1-ai-invitation { align-items:flex-start; flex-direction:column; } .v1-ai-invitation p { max-width:310px; } }
