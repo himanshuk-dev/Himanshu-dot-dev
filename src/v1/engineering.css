@@ -117,3 +117,29 @@
 [data-theme="dark"] .v1-ai-link.MuiButton-root:hover { background:#e1f3d9; }
 [data-theme="dark"] .v1-ai-icon { color:#36562a; }
 @media(max-width:600px) { .v1-nav-actions { gap:12px; } .v1-nav-actions .v1-ai-link { padding:10px 14px; } .v1-ai-invitation { align-items:flex-start; flex-direction:column; } .v1-ai-invitation p { max-width:310px; } }
+/* A single connected journey, with the reading position travelling down the rail. */
+.journey-layout { display:grid; grid-template-columns:minmax(220px,.72fr) minmax(0,1.65fr); gap:8vw; align-items:start; }
+.journey-intro { position:sticky; top:140px; }
+.journey-intro h2 { margin:16px 0 24px; }
+.journey-intro > p:not(.v1-eyebrow) { max-width:310px; font-size:.95rem; }
+.journey-direction { display:inline-block; margin-top:24px; color:var(--v1-sage); font-size:.8rem; }
+.journey-track { list-style:none; margin:8px 0 0; padding:0 0 0 46px; position:relative; --journey-progress:0; }
+.journey-track::before,.journey-track::after { content:""; position:absolute; width:2px; top:10px; bottom:12px; left:9px; border-radius:2px; background:var(--v1-border); }
+.journey-track::after { background:var(--v1-sage); transform-origin:top; transform:scaleY(var(--journey-progress)); }
+.journey-stop { position:relative; padding:0 0 64px; }
+.journey-stop:last-child { padding-bottom:0; }
+.journey-node { position:absolute; top:5px; left:-44px; width:12px; height:12px; border-radius:50%; background:var(--v1-cream); border:2px solid var(--v1-border); z-index:1; transition:background .45s,box-shadow .45s,border-color .45s; }
+.journey-stop.is-reached .journey-node { border-color:var(--v1-sage); background:var(--v1-sage); box-shadow:0 0 0 6px var(--v1-surface-alt); }
+.journey-date { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; margin:0 0 14px; color:var(--v1-sage); font-size:.8rem; font-weight:600; }
+.journey-current { font-size:.65rem; text-transform:uppercase; letter-spacing:.08em; padding:2px 8px; background:var(--v1-surface-alt); border:1px solid var(--v1-border); border-radius:20px; }
+.v1-page .journey-chapter h3 { margin:0 0 4px; font-size:clamp(1.5rem,2.5vw,2rem); }
+.journey-role { margin:0 0 18px; font-weight:600; font-size:.9rem; color:var(--v1-sage); }
+.journey-story { margin:0; max-width:640px; font-size:.95rem; }
+.journey-details { margin-top:20px; font-size:.85rem; }
+.journey-details summary { color:var(--v1-sage); cursor:pointer; width:fit-content; padding:6px 0; text-underline-offset:4px; }
+.journey-details summary:hover { text-decoration:underline; }
+.journey-details ul { padding-left:20px; max-width:600px; }
+.journey-details li { margin:8px 0; }
+.v1-page summary:focus-visible { outline:3px solid var(--v1-sage); outline-offset:5px; }
+@media(max-width:900px) { .journey-layout { grid-template-columns:1fr; gap:36px; } .journey-intro { position:static; } .journey-intro > p:not(.v1-eyebrow) { max-width:560px; } .journey-direction { display:none; } .journey-track { margin:0; } }
+@media(max-width:600px) { .journey-track { padding-left:34px; } .journey-track::before,.journey-track::after { left:7px; } .journey-node { left:-33px; } .journey-stop { padding-bottom:44px; } }

@@ -1,65 +1,42 @@
-import React from "react";
-import { Box, Card, Container, Typography } from "@mui/material";
+import React, { useEffect, useRef } from "react";
+import { Box, Container, Typography } from "@mui/material";
 
-const CredibilitySection = ({ credibilityStats, timelineHighlights }) => {
-  return (
-    <Box
-      component="section"
-      className="v1-section v1-credibility v1-reveal"
-      id="v1-timeline"
-    >
-      <Container className="v1-section-inner" disableGutters maxWidth={false}>
-        <Typography component="h2">Professional experience</Typography>
-        <Box className="v1-stats">
-          {credibilityStats.map((stat) => (
-            <Card className="v1-stat" key={stat.label} elevation={0}>
-              <Box>
-                <Typography className="v1-stat-value" component="p">
-                  {stat.value}
-                </Typography>
-                <Typography className="v1-stat-label" component="p">
-                  {stat.label}
-                </Typography>
-              </Box>
-            </Card>
-          ))}
-        </Box>
-        <Box className="v1-timeline">
-          {timelineHighlights.map((item) => (
-            <Card className="v1-timeline-card" key={item.date} elevation={0}>
-              <Box className="v1-timeline-card-inner">
-                <Typography className="v1-timeline-date" component="p">
-                  {item.date}
-                </Typography>
-                <Typography component="h3">{item.role} · {item.company}</Typography>
-                <Typography className="v1-timeline-event" component="p">
-                  {item.description}
-                </Typography>
-                {item.impact?.length ? (
-                  <Box className="v1-timeline-impact">
-                    <Typography className="v1-impact-label" component="p">
-                      Impact
-                    </Typography>
-                    <Box component="ul" className="v1-impact-list">
-                      {item.impact.map((impact, index) => (
-                        <Box
-                          component="li"
-                          className="v1-impact-item"
-                          key={`${item.date}-${index}`}
-                        >
-                          <Typography component="p">{impact}</Typography>
-                        </Box>
-                      ))}
-                    </Box>
-                  </Box>
-                ) : null}
-              </Box>
-            </Card>
-          ))}
-        </Box>
-      </Container>
-    </Box>
-  );
-};
-
-export default CredibilitySection;
+export default function CredibilitySection({ timelineHighlights }) {
+  const journey = useRef(null);
+  useEffect(() => {
+    const list = journey.current;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = list.getBoundingClientRect();
+      const readingLine = window.innerHeight * 0.62;
+      const progress = Math.max(0, Math.min(1, (readingLine - rect.top) / Math.max(1, rect.height)));
+      list.style.setProperty('--journey-progress', progress);
+      list.querySelectorAll('.journey-stop').forEach(stop => {
+        stop.classList.toggle('is-reached', stop.getBoundingClientRect().top < readingLine);
+      });
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, []);
+  return <Box component="section" className="v1-section v1-journey" id="v1-timeline" aria-labelledby="journey-title">
+    <Container className="v1-section-inner journey-layout" disableGutters maxWidth={false}>
+      <div className="journey-intro"><p className="v1-eyebrow">The journey so far</p><Typography component="h2" id="journey-title">Professional experience</Typography><p>Learning, building and taking on new challenges. Follow the thread through my work, with the latest chapter first.</p><span className="journey-direction" aria-hidden="true">Follow the timeline ↓</span></div>
+      <ol className="journey-track" ref={journey} aria-label="Professional experience, latest first">
+        {timelineHighlights.map((item, index) => <li className="journey-stop" key={`${item.company}-${item.date}`}>
+          <span className="journey-node" aria-hidden="true" />
+          <div className="journey-chapter"><p className="journey-date">{item.date}{index === 0 && <span className="journey-current">Current chapter</span>}</p><Typography component="h3">{item.company}</Typography><p className="journey-role">{item.role}</p><p className="journey-story">{item.description}</p>
+            {item.impact?.length > 0 && <details className="journey-details"><summary>Inside this chapter <span aria-hidden="true">↗</span></summary><ul>{item.impact.map(impact => <li key={impact}>{impact}</li>)}</ul></details>}
+          </div>
+        </li>)}
+      </ol>
+    </Container>
+  </Box>;
+}
