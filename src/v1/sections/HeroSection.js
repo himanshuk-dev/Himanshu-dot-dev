@@ -66,8 +66,10 @@ const HeroSection = ({ profileImage }) => {
           </Box>
         </Stack>
       </Box>
-      <Box className="v1-hero-portrait">
-        <Box component="img" src={profileImage} alt="Himanshu Kumar" />
+      <Box component="figure" className="v1-hero-portrait torch-portrait" data-torch-portrait>
+        <Box component="img" className="portrait-base" src={profileImage} alt="Himanshu Kumar" />
+        <Box component="img" className="portrait-color" src={profileImage} alt="" aria-hidden="true" />
+        <figcaption>Bring your light here. There’s more in colour.</figcaption>
       </Box>
     </Box>
   );
