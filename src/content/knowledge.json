@@ -185,5 +185,23 @@
       "contribution": "His work covered Stripe checkout reliability, admin tools for operations and customer-facing workflows.",
       "impact": "It is an example of owning a product end to end: connecting the shopping experience with payments and the tools needed to run it. Published information does not establish a revenue or conversion figure."
     }
+  },
+  {
+    "id": "portfolio-ai",
+    "title": "Ask Himanshu AI",
+    "url": "/v1/projects/portfolio-ai",
+    "aliases": [
+      "portfolio assistant",
+      "ask himanshu ai",
+      "webllm",
+      "qwen"
+    ],
+    "text": "Ask Himanshu AI is an experimental bounded single-agent portfolio workflow. It uses validated read-only public-content tools, source links, a deterministic no-download fallback and optional WebLLM local inference in a Web Worker. It cannot access private files or systems or perform external actions. It is not a deployed multi-agent platform.",
+    "answer": {
+      "intro": "Ask Himanshu AI is a small, read-only agent for exploring his professional background.",
+      "contribution": "It selects a public lookup, retrieves reviewed records and attaches source links. Optional WebLLM runs in a browser worker; its tools cannot read private systems or take actions.",
+      "impact": "It demonstrates how he connects a model to a limited set of tools while keeping a no-download fallback available.",
+      "caveat": "Browser inference is experimental. This is a bounded single-agent workflow, not a deployed multi-agent platform."
+    }
   }
 ]

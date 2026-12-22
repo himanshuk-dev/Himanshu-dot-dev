@@ -32,6 +32,8 @@ export function searchRecords(records,query,mode='chat',{contextIds=[]}={}) {
  if(/\b(skills|competencies|technologies|tech stack)\b/i.test(query))return pick(records,['software','ai','platform','devex']);
  if(/\b(who is|introduce|background|professional summary|tell me about himanshu|tell me about him|what does he do)\b|^(hi|hello|hey)[!.? ]*$/i.test(query))return pick(records,['profile','experience']);
  if(/\b(architecture|system design|architect)\b/i.test(query))return pick(records,['homeai','ctxsplice','positioning']);
+ if(/\b(agentic|agents?|assistant)\b/i.test(query))return pick(records,['portfolio-ai','leadership']);
+ if(/\b(ai|llms?|artificial intelligence)\b/i.test(query))return pick(records,['experience','homeai','portfolio-ai']);
  if(/\b(projects|portfolio overview)\b/i.test(query))return pick(records,['portfolio-ai','homeai','ctxsplice','remplr']);
  if(/\b(impact|contribution|contributions)\b/i.test(query))return pick(records,['experience','ctxsplice','beyondsnack']);
  const stop=new Set(['what','does','have','with','about','tell','himanshu','the','and','for','his','are','how','can','you','has','work','why','him','this','that','was','did','please','explain']);

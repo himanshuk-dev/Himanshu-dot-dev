@@ -92,3 +92,11 @@ test('browser generation gets plain-language guidance and the original named sub
  expect(JSON.parse(request.messages[1].content).evidence.map(r=>r.id)).toEqual(['ctxsplice']);
  expect(result.sources.map(r=>r.id)).toEqual(['ctxsplice']);
 });
+
+test('AI questions retrieve AI work and agentic claims remain bounded',async()=>{
+ const applied=await ask('What does he build with AI?');
+ expect(applied.sources.map(r=>r.id)).toContain('homeai');
+ const agentic=await ask('Tell me about his agentic AI work');
+ expect(agentic.sources[0].id).toBe('portfolio-ai');
+ expect(agentic.answer).toMatch(/single-agent workflow, not a deployed multi-agent platform/);
+});

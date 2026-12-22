@@ -58,4 +58,4 @@ switch to Remplr technologies, a private-credential request with no sources, res
 and an SSC impact answer at 390px without overflow. Optional model generation was
 verified with adapter mocks for its instruction and evidence contract; a new live
 model download was not performed for this change. The production build and artifact
-checks pass; 44 frontend/content tests, 14 API tests and one metadata test pass.
+checks pass; 45 frontend/content tests, 14 API tests and one metadata test pass.
