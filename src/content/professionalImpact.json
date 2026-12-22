@@ -209,9 +209,68 @@
         "reportedAsOf": "December 2026",
         "evidence": "owner-reported",
         "answerTemplate": "The developer-experience hackathon involved {value} ({period}). {basis}"
+      },
+      {
+        "value": "94% / 4.82 out of 5",
+        "label": "cadence satisfaction / Friday sprint-review rating",
+        "period": "July 31–September 24, 2026",
+        "basis": "Feedback came from 17 respondents. Satisfaction and ratings describe respondent feedback, not an improvement caused by Himanshu’s work.",
+        "category": "survey-finding",
+        "topics": [
+          "survey",
+          "survey findings",
+          "satisfaction",
+          "satisfied",
+          "rating",
+          "sprint review"
+        ],
+        "status": "confirmed",
+        "prominence": "detail",
+        "reportedAsOf": "December 2026",
+        "evidence": "owner-reported survey",
+        "answerTemplate": "Survey respondents reported {value} for {label} ({period}). {basis}"
+      },
+      {
+        "value": "53% / 41% / 29%",
+        "label": "rushed demonstration preparation / code reviews / documentation",
+        "period": "July 31–September 24, 2026",
+        "basis": "These are the reported feedback percentages for each activity, respectively, not measured reductions in quality or delivery time.",
+        "category": "survey-finding",
+        "topics": [
+          "survey",
+          "survey findings",
+          "rushed",
+          "preparation",
+          "documentation",
+          "code reviews"
+        ],
+        "status": "confirmed",
+        "prominence": "detail",
+        "reportedAsOf": "December 2026",
+        "evidence": "owner-reported survey",
+        "answerTemplate": "Survey respondents reported {value} for {label} ({period}). {basis}"
+      },
+      {
+        "value": "76%",
+        "label": "support for piloting an alternative sprint cadence",
+        "period": "July 31–September 24, 2026",
+        "basis": "A controlled pilot over 2–3 sprints was recommended. Support for a pilot is not evidence that it was implemented or improved outcomes.",
+        "category": "survey-finding",
+        "topics": [
+          "survey",
+          "survey findings",
+          "pilot",
+          "alternative cadence"
+        ],
+        "status": "confirmed",
+        "prominence": "detail",
+        "reportedAsOf": "December 2026",
+        "evidence": "owner-reported survey",
+        "answerTemplate": "Survey respondents reported {value} for {label} ({period}). {basis}"
       }
     ],
-    "scopeNote": "These are owner-reported contribution counts, durations and participation measures as of December 2026. They do not establish sole application delivery or measured productivity gains."
+    "scopeNote": "Owner-reported contribution scope and aggregate feedback, reported through December 2026. Application counts do not imply sole delivery. Survey findings and proposed pilots do not establish measured productivity gains.",
+    "displayNote": "Contribution scope · Owner-reported through December 2026"
   },
   {
     "id": "beyondsnack",
@@ -230,7 +289,59 @@
     "outcomes": [
       "Combined frontend development, automation and analytics for an AI startup’s lead-generation platform."
     ],
-    "metrics": []
+    "metrics": [
+      {
+        "value": "25%",
+        "label": "user satisfaction improvement",
+        "period": "July–September 2024 role; measurement window not supplied",
+        "basis": "Reported in the owner’s earlier résumé for Iter Innovandi; original baseline and measurement method were not supplied.",
+        "category": "reported-outcome",
+        "topics": [
+          "satisfaction",
+          "user satisfaction"
+        ],
+        "status": "reported",
+        "prominence": "headline",
+        "reportedAsOf": "December 2026",
+        "evidence": "resume-reported",
+        "answerTemplate": "His earlier résumé reports a {value} {label} at Iter Innovandi. {basis}"
+      },
+      {
+        "value": "40%",
+        "label": "manual effort reduction",
+        "period": "July–September 2024 role; measurement window not supplied",
+        "basis": "Reported in the owner’s earlier résumé for Iter Innovandi; original baseline and measurement method were not supplied.",
+        "category": "reported-outcome",
+        "topics": [
+          "manual",
+          "effort",
+          "automation"
+        ],
+        "status": "reported",
+        "prominence": "headline",
+        "reportedAsOf": "December 2026",
+        "evidence": "resume-reported",
+        "answerTemplate": "His earlier résumé reports a {value} {label} at Iter Innovandi. {basis}"
+      },
+      {
+        "value": "20%",
+        "label": "administrative efficiency improvement",
+        "period": "July–September 2024 role; measurement window not supplied",
+        "basis": "Reported in the owner’s earlier résumé for Iter Innovandi; original baseline and measurement method were not supplied.",
+        "category": "reported-outcome",
+        "topics": [
+          "administrative",
+          "efficiency"
+        ],
+        "status": "reported",
+        "prominence": "headline",
+        "reportedAsOf": "December 2026",
+        "evidence": "resume-reported",
+        "answerTemplate": "His earlier résumé reports a {value} {label} at Iter Innovandi. {basis}"
+      }
+    ],
+    "scopeNote": "These outcomes were reported in the owner’s earlier résumé for Iter Innovandi. The baseline, sample and measurement method were not supplied; independent validation is not claimed. These figures do not describe SSC work.",
+    "displayNote": "Résumé-reported outcomes · Measurement basis not supplied"
   },
   {
     "id": "wizardry-labs",

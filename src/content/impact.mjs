@@ -1,13 +1,13 @@
 // Only reviewed public measurements are eligible for display or model evidence.
 export function publishedMetrics(role) {
  return (role?.metrics || []).filter(metric=>
-  ['confirmed','estimate'].includes(metric.status) &&
+  ['confirmed','estimate','reported'].includes(metric.status) &&
   ['value','label','period','basis'].every(key=>typeof metric[key]==='string'&&metric[key].trim())
  );
 }
 export function metricSentence(metric) {
  const text=metric.answerTemplate?metric.answerTemplate.replace(/\{(value|label|period|basis)\}/g,(_,key)=>metric[key]):`${metric.value} ${metric.label} (${metric.period}). ${metric.basis}`;
- return `${metric.status==='estimate'?'Estimated: ':''}${text}`;
+ return `${metric.status==='estimate'?'Estimated: ':metric.status==='reported'?'Résumé-reported: ':''}${text}`;
 }
 
 const normalized = text => ` ${text.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()} `;

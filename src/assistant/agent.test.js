@@ -151,3 +151,16 @@ test('a functional team founded is not confused with hackathon team participatio
  expect(result.answer).toMatch(/founded and led 1 engineering functional team/);
  expect(result.answer).not.toMatch(/7 participants|2 teams/);
 });
+
+test('earlier-role percentages remain resume-reported and separate from SSC',async()=>{
+ const result=await ask('What percentage improvements did he report at Iter Innovandi?');
+ expect(result.answer).toMatch(/25%/);expect(result.answer).toMatch(/40%/);expect(result.answer).toMatch(/20%/);
+ expect(result.answer).toMatch(/Résumé-reported/);expect(result.answer).toMatch(/baseline, sample and measurement method were not supplied/);
+ expect(result.answer).toMatch(/do not describe SSC work/);
+});
+test('approved survey findings remain respondent feedback and a proposed pilot',async()=>{
+ const result=await ask('What were his survey findings?');
+ expect(result.answer).toMatch(/94%/);expect(result.answer).toMatch(/4.82 out of 5/);
+ expect(result.answer).toMatch(/53% \/ 41% \/ 29%/);expect(result.answer).toMatch(/76%/);
+ expect(result.answer).toMatch(/not evidence that it was implemented/);
+});

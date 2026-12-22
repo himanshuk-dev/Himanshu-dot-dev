@@ -38,16 +38,18 @@ metric evidence instead of every measurement in every model prompt.
 - Recruitment cycles are not candidate, interview or mentee counts.
 - Personal-project migration counts are not employment outcomes.
 
-Detailed internal survey findings, individual identities, private repository details
-and unverified previous-role percentages were not added. No percentage improvement,
-time/cost saving or cumulative review/mentoring total is inferred. Previously
+The owner subsequently authorized publication of aggregate survey findings and
+earlier résumé-reported percentages. These are now included with source labels and
+measurement limitations. Individual identities and private repository details remain
+excluded. No additional improvement, time/cost saving or cumulative review/mentoring total
+is inferred. Previously
 published qualitative outcomes remain available for roles without supplied metrics.
 
 ## Future updates
 
 Add a metric to the relevant public role record after the owner approves its public
 wording. Supply value, label, period, basis, category, topics, reportedAsOf, evidence
-and status (`confirmed` for owner-confirmed data, `estimate` for an explicitly labelled
-estimate). Choose `headline` only for a small selection; use `detail` otherwise.
+and status (`confirmed` for owner-confirmed data, `reported` for résumé-reported
+claims with missing measurement context, `estimate` for an explicitly labelled estimate). Choose `headline` only for a small selection; use `detail` otherwise.
 For an outcome percentage, preserve the baseline, comparison and measurement scope
 in the basis. Never place internal proof documents or private URLs in this file.
