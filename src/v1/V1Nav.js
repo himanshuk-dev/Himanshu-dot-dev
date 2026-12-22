@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import AIIcon from "./AIIcon";
 import { Link, useLocation } from "react-router";
 import { withBasePath, withV1BasePath } from "../common/siteMeta";
 import "./v1.css";
@@ -74,7 +75,7 @@ const V1Nav = () => {
         ))}
       </Box>
       <Box className="v1-nav-actions">
-        <MuiLink component={Link} to="/v1/assistant">Ask AI</MuiLink>
+        <Button component={Link} to="/v1/assistant" className="v1-ai-link" startIcon={<AIIcon />}>Ask AI</Button>
         <MuiLink
           className="v1-link-pill"
           component={Link}

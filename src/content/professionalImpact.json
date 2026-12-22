@@ -1,0 +1,364 @@
+[
+  {
+    "id": "experience",
+    "company": "Shared Services Canada",
+    "url": "/v1#v1-timeline",
+    "outcomes": [
+      "Contributed to application delivery across six enterprise application initiatives through full-stack development, backend services, integrations, architecture, refactoring and reviews.",
+      "Founded and led a cross-project engineering functional team and organized two engineering hackathons, alongside hands-on delivery and acting team leadership."
+    ],
+    "metrics": [
+      {
+        "value": "6",
+        "label": "enterprise application initiatives contributed to",
+        "period": "August 2025–December 2026",
+        "basis": "Contributed full-stack development, integration, API design, data processing, architecture, refactoring and reviews as part of the team.",
+        "category": "contribution-count",
+        "topics": [
+          "application",
+          "applications",
+          "delivery",
+          "full-stack",
+          "breadth"
+        ],
+        "status": "confirmed",
+        "prominence": "headline",
+        "reportedAsOf": "December 2026",
+        "evidence": "owner-reported",
+        "answerTemplate": "He contributed to {value} enterprise application initiatives during {period}. {basis}"
+      },
+      {
+        "value": "1",
+        "label": "engineering functional team founded and led",
+        "period": "April–December 2026",
+        "basis": "Established its charter, roadmap, work tracker and a biweekly knowledge-sharing cadence. The schedule is not a count of completed meetings.",
+        "category": "contribution-count",
+        "topics": [
+          "functional team",
+          "team founded",
+          "collaboration",
+          "leadership"
+        ],
+        "status": "confirmed",
+        "prominence": "headline",
+        "reportedAsOf": "December 2026",
+        "evidence": "owner-reported",
+        "answerTemplate": "He founded and led {value} engineering functional team during {period}. {basis}"
+      },
+      {
+        "value": "2",
+        "label": "engineering hackathons organized and led",
+        "period": "January–December 2026",
+        "basis": "Defined objectives, coordinated teams and check-ins, supported discussions and facilitated demonstrations. Hackathon participation is not evidence of production adoption.",
+        "category": "contribution-count",
+        "topics": [
+          "hackathon",
+          "hackathons",
+          "innovation",
+          "leadership"
+        ],
+        "status": "confirmed",
+        "prominence": "headline",
+        "reportedAsOf": "December 2026",
+        "evidence": "owner-reported",
+        "answerTemplate": "He organized and led {value} engineering hackathons during {period}. {basis}"
+      },
+      {
+        "value": "~6 weeks",
+        "label": "acting software team leadership",
+        "period": "May 8–June 21, 2026",
+        "basis": "Supported sprint planning, backlog refinement, technical decisions, mentoring, reviews and engineering blockers while remaining hands-on.",
+        "category": "leadership-duration",
+        "topics": [
+          "acting",
+          "team lead",
+          "leadership",
+          "duration"
+        ],
+        "status": "confirmed",
+        "prominence": "detail",
+        "reportedAsOf": "December 2026",
+        "evidence": "owner-reported",
+        "answerTemplate": "He served as acting Software Team Lead for {value} ({period}). {basis}"
+      },
+      {
+        "value": "17",
+        "label": "engineering process-assessment respondents",
+        "period": "July–September 2026",
+        "basis": "Gathered feedback across three organizational role groups and developed recommendations. An alternative cadence was proposed as a pilot; improvements were not validated.",
+        "category": "participation-scope",
+        "topics": [
+          "assessment",
+          "survey",
+          "respondents",
+          "process",
+          "cadence"
+        ],
+        "status": "confirmed",
+        "prominence": "detail",
+        "reportedAsOf": "December 2026",
+        "evidence": "owner-reported",
+        "answerTemplate": "His engineering process assessment involved {value} respondents ({period}). {basis}"
+      },
+      {
+        "value": "4",
+        "label": "technical learning areas supported",
+        "period": "January–December 2026",
+        "basis": "Organized or facilitated learning in React, API design, system design and architecture, and HCI/UI/UX. This does not mean every session was personally delivered.",
+        "category": "contribution-count",
+        "topics": [
+          "learning",
+          "education",
+          "training",
+          "knowledge sharing",
+          "presentations"
+        ],
+        "status": "confirmed",
+        "prominence": "detail",
+        "reportedAsOf": "December 2026",
+        "evidence": "owner-reported",
+        "answerTemplate": "He supported {value} technical learning areas during {period}. {basis}"
+      },
+      {
+        "value": "2",
+        "label": "student recruitment cycles supported",
+        "period": "2026 Fall and Winter intakes",
+        "basis": "Supported technical interviewing, candidate assessment and early-career development. This is a cycle count, not an interview or mentee count.",
+        "category": "participation-scope",
+        "topics": [
+          "recruitment",
+          "recruiting",
+          "interviews",
+          "hiring"
+        ],
+        "status": "confirmed",
+        "prominence": "detail",
+        "reportedAsOf": "December 2026",
+        "evidence": "owner-reported",
+        "answerTemplate": "He supported {value} student recruitment cycles ({period}). {basis}"
+      },
+      {
+        "value": "2",
+        "label": "documented reusable frontend abstractions",
+        "period": "Reported through December 2026",
+        "basis": "Developed reusable React logic for change detection and search/filter behavior. This is a documented minimum, not a total component count.",
+        "category": "contribution-count",
+        "topics": [
+          "reusable",
+          "hooks",
+          "abstractions",
+          "reuse"
+        ],
+        "status": "confirmed",
+        "prominence": "detail",
+        "reportedAsOf": "December 2026",
+        "evidence": "owner-reported",
+        "answerTemplate": "He developed at least {value} documented reusable frontend abstractions ({period}). {basis}"
+      },
+      {
+        "value": "1",
+        "label": "documented major enterprise AI release contributed to",
+        "period": "Late 2026",
+        "basis": "Contributed full-stack work, data processing, model integration, authentication, explainability and reviews to the team’s V1 milestone. This is not sole ownership or a total release count.",
+        "category": "contribution-count",
+        "topics": [
+          "release",
+          "releases",
+          "milestone",
+          "v1"
+        ],
+        "status": "confirmed",
+        "prominence": "detail",
+        "reportedAsOf": "December 2026",
+        "evidence": "owner-reported",
+        "answerTemplate": "He contributed to {value} documented major enterprise AI release ({period}). {basis}"
+      },
+      {
+        "value": "4 platforms / 12 workflow areas",
+        "label": "developer-experience strategy scope",
+        "period": "November–December 2026",
+        "basis": "Authored a cross-team strategy covering engineering platforms and proposed agentic workflow areas. These are strategy scope, not completed integrations, automation or realized productivity gains.",
+        "category": "strategy-scope",
+        "topics": [
+          "strategy",
+          "agentic",
+          "automation",
+          "workflow",
+          "workflows"
+        ],
+        "status": "confirmed",
+        "prominence": "detail",
+        "reportedAsOf": "December 2026",
+        "evidence": "owner-reported",
+        "answerTemplate": "His developer-experience strategy covered {value} ({period}). {basis}"
+      },
+      {
+        "value": "7 participants / 2 teams",
+        "label": "developer-experience hackathon participation",
+        "period": "December 1–4, 2026",
+        "basis": "Organized the four-day initiative, team objectives, check-ins, assessment criteria and final demonstrations. This count applies to this event, not both annual hackathons combined.",
+        "category": "participation-scope",
+        "topics": [
+          "participants",
+          "participation",
+          "teams",
+          "four-day"
+        ],
+        "status": "confirmed",
+        "prominence": "detail",
+        "reportedAsOf": "December 2026",
+        "evidence": "owner-reported",
+        "answerTemplate": "The developer-experience hackathon involved {value} ({period}). {basis}"
+      },
+      {
+        "value": "94% / 4.82 out of 5",
+        "label": "cadence satisfaction / Friday sprint-review rating",
+        "period": "July 31–September 24, 2026",
+        "basis": "Feedback came from 17 respondents. Satisfaction and ratings describe respondent feedback, not an improvement caused by Himanshu’s work.",
+        "category": "survey-finding",
+        "topics": [
+          "survey",
+          "survey findings",
+          "satisfaction",
+          "satisfied",
+          "rating",
+          "sprint review"
+        ],
+        "status": "confirmed",
+        "prominence": "detail",
+        "reportedAsOf": "December 2026",
+        "evidence": "owner-reported survey",
+        "answerTemplate": "Survey respondents reported {value} for {label} ({period}). {basis}"
+      },
+      {
+        "value": "53% / 41% / 29%",
+        "label": "rushed demonstration preparation / code reviews / documentation",
+        "period": "July 31–September 24, 2026",
+        "basis": "These are the reported feedback percentages for each activity, respectively, not measured reductions in quality or delivery time.",
+        "category": "survey-finding",
+        "topics": [
+          "survey",
+          "survey findings",
+          "rushed",
+          "preparation",
+          "documentation",
+          "code reviews"
+        ],
+        "status": "confirmed",
+        "prominence": "detail",
+        "reportedAsOf": "December 2026",
+        "evidence": "owner-reported survey",
+        "answerTemplate": "Survey respondents reported {value} for {label} ({period}). {basis}"
+      },
+      {
+        "value": "76%",
+        "label": "support for piloting an alternative sprint cadence",
+        "period": "July 31–September 24, 2026",
+        "basis": "A controlled pilot over 2–3 sprints was recommended. Support for a pilot is not evidence that it was implemented or improved outcomes.",
+        "category": "survey-finding",
+        "topics": [
+          "survey",
+          "survey findings",
+          "pilot",
+          "alternative cadence"
+        ],
+        "status": "confirmed",
+        "prominence": "detail",
+        "reportedAsOf": "December 2026",
+        "evidence": "owner-reported survey",
+        "answerTemplate": "Survey respondents reported {value} for {label} ({period}). {basis}"
+      }
+    ],
+    "scopeNote": "Owner-reported contribution scope and aggregate feedback, reported through December 2026. Application counts do not imply sole delivery. Survey findings and proposed pilots do not establish measured productivity gains.",
+    "displayNote": "Contribution scope · Owner-reported through December 2026"
+  },
+  {
+    "id": "beyondsnack",
+    "company": "Beyond Snack",
+    "url": "/v1/projects/beyondsnack",
+    "outcomes": [
+      "Led the full-stack build and launch of an e-commerce platform.",
+      "Worked on Stripe checkout reliability, admin tooling and customer workflows."
+    ],
+    "metrics": []
+  },
+  {
+    "id": "iter-innovandi",
+    "company": "Iter Innovandi",
+    "url": "/v1#v1-timeline",
+    "outcomes": [
+      "Combined frontend development, automation and analytics for an AI startup’s lead-generation platform."
+    ],
+    "metrics": [
+      {
+        "value": "25%",
+        "label": "user satisfaction improvement",
+        "period": "July–September 2024 role; measurement window not supplied",
+        "basis": "Reported in the owner’s earlier résumé for Iter Innovandi; original baseline and measurement method were not supplied.",
+        "category": "reported-outcome",
+        "topics": [
+          "satisfaction",
+          "user satisfaction"
+        ],
+        "status": "reported",
+        "prominence": "headline",
+        "reportedAsOf": "December 2026",
+        "evidence": "resume-reported",
+        "answerTemplate": "His earlier résumé reports a {value} {label} at Iter Innovandi. {basis}"
+      },
+      {
+        "value": "40%",
+        "label": "manual effort reduction",
+        "period": "July–September 2024 role; measurement window not supplied",
+        "basis": "Reported in the owner’s earlier résumé for Iter Innovandi; original baseline and measurement method were not supplied.",
+        "category": "reported-outcome",
+        "topics": [
+          "manual",
+          "effort",
+          "automation"
+        ],
+        "status": "reported",
+        "prominence": "headline",
+        "reportedAsOf": "December 2026",
+        "evidence": "resume-reported",
+        "answerTemplate": "His earlier résumé reports a {value} {label} at Iter Innovandi. {basis}"
+      },
+      {
+        "value": "20%",
+        "label": "administrative efficiency improvement",
+        "period": "July–September 2024 role; measurement window not supplied",
+        "basis": "Reported in the owner’s earlier résumé for Iter Innovandi; original baseline and measurement method were not supplied.",
+        "category": "reported-outcome",
+        "topics": [
+          "administrative",
+          "efficiency"
+        ],
+        "status": "reported",
+        "prominence": "headline",
+        "reportedAsOf": "December 2026",
+        "evidence": "resume-reported",
+        "answerTemplate": "His earlier résumé reports a {value} {label} at Iter Innovandi. {basis}"
+      }
+    ],
+    "scopeNote": "These outcomes were reported in the owner’s earlier résumé for Iter Innovandi. The baseline, sample and measurement method were not supplied; independent validation is not claimed. These figures do not describe SSC work.",
+    "displayNote": "Résumé-reported outcomes · Measurement basis not supplied"
+  },
+  {
+    "id": "wizardry-labs",
+    "company": "Wizardry Labs",
+    "url": "/v1#v1-timeline",
+    "outcomes": [
+      "Built TypeScript and Next.js applications and improved SQL/Prisma data-access patterns and Docker workflows."
+    ],
+    "metrics": []
+  },
+  {
+    "id": "contract-projects",
+    "company": "Contract Projects",
+    "url": "/v1#v1-timeline",
+    "outcomes": [
+      "Built React and Next.js storefronts with accessible, responsive interface patterns."
+    ],
+    "metrics": []
+  }
+]

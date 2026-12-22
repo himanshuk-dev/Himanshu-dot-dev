@@ -35,3 +35,23 @@ test('suggested questions fill and focus the editor without submitting',()=>{
  expect(input).toHaveFocus();
  expect(runAgent).not.toHaveBeenCalled();
 });
+
+
+test('follow-ups use public topic IDs from the last answer and reset clears context',async()=>{
+ runAgent.mockResolvedValue({answer:'CtxSplice makes migration easier to inspect.',sources:[],topicIds:['ctxsplice'],provider:'evidence'});
+ render(<MemoryRouter><AssistantPage/></MemoryRouter>);
+ fireEvent.change(screen.getByLabelText('Your question'),{target:{value:'Tell me about CtxSplice'}});
+ fireEvent.click(screen.getByRole('button',{name:'Ask question',exact:true}));
+ await screen.findByText('CtxSplice makes migration easier to inspect.');
+ fireEvent.change(screen.getByLabelText('Your question'),{target:{value:'What impact did it have?'}});
+ fireEvent.click(screen.getByRole('button',{name:'Ask question',exact:true}));
+ await waitFor(()=>expect(runAgent).toHaveBeenCalledTimes(2));
+ expect(runAgent.mock.calls[1][0].history[0].topicIds).toEqual(['ctxsplice']);
+ await waitFor(()=>expect(screen.getByLabelText('Your question')).not.toBeDisabled());
+ fireEvent.click(screen.getByRole('button',{name:'Reset conversation'}));
+ fireEvent.change(screen.getByLabelText('Your question'),{target:{value:'Who is Himanshu?'}});
+ fireEvent.click(screen.getByRole('button',{name:'Ask question',exact:true}));
+ await waitFor(()=>expect(runAgent).toHaveBeenCalledTimes(3));
+ expect(runAgent.mock.calls[2][0].history).toEqual([]);
+ await waitFor(()=>expect(screen.getByLabelText('Your question')).not.toBeDisabled());
+});

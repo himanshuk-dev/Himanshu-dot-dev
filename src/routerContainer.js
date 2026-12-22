@@ -1,4 +1,5 @@
 import ResumePage from "./v1/ResumePage";
+import TorchCursor from "./v1/TorchCursor";
 import SiteMetadata from "./common/SiteMetadata";
 import NotFound from "./common/NotFound";
 import AssistantPage from "./assistant/AssistantPage";
@@ -38,6 +39,7 @@ const RouteShell = ({ footerRef, handleContactClick }) => {
   return (
     <>
       <SiteMetadata />
+      {isV1 && <TorchCursor />}
       {!isV1 && <Navbar handleContactClick={handleContactClick} />}
       <Routes>
         <Route path="/" element={<Navigate to={SITE_V1_BASE_PATH} replace />} />
