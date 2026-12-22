@@ -1,9 +1,10 @@
-import { composePublicAnswer, conversationContext, conversationInstructions } from './conversation.mjs';
+import { composePublicAnswer, conversationContext, conversationInstructions, modelEvidence } from './conversation.mjs';
 import { buildPublicRecords, searchRecords, restrictedQuestion } from '../content/retrieval.mjs';
 import summaries from '../content/projectSummaries.json';
 import { profile, competencies } from '../content/profile';
 import knowledge from '../content/knowledge.json';
-export const publicRecords = buildPublicRecords({profile,competencies,knowledge,summaries});
+import professionalImpact from '../content/professionalImpact.json';
+export const publicRecords = buildPublicRecords({profile,competencies,knowledge,summaries,professionalImpact});
 export function searchPublicEvidence(query,mode='chat',options){return searchRecords(publicRecords,query,mode,options);}
 const roleRequirements=[
   ['React',/\breact\b/i,'remplr'],['Node.js',/\bnode(?:\.js)?\b/i,'remplr'],
@@ -74,7 +75,7 @@ export async function runAgent({engine,message,mode,signal,onTrace,onDelta,histo
   return {answer:composed.answer,sources:composed.usedRecords.map(({id,title,url})=>({id,title,url})),topicIds:composed.topicIds,provider:'evidence'};
  }
  onTrace({phase:'Compose',detail:'Browser model drafting from the retrieved public evidence.'});
- const stream=await engine.chat.completions.create({messages:[{role:'system',content:conversationInstructions},{role:'user',content:JSON.stringify({task:mode,request:message,contextTopics:contextIds,evidence:composed.usedRecords})}],stream:true,max_tokens:650,temperature:0.2});
+ const stream=await engine.chat.completions.create({messages:[{role:'system',content:conversationInstructions},{role:'user',content:JSON.stringify({task:mode,request:message,contextTopics:contextIds,answerOutline:composed.answer,evidence:modelEvidence(composed.usedRecords,message)})}],stream:true,max_tokens:650,temperature:0.2});
  let answer='',raw='';
  for await(const chunk of stream){check();raw+=chunk.choices[0]?.delta?.content||'';answer=visibleAnswer(raw);if(raw.length>20000||answer.length>12000)throw new Error('Response too long');onDelta(answer);}
  check();if(!answer.trim())throw new Error('The browser model returned no answer. Try evidence search.');

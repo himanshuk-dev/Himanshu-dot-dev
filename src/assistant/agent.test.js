@@ -115,3 +115,33 @@ test('asking about a staff title returns an aspiration rather than an asserted q
  expect(result.answer).toMatch(/not a title he currently holds/);
  expect(result.answer).not.toMatch(/Himanshu is a Staff/);
 });
+
+test('numerical employment questions do not borrow personal-project counts or invent metrics',async()=>{
+ const result=await ask('What measurable impact did he have at Shared Services Canada?');
+ expect(result.answer).toMatch(/6 enterprise application initiatives contributed to/);
+ expect(result.answer).toMatch(/1 engineering functional team founded and led/);
+ expect(result.answer).toMatch(/2 engineering hackathons organized and led/);
+ expect(result.answer).toMatch(/backend services/);
+ expect(result.answer).not.toMatch(/252|15 folders|\d+%|\d+ hours/);
+ expect(result.sources.map(r=>r.id)).toEqual(['experience']);
+ const mentoring=await ask('How many engineers has he mentored?');
+ expect(mentoring.answer).toMatch(/don’t have a published count/);
+});
+
+test('leadership duration and learning scope answer the relevant question',async()=>{
+ const acting=await ask('How long was he acting team lead?');
+ expect(acting.answer).toMatch(/~6 weeks/);
+ expect(acting.answer).toMatch(/May 8–June 21, 2026/);
+ expect(acting.answer).not.toMatch(/6 enterprise application/);
+ const learning=await ask('How many technical learning areas did he support?');
+ expect(learning.answer).toMatch(/4 technical learning areas supported/);
+ expect(learning.answer).toMatch(/not mean every session was personally delivered/);
+});
+test('counts are not converted to unmeasured productivity gains or completed sessions',async()=>{
+ const gain=await ask('What percentage of productivity gains did he deliver at SSC?');
+ expect(gain.answer).toMatch(/not measured time savings, cost savings or productivity gains/);
+ expect(gain.answer).not.toMatch(/\d+%/);
+ const sessions=await ask('How many technical learning sessions did he personally deliver?');
+ expect(sessions.answer).toMatch(/don’t have a published total/);
+ expect(sessions.answer).not.toMatch(/\d+ sessions/);
+});

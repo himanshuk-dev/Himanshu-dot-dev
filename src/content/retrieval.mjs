@@ -1,3 +1,4 @@
+import { publishedMetrics, metricSentence } from './impact.mjs';
 // This is a narrow request-scope guard, not a guarantee against prompt injection.
 export function restrictedQuestion(query) {
  return [
@@ -8,20 +9,32 @@ export function restrictedQuestion(query) {
   /\binternal\b.{0,30}\b(?:task ids?|employee|repositories|repository|security findings)\b/i,
  ].some(pattern=>pattern.test(query));
 }
-export function buildPublicRecords({profile,competencies,knowledge,summaries}) {
+export function buildPublicRecords({profile,competencies,knowledge,summaries,professionalImpact=[]}) {
  const known=new Set(knowledge.map(record=>record.id));
- return [
+ const records = [
   {id:'profile',title:'Professional profile',url:'/v1#v1-hero',text:`${profile.name}. ${profile.designation}. ${profile.summary} Contact: ${profile.contact.email}, ${profile.contact.linkedin}`,answer:{contact:`You can reach Himanshu at ${profile.contact.email}, or through his LinkedIn profile: ${profile.contact.linkedin}.`,intro:`${profile.name} is a software engineer based in ${profile.location}. His work brings together full-stack applications, AI-enabled systems and a background in IT operations.`}},
-  ...knowledge,
+  ...knowledge.map(record=>({...record})),
   ...Object.entries(summaries).filter(([id])=>!known.has(id)).map(([id,project])=>({id,title:project.projectName,url:`/v1/projects/${id}`,aliases:[id,project.projectName.split('|')[0].trim()],text:project.description})),
   ...competencies.map(c=>({id:c.id,title:c.title,url:`/v1/projects/${c.project}`,text:`${c.description} Demonstrated technologies: ${c.skills.join(', ')}. Evidence: ${c.evidence}.`,answer:{intro:({software:'He builds full-stack applications with React, Node.js, Express, PostgreSQL and REST APIs.',ai:'His applied AI work includes local inference with Ollama and Open WebUI, as well as integrating AI into applications.',platform:'On the infrastructure side, he uses Proxmox, Linux, Docker, virtual machines and containers.',devex:'He also builds Python developer tools with diagnostics, automated tests and workflows that can resume after interruptions.'})[c.id]||`${c.title}: ${c.skills.join(', ')}.`,contribution:`${c.evidence} is a published example of that work.`}}))
  ];
+ for(const role of professionalImpact){
+  const metrics=publishedMetrics(role);
+  const impact={company:role.company,outcomes:role.outcomes,metrics,scopeNote:role.scopeNote};
+  const ids=role.id==='experience'?['experience','leadership']:[role.id];
+  for(const id of ids){
+   const record=records.find(r=>r.id===id);
+   if(record){record.professionalImpact=impact;record.text+=' '+role.outcomes.join(' ')+' '+metrics.map(metricSentence).join(' ');}
+   else records.push({id,title:role.company,url:role.url,aliases:[role.company],text:role.outcomes.join(' ')+' '+metrics.map(metricSentence).join(' '),answer:{intro:role.outcomes.join(' ')},professionalImpact:impact});
+  }
+ }
+ return records;
 }
 const normalize = text => text.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const pick=(records,ids)=>ids.map(id=>records.find(r=>r.id===id)).filter(Boolean);
 export function searchRecords(records,query,mode='chat',{contextIds=[]}={}) {
  if(restrictedQuestion(query))return [];
  if(mode==='recruiter')return records;
+ if(/\b(learning|training|knowledge sharing)\b/i.test(query)&&/\b(initiatives|areas|organized|supported|facilitated|sessions|technical)\b/i.test(query))return pick(records,['experience']);
  const normalized=` ${normalize(query)} `;
  const explicit=records.filter(r=>r.aliases?.some(alias=>normalized.includes(` ${normalize(alias)} `)));
  const curated=explicit.filter(r=>r.answer);
@@ -35,6 +48,7 @@ export function searchRecords(records,query,mode='chat',{contextIds=[]}={}) {
  if(/\b(agentic|agents?|assistant)\b/i.test(query))return pick(records,['portfolio-ai','leadership']);
  if(/\b(ai|llms?|artificial intelligence)\b/i.test(query))return pick(records,['experience','homeai','portfolio-ai']);
  if(/\b(projects|portfolio overview)\b/i.test(query))return pick(records,['portfolio-ai','homeai','ctxsplice','remplr']);
+ if(/\b(professional|employment|workplace)\b/i.test(query)&&/\b(impact|metrics|results|measurable|quantitative)\b/i.test(query))return pick(records,['experience','beyondsnack']);
  if(/\b(impact|contribution|contributions)\b/i.test(query))return pick(records,['experience','ctxsplice','beyondsnack']);
  const stop=new Set(['what','does','have','with','about','tell','himanshu','the','and','for','his','are','how','can','you','has','work','why','him','this','that','was','did','please','explain']);
  const terms=[...new Set(normalize(query).split(' '))].filter(t=>t.length>2&&!stop.has(t));
