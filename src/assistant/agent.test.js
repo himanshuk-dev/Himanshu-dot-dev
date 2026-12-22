@@ -100,3 +100,18 @@ test('AI questions retrieve AI work and agentic claims remain bounded',async()=>
  expect(agentic.sources[0].id).toBe('portfolio-ai');
  expect(agentic.answer).toMatch(/single-agent workflow, not a deployed multi-agent platform/);
 });
+
+test('long-term career answers connect goals to work without inventing a current title',async()=>{
+ const result=await ask('What are his long-term career goals?');
+ expect(result.answer).toMatch(/goal|wants to grow/);
+ expect(result.answer).toMatch(/Staff Software Engineer responsibilities/);
+ expect(result.answer).toMatch(/AI-enabled software systems and engineering productivity/);
+ expect(result.answer).toMatch(/HomeAI and CtxSplice/);
+ expect(result.answer).toMatch(/currently a Software Engineer at Shared Services Canada/);
+ expect(result.answer).not.toMatch(/ready to apply|senior-level/i);
+});
+test('asking about a staff title returns an aspiration rather than an asserted qualification',async()=>{
+ const result=await ask('Is Himanshu a Staff Software Engineer?');
+ expect(result.answer).toMatch(/not a title he currently holds/);
+ expect(result.answer).not.toMatch(/Himanshu is a Staff/);
+});

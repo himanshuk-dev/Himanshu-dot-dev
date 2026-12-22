@@ -59,3 +59,14 @@ and an SSC impact answer at 390px without overflow. Optional model generation wa
 verified with adapter mocks for its instruction and evidence contract; a new live
 model download was not performed for this change. The production build and artifact
 checks pass; 45 frontend/content tests, 14 API tests and one metadata test pass.
+
+
+## Career-goal context
+
+A subsequent owner-supplied career assessment informs a sanitized public goal:
+hands-on AI-enabled engineering, developer experience and engineering productivity,
+with a longer-term ambition toward Staff Software Engineer responsibilities. Answers
+connect that direction to published HomeAI and CtxSplice work and retain the current
+Software Engineer title. Target roles are not evidence of eligibility or seniority.
+The private assessment, colleague names, government promotion strategy, geographic
+search filters and application tactics were not copied into public knowledge.

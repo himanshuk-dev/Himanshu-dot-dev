@@ -128,7 +128,7 @@
   },
   {
     "id": "positioning",
-    "title": "Engineering focus and career direction",
+    "title": "Engineering focus and career goals",
     "url": "/v1#v1-skills",
     "aliases": [
       "career direction",
@@ -142,14 +142,28 @@
       "front-end",
       "career",
       "relevant roles",
-      "role fit"
+      "role fit",
+      "long-term goal",
+      "long term goal",
+      "career goals",
+      "career path",
+      "staff engineer",
+      "staff software engineer",
+      "principal engineer",
+      "people management",
+      "future roles",
+      "developer productivity",
+      "engineering productivity",
+      "hands-on leadership"
     ],
-    "text": "Himanshu’s professional focus spans full-stack and backend engineering, software architecture and system design, applied and agentic AI, developer experience, engineering quality, technical leadership and engineering enablement. He wants his portfolio to show a progression toward broader architectural responsibility. This is professional positioning and career direction, not a claim to a new job title or proof that every proposed system has been delivered.",
+    "text": "Himanshu’s career direction combines hands-on software engineering, AI-enabled applications, developer experience and engineering productivity. His longer-term goal is to grow toward Staff Software Engineer responsibilities focused on AI-enabled software systems and engineering productivity. He prefers staying hands-on while taking on technical leadership and broader architectural ownership, rather than moving exclusively into people management. Full-stack engineering, applied AI, developer experience and platform engineering are related areas of interest. These are aspirations and preferences, not current job titles or verified seniority assessments. His current title is Software Engineer at Shared Services Canada.",
     "answer": {
-      "intro": "Himanshu’s focus goes beyond frontend development. He works across full-stack applications and backend services, with interests in system design, applied AI and better developer workflows.",
-      "contribution": "His direction is toward broader architectural responsibility while staying hands-on with software and supporting other engineers.",
-      "caveat": "He is currently a Software Engineer; broader architectural ownership is the direction he wants to grow in."
-    }
+      "intro": "Himanshu wants to keep building software while taking on broader technical ownership. His main interests are AI-enabled applications, developer experience and making engineering work more effective.",
+      "contribution": "He sees full-stack engineering, applied AI and platform work as connected paths. HomeAI gives him a way to explore infrastructure and local AI, while CtxSplice demonstrates his interest in reliable developer tools.",
+      "impact": "Longer term, his goal is to grow toward Staff Software Engineer responsibilities focused on AI-enabled systems and engineering productivity. He prefers hands-on technical leadership over a move entirely into people management.",
+      "caveat": "That is his career direction, not his current title. He is currently a Software Engineer at Shared Services Canada."
+    },
+    "goalAnswer": "Longer term, Himanshu wants to grow toward Staff Software Engineer responsibilities, with a focus on AI-enabled software systems and engineering productivity. He wants to stay hands-on with building software while taking on broader architectural responsibility and technical leadership.\n\nHomeAI and CtxSplice connect to that direction through local AI, infrastructure and reliable developer tooling. He is currently a Software Engineer at Shared Services Canada; Staff-level work is a goal, not a title he currently holds."
   },
   {
     "id": "approach",
