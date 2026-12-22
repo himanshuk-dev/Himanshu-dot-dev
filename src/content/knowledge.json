@@ -3,42 +3,179 @@
     "id": "experience",
     "title": "Professional experience",
     "url": "/v1#v1-timeline",
-    "text": "Himanshu Kumar is a Software Engineer at Shared Services Canada, August 2025–Present. His background spans full-stack applications, React, Django, PostgreSQL, AI-enabled and rule-based systems, mentoring and delivery coordination. He has 3+ years of software engineering experience and approximately eight years of prior IT operations and support."
+    "text": "Himanshu Kumar is a Software Engineer at Shared Services Canada, August 2025–Present. His background spans full-stack applications, React, Django, PostgreSQL, AI-enabled and rule-based systems, mentoring and delivery coordination. He has 3+ years of software engineering experience and approximately eight years of prior IT operations and support.",
+    "aliases": [
+      "shared services canada",
+      "ssc",
+      "current role",
+      "current job"
+    ],
+    "answer": {
+      "intro": "Himanshu is a Software Engineer at Shared Services Canada, where he has worked since August 2025. His work spans full-stack applications, backend services and AI-enabled workflows.",
+      "contribution": "He works with React and MUI interfaces, Django services and PostgreSQL, and contributes through technical reviews, mentoring and delivery coordination.",
+      "impact": "His contributions support application delivery and help the team build, review and coordinate its work. Published examples include API-driven interfaces, backend services and rule-based workflows."
+    }
   },
   {
     "id": "leadership",
     "title": "Technical leadership",
     "url": "/v1#v1-leadership",
-    "text": "Himanshu has acting Software Team Lead responsibilities, sprint planning, code reviews, mentoring, knowledge sharing, technical interviews and engineering standards experience. Developer experience and agentic workflow strategy is strategy work, not proof of deployed multi-agent systems."
+    "text": "Himanshu has acting Software Team Lead responsibilities, sprint planning, code reviews, mentoring, knowledge sharing, technical interviews and engineering standards experience. Developer experience and agentic workflow strategy is strategy work, not proof of deployed multi-agent systems.",
+    "aliases": [
+      "leadership",
+      "mentoring",
+      "mentor",
+      "team lead",
+      "leading teams"
+    ],
+    "answer": {
+      "intro": "Himanshu’s leadership is hands-on: he combines engineering work with acting Software Team Lead responsibilities.",
+      "contribution": "That includes sprint planning, code reviews, mentoring, technical interviews and knowledge-sharing sessions.",
+      "impact": "He helps engineers work through decisions, share knowledge and keep delivery aligned with engineering standards.",
+      "caveat": "His developer-experience and agentic-workflow strategy is ongoing strategy work, rather than evidence of a deployed multi-agent system."
+    }
   },
   {
     "id": "homeai",
     "title": "HomeAI",
     "url": "/v1/projects/homeai",
-    "text": "HomeAI is an ongoing private self-hosted AI and household infrastructure project using Proxmox, Linux, Docker, Open WebUI, Ollama and Home Assistant. It separates application hosting from local inference. Mac availability is a dependency. Independent backups and restore validation remain necessary. Scoped retrieval, cross-chat memory and approved agents are planned. Its public showcase is isolated from private runtime systems."
+    "text": "HomeAI is an ongoing private self-hosted AI and household infrastructure project using Proxmox, Linux, Docker, Open WebUI, Ollama and Home Assistant. It separates application hosting from local inference. Mac availability is a dependency. Independent backups and restore validation remain necessary. Scoped retrieval, cross-chat memory and approved agents are planned. Its public showcase is isolated from private runtime systems.",
+    "aliases": [
+      "homeai",
+      "home ai"
+    ],
+    "answer": {
+      "intro": "HomeAI is Himanshu’s ongoing self-hosted AI and household infrastructure project. It brings local AI tools and home services together while keeping private runtime systems separate from the public showcase.",
+      "contribution": "He uses Proxmox, Linux and Docker for hosting, with Open WebUI and Ollama for the AI experience. Application hosting and local inference are separate parts of the setup.",
+      "impact": "The project demonstrates how he connects applications, infrastructure and local AI while documenting recovery needs and operational trade-offs.",
+      "caveat": "Scoped retrieval, cross-chat memory and approved agents are planned. Local inference depends on Mac availability, and independent backups and restore checks remain necessary."
+    }
   },
   {
     "id": "ctxsplice",
     "title": "CtxSplice",
     "url": "/v1/projects/ctxsplice",
-    "text": "CtxSplice is a Python CLI and browser Studio for AI conversation portability, canonical JSON and Markdown export, selective Open WebUI migration, checkpoints, recovery and readback verification. A documented migration verified 252 selected conversations across 15 folders, including one lossy conversation. It was not byte-exact preservation. Attachments, memories and project instructions are not migrated."
+    "text": "CtxSplice is a Python CLI and browser Studio for AI conversation portability, canonical JSON and Markdown export, selective Open WebUI migration, checkpoints, recovery and readback verification. A documented migration verified 252 selected conversations across 15 folders, including one lossy conversation. It was not byte-exact preservation. Attachments, memories and project instructions are not migrated.",
+    "aliases": [
+      "ctxsplice",
+      "ctx splice"
+    ],
+    "answer": {
+      "intro": "CtxSplice helps people take their AI conversations with them when moving between tools. It provides a Python CLI and browser Studio for exporting conversations and selectively moving them to Open WebUI.",
+      "contribution": "Himanshu built checkpoints, recovery workflows and readback verification so a migration can be inspected and resumed instead of treated as a one-shot import.",
+      "impact": "One documented migration verified 252 selected conversations across 15 folders. That is a concrete example of his focus on making complex data workflows easier to recover and check.",
+      "caveat": "That migration included one lossy conversation, so it was not byte-exact preservation. Attachments, memories and project instructions are not migrated."
+    }
   },
   {
     "id": "remplr",
     "title": "Remplr 2.0",
     "url": "/v1/projects/remplr",
-    "text": "Remplr 2.0 is a meal planning platform for nutritionists, built with React, Node.js, Express, PostgreSQL and REST APIs. It includes authentication, recipe discovery, meal planning and backend client-to-nutritionist relationships. The client-linking feature was not implemented on the frontend in the documented snapshot. Remplr 2.0 does not establish AI-powered RemplrAI functionality."
+    "text": "Remplr 2.0 is a meal planning platform for nutritionists, built with React, Node.js, Express, PostgreSQL and REST APIs. It includes authentication, recipe discovery, meal planning and backend client-to-nutritionist relationships. The client-linking feature was not implemented on the frontend in the documented snapshot. Remplr 2.0 does not establish AI-powered RemplrAI functionality.",
+    "aliases": [
+      "remplr",
+      "remplr 2.0",
+      "meal planning"
+    ],
+    "answer": {
+      "intro": "Remplr 2.0 is a meal-planning platform for nutritionists. It is a useful example of Himanshu’s full-stack application work.",
+      "contribution": "He built with React, Node.js, Express, PostgreSQL and REST APIs, covering authentication, recipe discovery and meal-planning workflows.",
+      "impact": "The work brings recipe information and meal planning into one application, with backend relationships between clients and nutritionists.",
+      "caveat": "Client linking was implemented in the backend but not the frontend in the documented snapshot. The planned RemplrAI work is separate from Remplr 2.0."
+    }
   },
   {
     "id": "roadmap",
     "title": "Projects in development",
     "url": "/v1#v1-roadmap",
-    "text": "Job Assistant Agent is in development for career discovery and application assistance. RemplrAI is a planned showcase for AI-powered meal planning. These are distinct from demonstrated deployed capabilities."
+    "text": "Job Assistant Agent is in development for career discovery and application assistance. RemplrAI is a planned showcase for AI-powered meal planning. These are distinct from demonstrated deployed capabilities.",
+    "aliases": [
+      "roadmap",
+      "remplrai",
+      "job assistant agent",
+      "planned projects"
+    ],
+    "answer": {
+      "intro": "Himanshu is exploring a Job Assistant Agent for career discovery and application assistance, alongside a planned RemplrAI showcase for AI-powered meal planning.",
+      "caveat": "The Job Assistant Agent is in development, and RemplrAI is planned. Neither should be presented as an already deployed capability."
+    }
   },
   {
     "id": "education",
     "title": "Education and learning",
     "url": "/v1#v1-story",
-    "text": "Himanshu holds an MBA from University Canada West and a B.Tech in Electronics and Communication Engineering from Maharshi Dayanand University, as listed in his existing public résumé. He completed the one-year Full Stack Software Engineering program at Springboard, November 2022–October 2023, and the LinkedIn Learning Front-End Web Development program in November 2021."
+    "text": "Himanshu holds an MBA from University Canada West and a B.Tech in Electronics and Communication Engineering from Maharshi Dayanand University, as listed in his existing public résumé. He completed the one-year Full Stack Software Engineering program at Springboard, November 2022–October 2023, and the LinkedIn Learning Front-End Web Development program in November 2021.",
+    "aliases": [
+      "education",
+      "degree",
+      "study",
+      "studied",
+      "university",
+      "learning"
+    ],
+    "answer": {
+      "intro": "Himanshu holds an MBA from University Canada West and a B.Tech in Electronics and Communication Engineering from Maharshi Dayanand University.",
+      "contribution": "He also completed Springboard’s one-year Full Stack Software Engineering program in 2022–2023 and LinkedIn Learning’s Front-End Web Development program in 2021."
+    }
+  },
+  {
+    "id": "positioning",
+    "title": "Engineering focus and career direction",
+    "url": "/v1#v1-skills",
+    "aliases": [
+      "career direction",
+      "career goals",
+      "professional identity",
+      "engineering focus",
+      "frontend only",
+      "front end only",
+      "architectural responsibility",
+      "frontend",
+      "front-end",
+      "career",
+      "relevant roles",
+      "role fit"
+    ],
+    "text": "Himanshu’s professional focus spans full-stack and backend engineering, software architecture and system design, applied and agentic AI, developer experience, engineering quality, technical leadership and engineering enablement. He wants his portfolio to show a progression toward broader architectural responsibility. This is professional positioning and career direction, not a claim to a new job title or proof that every proposed system has been delivered.",
+    "answer": {
+      "intro": "Himanshu’s focus goes beyond frontend development. He works across full-stack applications and backend services, with interests in system design, applied AI and better developer workflows.",
+      "contribution": "His direction is toward broader architectural responsibility while staying hands-on with software and supporting other engineers.",
+      "caveat": "His current title is Software Engineer. Career direction does not establish a separate architect title or delivery of proposed systems."
+    }
+  },
+  {
+    "id": "approach",
+    "title": "Engineering approach and impact",
+    "url": "/v1#v1-story",
+    "aliases": [
+      "engineering philosophy",
+      "engineering approach",
+      "how he works",
+      "how does he work",
+      "engineering quality"
+    ],
+    "text": "Himanshu’s engineering approach emphasizes maintainable applications, clear system boundaries, engineering quality and tools that make complex work easier to inspect and recover. CtxSplice demonstrates checkpoints and readback verification; HomeAI documents boundaries and operational dependencies; Remplr demonstrates full-stack application workflows. Technical leadership includes reviews, mentoring and knowledge sharing. No additional performance or business metrics are established by these descriptions.",
+    "answer": {
+      "intro": "Himanshu focuses on building useful software that other people can understand, maintain and recover when something goes wrong.",
+      "contribution": "CtxSplice is a good example: its checkpoints and verification make migration work easier to inspect. HomeAI shows attention to system boundaries, and Remplr shows that approach in a full-stack application.",
+      "impact": "His reviews, mentoring and knowledge sharing extend that approach to how a team works, alongside the code he delivers."
+    }
+  },
+  {
+    "id": "beyondsnack",
+    "title": "Beyond Snack full-stack delivery",
+    "url": "/v1/projects/beyondsnack",
+    "aliases": [
+      "beyond snack",
+      "beyondsnack",
+      "stripe",
+      "checkout"
+    ],
+    "text": "As Full-stack Lead at Beyond Snack, September 2024–August 2025, Himanshu led the full-stack build and launch of an e-commerce platform. His work included Stripe checkout reliability, admin tooling and customer workflows. Published information does not establish revenue or conversion metrics.",
+    "answer": {
+      "intro": "At Beyond Snack, Himanshu led the full-stack build and launch of an e-commerce platform.",
+      "contribution": "His work covered Stripe checkout reliability, admin tools for operations and customer-facing workflows.",
+      "impact": "It is an example of owning a product end to end: connecting the shopping experience with payments and the tools needed to run it. Published information does not establish a revenue or conversion figure."
+    }
   }
 ]
