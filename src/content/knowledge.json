@@ -32,7 +32,15 @@
       "intro": "Himanshu’s leadership is hands-on: he combines engineering work with acting Software Team Lead responsibilities.",
       "contribution": "That includes sprint planning, code reviews, mentoring, technical interviews and knowledge-sharing sessions.",
       "impact": "He helps engineers work through decisions, share knowledge and keep delivery aligned with engineering standards.",
-      "caveat": "His developer-experience and agentic-workflow strategy is ongoing strategy work, rather than evidence of a deployed multi-agent system."
+      "caveat": "His developer-experience and agentic-workflow strategy is ongoing strategy work, rather than evidence of a deployed multi-agent system.",
+      "caveatFor": [
+        "agent",
+        "workflow",
+        "strategy",
+        "deployed",
+        "AI",
+        "implemented"
+      ]
     }
   },
   {
@@ -140,7 +148,7 @@
     "answer": {
       "intro": "Himanshu’s focus goes beyond frontend development. He works across full-stack applications and backend services, with interests in system design, applied AI and better developer workflows.",
       "contribution": "His direction is toward broader architectural responsibility while staying hands-on with software and supporting other engineers.",
-      "caveat": "His current title is Software Engineer. Career direction does not establish a separate architect title or delivery of proposed systems."
+      "caveat": "He is currently a Software Engineer; broader architectural ownership is the direction he wants to grow in."
     }
   },
   {

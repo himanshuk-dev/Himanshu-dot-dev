@@ -17,7 +17,7 @@ export function composePublicAnswer(question, evidence) {
   if(a.contact&&/\b(contact|email|reach|linkedin)\b/i.test(question))return a.contact;
   if(overview)return [a.intro,a.impact].filter(Boolean).join(' ');
   const lead=impact?[a.contribution||a.intro,a.impact]:technical?[a.intro,a.contribution,a.impact]:[a.intro,a.contribution];
-  const showCaveat=a.caveat&&(!a.caveatFor||a.caveatFor.some(term=>question.toLowerCase().includes(term.toLowerCase())));
+  const showCaveat=a.caveat&&(!a.caveatFor||a.caveatFor.some(term=>new RegExp(`\\b${term}s?\\b`,'i').test(question)));
   return [...new Set(lead.filter(Boolean))].join(' ')+(showCaveat?`\n\n${a.caveat}`:'');
  });
  return {answer:paragraphs.join('\n\n'),usedRecords:selected,topicIds:selected.map(r=>r.id)};
