@@ -58,7 +58,7 @@ switch to Remplr technologies, a private-credential request with no sources, res
 and an SSC impact answer at 390px without overflow. Optional model generation was
 verified with adapter mocks for its instruction and evidence contract; a new live
 model download was not performed for this change. The production build and artifact
-checks pass; 45 frontend/content tests, 14 API tests and one metadata test pass.
+checks pass; 56 frontend/content tests, 14 API tests and one metadata test pass.
 
 
 ## Career-goal context
@@ -70,3 +70,9 @@ connect that direction to published HomeAI and CtxSplice work and retain the cur
 Software Engineer title. Target roles are not evidence of eligibility or seniority.
 The private assessment, colleague names, government promotion strategy, geographic
 search filters and application tactics were not copied into public knowledge.
+
+
+The owner later approved public aggregate survey findings and résumé-reported
+Iter Innovandi percentages. Shared professional-impact records now expose those
+figures with their type and limitations; see `professional-impact.md`. They do not
+change the current SSC employer or establish measured SSC productivity gains.

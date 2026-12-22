@@ -1,7 +1,7 @@
 # AI discovery, experience journey and torch interaction
 
-Branch: `design/ai-timeline-torch`. These changes are prepared for review and have
-not been merged into main or deployed.
+Branch: `design/ai-timeline-torch`. Release is tracked in PR #14. The owner authorized merge to main and the
+existing Pages deployment after checks pass.
 
 - Navigation Ask AI and hero Ask Himanshu AI use distinct filled treatments,
   decorative spark icons and concise supporting copy. Both light and dark themes
