@@ -24,7 +24,8 @@
         "status": "confirmed",
         "prominence": "headline",
         "reportedAsOf": "December 2026",
-        "evidence": "owner-reported"
+        "evidence": "owner-reported",
+        "answerTemplate": "He contributed to {value} enterprise application initiatives during {period}. {basis}"
       },
       {
         "value": "1",
@@ -41,7 +42,8 @@
         "status": "confirmed",
         "prominence": "headline",
         "reportedAsOf": "December 2026",
-        "evidence": "owner-reported"
+        "evidence": "owner-reported",
+        "answerTemplate": "He founded and led {value} engineering functional team during {period}. {basis}"
       },
       {
         "value": "2",
@@ -58,7 +60,8 @@
         "status": "confirmed",
         "prominence": "headline",
         "reportedAsOf": "December 2026",
-        "evidence": "owner-reported"
+        "evidence": "owner-reported",
+        "answerTemplate": "He organized and led {value} engineering hackathons during {period}. {basis}"
       },
       {
         "value": "~6 weeks",
@@ -75,7 +78,8 @@
         "status": "confirmed",
         "prominence": "detail",
         "reportedAsOf": "December 2026",
-        "evidence": "owner-reported"
+        "evidence": "owner-reported",
+        "answerTemplate": "He served as acting Software Team Lead for {value} ({period}). {basis}"
       },
       {
         "value": "17",
@@ -93,7 +97,8 @@
         "status": "confirmed",
         "prominence": "detail",
         "reportedAsOf": "December 2026",
-        "evidence": "owner-reported"
+        "evidence": "owner-reported",
+        "answerTemplate": "His engineering process assessment involved {value} respondents ({period}). {basis}"
       },
       {
         "value": "4",
@@ -111,7 +116,8 @@
         "status": "confirmed",
         "prominence": "detail",
         "reportedAsOf": "December 2026",
-        "evidence": "owner-reported"
+        "evidence": "owner-reported",
+        "answerTemplate": "He supported {value} technical learning areas during {period}. {basis}"
       },
       {
         "value": "2",
@@ -128,7 +134,8 @@
         "status": "confirmed",
         "prominence": "detail",
         "reportedAsOf": "December 2026",
-        "evidence": "owner-reported"
+        "evidence": "owner-reported",
+        "answerTemplate": "He supported {value} student recruitment cycles ({period}). {basis}"
       },
       {
         "value": "2",
@@ -145,7 +152,8 @@
         "status": "confirmed",
         "prominence": "detail",
         "reportedAsOf": "December 2026",
-        "evidence": "owner-reported"
+        "evidence": "owner-reported",
+        "answerTemplate": "He developed at least {value} documented reusable frontend abstractions ({period}). {basis}"
       },
       {
         "value": "1",
@@ -162,7 +170,8 @@
         "status": "confirmed",
         "prominence": "detail",
         "reportedAsOf": "December 2026",
-        "evidence": "owner-reported"
+        "evidence": "owner-reported",
+        "answerTemplate": "He contributed to {value} documented major enterprise AI release ({period}). {basis}"
       },
       {
         "value": "4 platforms / 12 workflow areas",
@@ -180,7 +189,8 @@
         "status": "confirmed",
         "prominence": "detail",
         "reportedAsOf": "December 2026",
-        "evidence": "owner-reported"
+        "evidence": "owner-reported",
+        "answerTemplate": "His developer-experience strategy covered {value} ({period}). {basis}"
       },
       {
         "value": "7 participants / 2 teams",
@@ -197,7 +207,8 @@
         "status": "confirmed",
         "prominence": "detail",
         "reportedAsOf": "December 2026",
-        "evidence": "owner-reported"
+        "evidence": "owner-reported",
+        "answerTemplate": "The developer-experience hackathon involved {value} ({period}). {basis}"
       }
     ],
     "scopeNote": "These are owner-reported contribution counts, durations and participation measures as of December 2026. They do not establish sole application delivery or measured productivity gains."

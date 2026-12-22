@@ -74,7 +74,7 @@ test('career direction is not promoted into a current architect title',async()=>
 test('generic background and current SSC impact read naturally without a source dump',async()=>{
  expect((await ask('Who is Himanshu?')).answer).toMatch(/software engineer based in Vancouver/);
  const result=await ask('What is his impact at Shared Services Canada?');
- expect(result.answer).toMatch(/application delivery/);expect(result.answer).toMatch(/backend services/);
+ expect(result.answer).toMatch(/enterprise application initiatives/);expect(result.answer).toMatch(/API design/);
  expect(result.answer).not.toMatch(/252|revenue|%/);
 });
 
@@ -118,10 +118,10 @@ test('asking about a staff title returns an aspiration rather than an asserted q
 
 test('numerical employment questions do not borrow personal-project counts or invent metrics',async()=>{
  const result=await ask('What measurable impact did he have at Shared Services Canada?');
- expect(result.answer).toMatch(/6 enterprise application initiatives contributed to/);
- expect(result.answer).toMatch(/1 engineering functional team founded and led/);
- expect(result.answer).toMatch(/2 engineering hackathons organized and led/);
- expect(result.answer).toMatch(/backend services/);
+ expect(result.answer).toMatch(/contributed to 6 enterprise application initiatives/);
+ expect(result.answer).toMatch(/founded and led 1 engineering functional team/);
+ expect(result.answer).toMatch(/organized and led 2 engineering hackathons/);
+ expect(result.answer).toMatch(/API design/);
  expect(result.answer).not.toMatch(/252|15 folders|\d+%|\d+ hours/);
  expect(result.sources.map(r=>r.id)).toEqual(['experience']);
  const mentoring=await ask('How many engineers has he mentored?');
@@ -134,7 +134,7 @@ test('leadership duration and learning scope answer the relevant question',async
  expect(acting.answer).toMatch(/May 8–June 21, 2026/);
  expect(acting.answer).not.toMatch(/6 enterprise application/);
  const learning=await ask('How many technical learning areas did he support?');
- expect(learning.answer).toMatch(/4 technical learning areas supported/);
+ expect(learning.answer).toMatch(/supported 4 technical learning areas/);
  expect(learning.answer).toMatch(/not mean every session was personally delivered/);
 });
 test('counts are not converted to unmeasured productivity gains or completed sessions',async()=>{
@@ -144,4 +144,10 @@ test('counts are not converted to unmeasured productivity gains or completed ses
  const sessions=await ask('How many technical learning sessions did he personally deliver?');
  expect(sessions.answer).toMatch(/don’t have a published total/);
  expect(sessions.answer).not.toMatch(/\d+ sessions/);
+});
+
+test('a functional team founded is not confused with hackathon team participation',async()=>{
+ const result=await ask('How many teams did he establish?');
+ expect(result.answer).toMatch(/founded and led 1 engineering functional team/);
+ expect(result.answer).not.toMatch(/7 participants|2 teams/);
 });

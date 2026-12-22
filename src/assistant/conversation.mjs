@@ -23,7 +23,7 @@ export function composePublicAnswer(question, evidence) {
   if(role&&(impact||quantitative||/\b(leadership|acting|hackathons?|learning|recruitment|strategy|reusable|release)\b/i.test(question))){
    const description=record.id==='leadership'?[a.intro,a.contribution].filter(Boolean).join(' '):role.outcomes.join(' ');
    const metrics=selectMetrics(role,question);
-   if(metrics.length)return `${description}\n\n${metrics.map(metricSentence).join('\n\n')}${role.scopeNote?'\n\n'+role.scopeNote:''}`;
+   if(metrics.length)return `${metrics.length>1?'His documented contributions include:\n\n':''}${metrics.map(metricSentence).join('\n\n')}${role.scopeNote?'\n\n'+role.scopeNote:''}`;
    if(quantitative)return `I don’t have a published numerical result for his work at ${role.company} yet. ${description} I can describe those contributions, but I can’t put a percentage, time saving or adoption figure on them.`;
    return description;
   }
