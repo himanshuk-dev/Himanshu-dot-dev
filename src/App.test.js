@@ -120,3 +120,17 @@ test('resume page uses the current shared professional content',()=>{
  expect(screen.getByRole('button',{name:'Print or save as PDF'})).toBeInTheDocument();
  expect(document.title).toBe('Resume | Himanshu Kumar');
 });
+
+test('experience shows three selected contribution metrics with additional scope in details',()=>{
+ render(<App/>);
+ const timeline=screen.getByRole('list',{name:'Professional experience, latest first'});
+ const current=within(timeline).getAllByRole('listitem')[0];
+ expect(within(current).getByText('enterprise application initiatives contributed to')).toBeVisible();
+ expect(within(current).getByText('engineering functional team founded and led')).toBeVisible();
+ expect(within(current).getByText('engineering hackathons organized and led')).toBeVisible();
+ expect(current.querySelectorAll('.journey-metrics > div')).toHaveLength(3);
+ expect(within(current).getByText(/17 engineering process-assessment respondents/)).not.toBeVisible();
+ fireEvent.click(within(current).getByText(/Inside this chapter/));
+ // Native details is toggled by the browser; the content is present for accessible review.
+ expect(within(current).getByText(/17 engineering process-assessment respondents/)).toBeInTheDocument();
+});
