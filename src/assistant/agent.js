@@ -4,7 +4,8 @@ import summaries from '../content/projectSummaries.json';
 import { profile, competencies } from '../content/profile';
 import knowledge from '../content/knowledge.json';
 import professionalImpact from '../content/professionalImpact.json';
-export const publicRecords = buildPublicRecords({profile,competencies,knowledge,summaries,professionalImpact});
+import experience from '../content/experience.json';
+export const publicRecords = buildPublicRecords({profile,competencies,knowledge,summaries,professionalImpact,experience});
 export function searchPublicEvidence(query,mode='chat',options){return searchRecords(publicRecords,query,mode,options);}
 const roleRequirements=[
   ['React',/\breact\b/i,'remplr'],['Node.js',/\bnode(?:\.js)?\b/i,'remplr'],

@@ -6,49 +6,10 @@ import codeReview from "../static/icons/codeReview.png";
 import assessment from "../static/icons/assessment.png";
 import essential from "../static/icons/essential.png";
 import start from "../static/icons/start.png";
-import { SITE_BASE_PATH } from "../common/siteMeta";
+import experience from "../content/experience.json";
+import { SITE_BASE_PATH, withDeploymentPath } from "../common/siteMeta";
 
-const TimelineData = [
-  {
-    date: "August 2025 - Present",
-    event:
-      "Software Engineer / IT Developer at Shared Services Canada. Building responsible, production-oriented AI-enabled systems that support operational decision-making. Contributing across backend services, data validation workflows, and UX-focused feedback mechanisms, while supporting code reviews, agile delivery, and team enablement.",
-    color: "#F0F8F8",
-  },
-  {
-    date: "September 2024 - August 2025",
-    event:
-      "Developed and launched Beyond Snack, a clean-label food brand focused on protein-rich, no-added-sugar snacks. Led product development and full-stack platform implementation using React, Node.js, PostgreSQL, and AWS. Managed e-commerce, fulfillment, customer engagement, and admin dashboard systems.",
-    color: "#F0F8F8",
-    projectLink: "https://beyondsnack.ca/",
-    linkText: "Checkout: Beyond Snack",
-  },
-  {
-    date: "July 2024 - September 2024",
-    event:
-      "Worked at Iter Innovandi on a lead generation platform for an AI startup. Led architecture planning and implemented scalable front-end and back-end systems using React, Python, and PostgreSQL. Integrated automation tools and data analytics to optimize lead acquisition and conversion processes.",
-    color: "#E8F0FE",
-},
-  {
-    date: "April 2024 - June 2024",
-    event:
-      "Started working with Wizardry Labs, where I developed full-stack applications using TypeScript and Next.js, focusing on creating robust, type-safe integrations. My work involved optimizing SQL and Prisma operations to enhance performance and scalability while leveraging Docker for streamlined deployment processes. ",
-    color: "#F9EFE3",
-  },
-  {
-    date: "January 2024 - April 2024",
-    event:
-      "Led the development of a high-conversion e-commerce platform at EliteKitchenFinds utilizing Next.js and TypeScript, while crafting dynamic, responsive interfaces with React and Chakra UI, significantly enhancing user engagement and accessibility.",
-    color: "#F9E2DC",
-    projectLink: `https://himanshu.dev${SITE_BASE_PATH}/projects/elitekitchenfinds`,
-    linkText: "Checkout: EliteKitchenFinds",
-  },
-  {
-    date: "December 2023",
-    event:
-      "Started my first contract role as a Software Engineer at EM Marketing, where I am actively involved in code reviews and building e-commerce platforms with Next.js, Sanity.io, and Shopify. I'm working passionately on React-based projects, cross-functional collaboration, agile methodologies, and staying updated with the latest software trends.",
-    color: "#F9EFE3",
-  },
+const historicalTimeline = [
   {
     image: coder,
     color: "#070B0D",
@@ -66,7 +27,7 @@ const TimelineData = [
     event:
       " Won Springboard Hackathon where I worked in a team to work on a original idea to build AI-powered platform aiming to boost empathy and emotional intelligence in remote workplace environments, which got selected out of hundreds of ideas. ",
     color: "#F9EFE3",
-    projectLink: `https://himanshu.dev${SITE_BASE_PATH}/projects/pathos`,
+    projectLink: withDeploymentPath(`${SITE_BASE_PATH}/projects/pathos`),
     linkText: "Checkout Project: Pathos",
   },
   {
@@ -83,7 +44,7 @@ const TimelineData = [
     event:
       "Built Full Stack app: Remplr, Meal planner platform to help nutritionists serve their clients efficiently using React for Frontend and node-based API for backend. Went into planning achitecture and database schema design to better plan the project.",
     color: "#E8E5CF",
-    projectLink: `https://himanshu.dev${SITE_BASE_PATH}/projects/remplr`,
+    projectLink: withDeploymentPath(`${SITE_BASE_PATH}/projects/remplr`),
     linkText: "Checkout Project:Remplr 2.0",
   },
 
@@ -102,7 +63,7 @@ const TimelineData = [
     event:
       "Built database-driven application leveraging a Python framework, Flask, and integrated a PostgreSQL database. The development process involved formulating project proposals, meticulously planning data sourcing and API selection, developing user flows, and thoroughly documenting the project.",
     color: "#F9EFE3",
-    projectLink: `https://himanshu.dev${SITE_BASE_PATH}/projects/remplr-veg`,
+    projectLink: withDeploymentPath(`${SITE_BASE_PATH}/projects/remplr-veg`),
     linkText: "Checkout Project: Remplr 1.0",
   },
   {
@@ -154,6 +115,20 @@ const TimelineData = [
       "Over the years (2016-2022), I worked on buidling front-end using WordPress and designed a user friendly food showcase website bringing 10% more visitors and 15% more page views each month. This experience made me really interested in web development.",
     color: "#F9EFE3",
   },
+];
+
+// The archived layout uses the same employment facts as v1 and the résumé.
+const TimelineData = [
+  ...experience.slice(0, 5).map((role, index) => ({
+    date: role.date,
+    event: `${role.role} · ${role.company}. ${role.description}`,
+    color: ['#F0F8F8', '#F0F8F8', '#E8F0FE', '#F9EFE3', '#F9E2DC'][index],
+    ...(role.id === 'beyondsnack' ? {
+      projectLink: withDeploymentPath(`${SITE_BASE_PATH}/projects/beyondsnack`),
+      linkText: 'Explore Beyond Snack',
+    } : {}),
+  })),
+  ...historicalTimeline,
 ];
 
 export default TimelineData;

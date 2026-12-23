@@ -1,14 +1,10 @@
-import projectSummaries from '../../content/projectSummaries.json';
+import { getProjectRecord } from '../../content/projects';
 const Jeopardy = {
-  ...projectSummaries["jeopardy"],
-
-  backgroundColor: "#F2F4E7",
+  ...getProjectRecord("jeopardy"),
 
   demoVideo: "https://www.youtube.com/embed/YSdi5E9yQ_I?si=zsG0sVRkxNpNA4gn",
   liveLink: "https://jeopardy-game1.surge.sh/",
-  role: "Frontend Engineer",
-  techStack: "JavaScript",
-  timeline: "December, 2023 - December, 2023",
+
   devFlow: {
     headings: [
       {

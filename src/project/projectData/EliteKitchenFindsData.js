@@ -1,22 +1,19 @@
-import projectSummaries from '../../content/projectSummaries.json';
+import { getProjectRecord } from '../../content/projects';
 // import eliteKitchenFindsArchitecture from "../../static/projectData/EliteKitchenFinds-Architecture.png";
 // import eliteKitchenFindsDbSchema from "../../static/projectData/EliteKitchenFinds-Database-Schema.png";
 // import EliteKitchenFindsComponentStructure from "../../static/projectData/EliteKitchenFinds-component-structure.png";
 import eliteKitchenFindsImage from "../../static/images/elitekitchenfinds.png";
 
 const EliteKitchenFindsData = {
-  ...projectSummaries["elitekitchenfinds"],
+  ...getProjectRecord("elitekitchenfinds"),
 
-  backgroundColor: "#ECEFED",
   backgroundImage: eliteKitchenFindsImage,
 
   demoVideo: "https://www.youtube.com/embed/MMCMi9ZtZEA?si=f1hkY2vQ7KRxhtw2",
   github: "",
   liveLink: "https://elitekitchenfinds.com/",
   //   API: "",
-  role: "Full-stack Developer",
-  techStack: "React, Next.js, Chakra UI, Sanity.io, Vercel",
-  timeline: "January, 2024 - Present",
+
   //   architecture: eliteKitchenFindsArchitecture,
   //   dbSchema: eliteKitchenFindsDbSchema, // Replace with your actual image import
   //   componentStructure: EliteKitchenFindsComponentStructure, // Replace with your actual image import

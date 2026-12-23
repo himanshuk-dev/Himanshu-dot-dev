@@ -1,14 +1,10 @@
-import projectSummaries from '../../content/projectSummaries.json';
+import { getProjectRecord } from '../../content/projects';
 const CurrencyConverter = {
-  ...projectSummaries["currency-converter"],
-
-  backgroundColor: "#F2F4E7",
+  ...getProjectRecord("currency-converter"),
 
   demoVideo: "https://www.youtube.com/embed/wR_DxD0ZGW4?si=DZQ2P8SUOQNgPX2j",
   liveLink: "https://currency-converter-ukgv.onrender.com/",
-  role: "Full-stack Engineer",
-  techStack: "Python, Flask, and JavaScript",
-  timeline: "Febuary, 2023 - March, 2023",
+
   devFlow: {
     headings: [
       {

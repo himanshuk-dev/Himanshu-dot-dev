@@ -3,7 +3,7 @@
     "id": "experience",
     "title": "Professional experience",
     "url": "/v1#v1-timeline",
-    "text": "Himanshu Kumar is a Software Engineer at Shared Services Canada, August 2025–Present. His background spans full-stack applications, React, Django, PostgreSQL, AI-enabled and rule-based systems, mentoring and delivery coordination. He has 3+ years of software engineering experience and approximately eight years of prior IT operations and support.",
+    "text": "His background spans full-stack applications, React, Django, PostgreSQL, AI-enabled and rule-based systems, mentoring and delivery coordination. He has 3+ years of software engineering experience and approximately eight years of prior IT operations and support.",
     "aliases": [
       "shared services canada",
       "ssc",
@@ -11,10 +11,10 @@
       "current job"
     ],
     "answer": {
-      "intro": "Himanshu is a Software Engineer at Shared Services Canada, where he has worked since August 2025. His work spans full-stack applications, backend services and AI-enabled workflows.",
       "contribution": "He works with React and MUI interfaces, Django services and PostgreSQL, and contributes through technical reviews, mentoring and delivery coordination.",
       "impact": "His contributions support application delivery and help the team build, review and coordinate its work. Published examples include API-driven interfaces, backend services and rule-based workflows."
-    }
+    },
+    "experienceId": "experience"
   },
   {
     "id": "leadership",
@@ -197,12 +197,12 @@
       "stripe",
       "checkout"
     ],
-    "text": "As Full-stack Lead at Beyond Snack, September 2024–August 2025, Himanshu led the full-stack build and launch of an e-commerce platform. His work included Stripe checkout reliability, admin tooling and customer workflows. Published information does not establish revenue or conversion metrics.",
+    "text": "His work included Stripe checkout, admin tooling and customer workflows. Published information does not establish revenue or conversion metrics.",
     "answer": {
-      "intro": "At Beyond Snack, Himanshu led the full-stack build and launch of an e-commerce platform.",
       "contribution": "His work covered Stripe checkout reliability, admin tools for operations and customer-facing workflows.",
       "impact": "It is an example of owning a product end to end: connecting the shopping experience with payments and the tools needed to run it. Published information does not establish a revenue or conversion figure."
-    }
+    },
+    "experienceId": "beyondsnack"
   },
   {
     "id": "portfolio-ai",
@@ -217,7 +217,7 @@
     "text": "Ask Himanshu AI is an experimental bounded single-agent portfolio workflow. It uses validated read-only public-content tools, source links, a deterministic no-download fallback and optional WebLLM local inference in a Web Worker. It cannot access private files or systems or perform external actions. It is not a deployed multi-agent platform.",
     "answer": {
       "intro": "Ask Himanshu AI is a small, read-only agent for exploring his professional background.",
-      "contribution": "It selects a public lookup, retrieves reviewed records and attaches source links. Optional WebLLM runs in a browser worker; its tools cannot read private systems or take actions.",
+      "contribution": "It searches reviewed public records and attaches source links. If direct search finds nothing, optional WebLLM can rewrite the query. Local generation runs in a browser worker; its tools cannot read private systems or take actions.",
       "impact": "It demonstrates how he connects a model to a limited set of tools while keeping a no-download fallback available.",
       "caveat": "Browser inference is experimental. This is a bounded single-agent workflow, not a deployed multi-agent platform."
     }

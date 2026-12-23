@@ -1,20 +1,16 @@
-import projectSummaries from '../../content/projectSummaries.json';
+import { getProjectRecord } from '../../content/projects';
 import remplr2Architecture from "../../static/projectData/Remplr-Design-Architecture.webp";
 import remplr2DbSchema from "../../static/projectData/Remplr-Database-Schema.webp";
 import Remplr2ComponentStructure from "../../static/projectData/Remplr-component-structure.webp";
 
 const RemplrData = {
-  ...projectSummaries["remplr"],
-
-  backgroundColor: "#ECEFED",
+  ...getProjectRecord("remplr"),
 
   demoVideo: "https://www.youtube.com/embed/8b2YMKrCO0w?si=hyAOQjOHRTwCUEw8",
   github: "https://github.com/coderhimanshu1/REMPLR-2.0",
   liveLink: "https://remplr.com/",
   API: "https://himanshuk-dev.github.io/Remplr-backend/",
-  role: "Full-stack Engineer",
-  techStack: "React, Node.js, express.js, PostgreSQL, RESTful API",
-  timeline: "July, 2023 - August, 2023",
+
   architecture: remplr2Architecture,
   dbSchema: remplr2DbSchema,
   componentStructure: Remplr2ComponentStructure,

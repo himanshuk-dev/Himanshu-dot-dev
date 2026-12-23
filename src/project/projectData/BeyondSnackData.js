@@ -1,18 +1,15 @@
-import projectSummaries from '../../content/projectSummaries.json';
+import { getProjectRecord } from '../../content/projects';
 import beyondSnackImage from "../../static/projects/BeyondSnack.webp";
 
 const BeyondSnackData = {
-  ...projectSummaries["beyondsnack"],
+  ...getProjectRecord("beyondsnack"),
 
-  backgroundColor: "#EAEDE9",
   backgroundImage: beyondSnackImage,
 
   demoVideo: "https://www.youtube.com/embed/p0tarplxRV0?si=wzlcRTXrHUXat7rG",
 //   github: "", // Add link if public
   liveLink: "https://beyondsnack.ca",
-  role: "Founding Software Engineer",
-  techStack: "React.js, Node.js, Express.js, PostgreSQL, Material UI, AWS, Stripe",
-  timeline: "September 2024 – August 2025",
+
   devFlow: {
     headings: [
       {

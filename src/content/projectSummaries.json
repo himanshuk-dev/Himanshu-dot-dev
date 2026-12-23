@@ -1,50 +1,364 @@
 {
   "beyondsnack": {
     "projectName": "Beyond Snack | Healthy Snacking E-commerce Platform",
-    "description": "Beyond Snack is a health-first e-commerce platform selling protein-rich snacks made without added sugar or preservatives. Developed with a custom full-stack architecture, it features a robust checkout system, admin dashboard, and responsive design aligned with the brand's vibrant visual identity."
+    "description": "A custom e-commerce platform connecting product discovery, Stripe checkout and order administration. Led the full-stack build and launch, including province-based tax and shipping logic and fulfillment workflows.",
+    "backgroundColor": "#EAEDE9",
+    "techStack": "React.js, Node.js, Express.js, PostgreSQL, Material UI, AWS, Stripe",
+    "id": "beyondsnack",
+    "cardTitle": "Beyond Snack | Healthy Snacking E-commerce Platform",
+    "tracks": [
+      "Full-stack"
+    ],
+    "impact": [
+      "Launched full-stack e-commerce brand with Stripe checkout.",
+      "Built admin tooling for order and fulfillment workflows."
+    ],
+    "experienceId": "beyondsnack",
+    "outcome": "Launched a full-stack storefront with Stripe checkout and operational admin tooling.",
+    "caseStudy": {
+      "problem": "Connect the storefront, checkout and daily order operations in one e-commerce product, with province-based tax and shipping behavior.",
+      "decisions": [
+        {
+          "title": "Custom application with Stripe payments",
+          "detail": "React and Express connect product discovery, cart and customer workflows to Stripe checkout. PostgreSQL stores users, orders and product categories; admin tooling supports refunds, order status and shipment emails."
+        },
+        {
+          "title": "Keep tax and shipping logic modular",
+          "detail": "A dedicated utility computes Canadian GST/PST and flat-rate shipping by province and updates the order total. This keeps that business logic separate from presentation; no external tax-engine integration is documented."
+        }
+      ],
+      "validation": "The published account documents a soft launch with a limited product drop and customer feedback used to refine the UX. It does not supply checkout failure-rate measurements, automated payment-test results, revenue or conversion figures. Checkout integration is demonstrated scope, not proof of a quantified reliability improvement."
+    }
   },
   "craftmycard": {
     "projectName": "CraftMyCard | Handmade Greeting Cards [In progress]",
-    "description": "CraftMyCard is an online platform for creating and purchasing handmade greeting cards. It allows users to personalize their cards with custom designs, colors, and messages, making every card unique and special."
+    "description": "CraftMyCard is an online platform for creating and purchasing handmade greeting cards. It allows users to personalize their cards with custom designs, colors, and messages, making every card unique and special.",
+    "backgroundColor": "#FFF8F1",
+    "role": "Full-stack Developer, Product Manager, Designer",
+    "techStack": "React, Next.js, Tailwind CSS, PostgreSQL, Prisma, AWS S3, Docker, Vercel",
+    "timeline": "April, 2024 - Present",
+    "id": "craftmycard",
+    "cardTitle": "CraftMyCard | Handmade Greeting Cards",
+    "tracks": [
+      "Full-stack"
+    ],
+    "impact": [],
+    "caseStudy": {
+      "problem": "CraftMyCard is an online platform for creating and purchasing handmade greeting cards. It allows users to personalize their cards with custom designs, colors, and messages, making every card unique and special.",
+      "decisions": [
+        {
+          "title": "Ensuring Responsive Design",
+          "detail": "Utilized Tailwind CSS's responsive utilities to create a design that adapts to different screen sizes seamlessly."
+        },
+        {
+          "title": "Managing Customizations Efficiently",
+          "detail": "Implemented a robust customization model in Prisma to handle various user-selected customizations for greeting cards."
+        }
+      ],
+      "validation": "Continuous monitoring and iterative improvements based on user feedback are crucial for maintaining a high-quality user experience."
+    }
   },
   "elitekitchenfinds": {
     "projectName": "Elite Kitchen Finds | Kitchenware E-commerce Platform",
-    "description": "Elite Kitchen Finds, meticulously designed and developed for a client, presents a handpicked collection of superior kitchen essentials. This e-commerce platform is crafted to provide a premier destination for high-quality kitchenware, offering a seamless shopping experience with a curated selection of top-rated products."
+    "description": "A client kitchenware storefront built with React, Next.js, Chakra UI and Sanity.io, with responsive product discovery and curated content.",
+    "backgroundColor": "#ECEFED",
+    "role": "Full-stack Developer",
+    "techStack": "React, Next.js, Chakra UI, Sanity.io, Vercel",
+    "timeline": "January, 2024 - Present",
+    "id": "elitekitchenfinds",
+    "cardTitle": "Elite Kitchen Finds | Kitchenware E-commerce Platform",
+    "tracks": [
+      "Full-stack"
+    ],
+    "impact": [
+      "Built a curated kitchenware storefront.",
+      "Optimized UX with responsive, accessible UI components."
+    ],
+    "caseStudy": {
+      "problem": "A client kitchenware storefront built with React, Next.js, Chakra UI and Sanity.io, with responsive product discovery and curated content.",
+      "decisions": [
+        {
+          "title": "Managing State Across Components",
+          "detail": "Utilized React Context API and custom hooks to share state effectively across components without prop drilling."
+        },
+        {
+          "title": "Ensuring Data Integrity",
+          "detail": "Used Sanity.io's validation features to enforce data structure and consistency as content is updated."
+        }
+      ],
+      "validation": "Monitoring website performance and user interactions post-launch provides insights for iterative improvements, emphasizing the need for ongoing optimization and user feedback integration."
+    }
   },
   "ctxsplice": {
     "projectName": "CtxSplice",
-    "description": "A privacy-first, local-first developer tool for turning ChatGPT exports into portable Markdown and canonical JSON, or selectively migrating supported conversations and mapped projects to self-hosted Open WebUI."
+    "description": "A privacy-first, local-first developer tool for turning ChatGPT exports into portable Markdown and canonical JSON, or selectively migrating supported conversations and mapped projects to self-hosted Open WebUI.",
+    "backgroundColor": "#e5eeea",
+    "imageAlt": "CtxSplice Migration Studio showing archive selection, privacy controls and the conversation workspace",
+    "role": "Creator, Software Engineer and Architect",
+    "techStack": "Python 3.11+, JavaScript, HTML/CSS, REST APIs, JSON, pytest, Open WebUI",
+    "timeline": "Active development · Pre-alpha · MIT",
+    "id": "ctxsplice",
+    "cardTitle": "CtxSplice | AI Conversation Portability",
+    "tracks": [
+      "Developer tools",
+      "Applied AI"
+    ],
+    "impact": [
+      "252 selected conversations migrated and verified across 15 folders.",
+      "Local processing, branch preservation and independent integrity audits."
+    ],
+    "outcome": "252 selected conversations verified across 15 folders, with one documented lossy conversation.",
+    "caseStudy": {
+      "problem": "Move selected AI conversations to another tool while preserving supported branches and project organization, and make partial migrations recoverable.",
+      "decisions": [
+        {
+          "title": "Canonical graph between source and destination",
+          "detail": "Source ingestion and destination adapters share a graph model, keeping parsing separate from output formats. Compatibility remains limited to the supported graph contract and tested connector version."
+        },
+        {
+          "title": "Checkpoints and readback instead of blind retries",
+          "detail": "Persist destination IDs and migration markers, then read records back before resuming. Three stripped NUL characters exposed a destination transformation; the original source was retained and the loss was reported."
+        }
+      ],
+      "validation": "One selected migration verified 252 conversations across 15 folders. An independent audit and read-only rerun found no missing or duplicate migration markers. One conversation was lossy. This does not establish universal export compatibility or preservation of attachments, memories or project instructions."
+    }
   },
   "currency-converter": {
     "projectName": "Currency Converter",
-    "description": " App build on popular Python framework: Flask built using API: exchangerate.host. To start, click on start button and the form will appear. Users will now enter the currency codes and then the amount, which also accepts decimal values. Any incorrect entry or empty entry will display the corresponding error message. Click on convert to display the result."
+    "description": "A Flask currency converter using exchangerate.host, with decimal amount support and validation for missing or invalid inputs.",
+    "backgroundColor": "#F2F4E7",
+    "role": "Full-stack Engineer",
+    "techStack": "Python, Flask, and JavaScript",
+    "timeline": "Febuary, 2023 - March, 2023",
+    "id": "currency-converter",
+    "cardTitle": "Currency Converter",
+    "tracks": [
+      "Full-stack"
+    ],
+    "impact": [],
+    "caseStudy": {
+      "problem": "A Flask currency converter using exchangerate.host, with decimal amount support and validation for missing or invalid inputs.",
+      "decisions": [
+        {
+          "title": "Handling Various Currency Formats",
+          "detail": "Dealing with various international currency formats and symbols was a significant challenge as they have diverse standards and symbols that needed to be handled correctly to avoid confusion and errors in currency conversion. Utilized the `ccy` library to handle various currency formats efficiently. It ensured the correct formatting and validation of different currency codes, providing a more robust and error-free currency conversion process."
+        },
+        {
+          "title": "Error Handling for User Input",
+          "detail": "Ensuring that the user input is valid and handling various types of errors (such as invalid currency codes or amounts) was a challenge to provide a smooth user experience and accurate conversion results. Implemented comprehensive error checking for user inputs, including validation for currency codes and amounts. Used flash messages to inform users about any issues with their input, allowing them to easily correct errors and perform currency conversion without any hassle."
+        }
+      ],
+      "validation": "This case study documents implementation scope. No measured performance or business outcome is supplied."
+    }
   },
   "homeai": {
     "projectName": "HomeAI",
-    "description": "An ongoing private, self-hosted household AI ecosystem combining local inference, persistent conversations, smart home integration and portable data. A dedicated engineering showcase documents the architecture, migration recovery, security boundaries and future roadmap."
+    "description": "An ongoing private, self-hosted household AI ecosystem combining local inference, persistent conversations, smart home integration and portable data. A dedicated engineering showcase documents the architecture, migration recovery, security boundaries and future roadmap.",
+    "backgroundColor": "#e5eeea",
+    "imageAlt": "HomeAI engineering showcase with its private-by-design introduction and conceptual infrastructure diagram",
+    "role": "Creator, Software Engineer and System Architect",
+    "techStack": "Proxmox, Linux, Docker, Open WebUI, Ollama, Home Assistant, Joplin; React, CSS and SVG showcase",
+    "timeline": "August 2026 – Present · Ongoing personal project",
+    "id": "homeai",
+    "cardTitle": "HomeAI | Private Household AI Ecosystem",
+    "tracks": [
+      "Applied AI",
+      "Infrastructure"
+    ],
+    "impact": [
+      "Integrated local AI, smart home and notes across isolated Proxmox guests.",
+      "Recovered and verified 252 selected chats across 15 folders, with one documented lossy conversation."
+    ],
+    "outcome": "Connected local inference and household services across isolated guests, with explicit availability and recovery limits.",
+    "caseStudy": {
+      "problem": "Bring local AI, persistent conversations and household services together using existing hardware while separating private runtime systems from a public showcase.",
+      "decisions": [
+        {
+          "title": "Separate hosting from inference",
+          "detail": "Run application guests on Proxmox and local inference on an existing Mac. This reuses hardware and isolates responsibilities, but inference requires the Mac to be awake with Ollama running."
+        },
+        {
+          "title": "Treat recovery as a separate responsibility",
+          "detail": "Use disposable migration testing, documented readback checks and protected local baselines. Separate guests on one SSD still share a hardware failure domain; independent backup copies and restore validation remain necessary."
+        }
+      ],
+      "validation": "The December 15, 2026 snapshot records persistent conversations, model discovery and generation, browser/mobile access and Siri control as tested. The public showcase has no connection to the private runtime. Private HTTPS deployment and TLS validation remain unconfirmed; scoped retrieval, cross-chat memory and approved agents remain planned."
+    }
   },
   "jeopardy": {
     "projectName": "Jeopardy",
-    "description": "Jeopardy quiz show replica based on Javascript and DOM manipulation. The game utilized fundamentals of Object oriented programming and populate the game board by get request from Joepardy API. The questions are hidden at start. Once player start playing and select category, the first click displays the question and second click reveals the answer."
+    "description": "A JavaScript quiz game using object-oriented models, DOM interactions and an API-driven board with question and answer reveal.",
+    "backgroundColor": "#F2F4E7",
+    "role": "Frontend Engineer",
+    "techStack": "JavaScript",
+    "timeline": "December, 2023 - December, 2023",
+    "id": "jeopardy",
+    "cardTitle": "Jeopardy",
+    "tracks": [
+      "Frontend"
+    ],
+    "impact": [],
+    "caseStudy": {
+      "problem": "A JavaScript quiz game using object-oriented models, DOM interactions and an API-driven board with question and answer reveal.",
+      "decisions": [
+        {
+          "title": "Asynchronous Data Fetching",
+          "detail": "Handling asynchronous calls and ensuring that the data is loaded before proceeding was a major challenge. It was crucial to ensure that category IDs and details are fetched and processed in order before populating them into the Jeopardy table. Utilized `async/await` syntax to manage asynchronous API calls, ensuring that the data is fully loaded before moving on to the next step of processing. This method ensured that the data is available when needed, eliminating potential errors or undefined data issues."
+        },
+        {
+          "title": "Managing Click Events and Data Display",
+          "detail": "Managing the click events to display questions and answers while ensuring the data is presented in the correct format and sequence posed a challenge. Implemented the `handleClick` function to manage the click events, ensuring that the questions and answers are displayed in sequence and further clicks are ignored once the answer is shown. This approach maintains the game's flow and ensures a smooth user experience."
+        }
+      ],
+      "validation": "This case study documents implementation scope. No measured performance or business outcome is supplied."
+    }
   },
   "Job-Findr": {
     "projectName": "Job Findr | Job Search Platform",
-    "description": "Full-stack application leveraging ReactJS and Express. This project integrates a robust job search API I built using Express, providing seamless access to dynamic job data. The seamless data sharing across the site, accomplished using React's useContext hook, attests to my proficiency in building secure, intuitive, and interactive web applications."
+    "description": "A React and Express job-search application with a custom job API and shared application state through React context.",
+    "backgroundColor": "#FFFAE6",
+    "role": "Full-stack Engineer",
+    "techStack": "React, Node.js, express.js, PostgreSQL, RESTful API",
+    "timeline": "June, 2023 - July, 2023",
+    "id": "Job-Findr",
+    "cardTitle": "Job Findr | Job Search Platform",
+    "tracks": [
+      "Full-stack"
+    ],
+    "impact": [],
+    "caseStudy": {
+      "problem": "A React and Express job-search application with a custom job API and shared application state through React context.",
+      "decisions": [
+        {
+          "title": "Securing Environment Variables",
+          "detail": "Ensuring sensitive configuration and API keys are kept secure and not exposed in the code. Utilized environment variables to store sensitive information, ensuring that they're not checked into version control and are securely managed in production environments."
+        }
+      ],
+      "validation": "This case study documents implementation scope. No measured performance or business outcome is supplied."
+    }
   },
   "pathos": {
     "projectName": "Pathos | AI-powered Empathy enhancer [in progress]",
-    "description": "Award winning AI-powered platform aiming to boost empathy and emotional intelligence in remote workplace environments. Pathos is designed with a keen focus on improving interpersonal communications by providing real-time suggestions, ensuring clearer, more effective conversations."
+    "description": "Award winning AI-powered platform aiming to boost empathy and emotional intelligence in remote workplace environments. Pathos is designed with a keen focus on improving interpersonal communications by providing real-time suggestions, ensuring clearer, more effective conversations.",
+    "backgroundColor": "#F7F0F9",
+    "role": "Frontend-focused Full-stack Developer",
+    "techStack": "React, Node.js, Express.js, AI Integration",
+    "timeline": "September, 2023 - October, 2023",
+    "id": "pathos",
+    "cardTitle": "Pathos | AI-powered Empathy enhancer",
+    "tracks": [
+      "Applied AI",
+      "Full-stack"
+    ],
+    "impact": [
+      "Award-winning AI empathy platform (Springboard Hackathon).",
+      "Real-time suggestions to improve workplace communication."
+    ],
+    "caseStudy": {
+      "problem": "Award winning AI-powered platform aiming to boost empathy and emotional intelligence in remote workplace environments. Pathos is designed with a keen focus on improving interpersonal communications by providing real-time suggestions, ensuring clearer, more effective conversations.",
+      "decisions": [
+        {
+          "title": "Real-time AI Analysis",
+          "detail": "Ensuring real-time and accurate data flow and analysis was a challenging task, as the AI models were designed to analyze and interpret conversations in real-time. Optimized the AI models and used efficient algorithms to ensure quick processing and minimal latency."
+        }
+      ],
+      "validation": "This case study documents implementation scope. No measured performance or business outcome is supplied."
+    }
   },
   "portfolio-ai": {
     "projectName": "Ask Himanshu AI",
-    "description": "An experimental read-only portfolio agent with public-content tools, optional browser-local inference and an inspectable execution trace. The default evidence-search mode requires no model download or paid API."
+    "description": "An experimental read-only portfolio agent with public-content tools, optional browser-local inference and an inspectable execution trace. The default evidence-search mode requires no model download or paid API.",
+    "role": "Creator and Software Engineer",
+    "techStack": "React, JavaScript, WebLLM, WebGPU, Web Workers, Node.js, Jest, node:test",
+    "timeline": "In development · Browser agent evaluation",
+    "imageAlt": "Himanshu Kumar portfolio identity mark",
+    "backgroundColor": "#ebeee7",
+    "id": "portfolio-ai",
+    "cardTitle": "Ask Himanshu AI | Read-only Portfolio Agent",
+    "tracks": [
+      "Applied AI",
+      "Developer tools",
+      "Full-stack"
+    ],
+    "impact": [
+      "Public evidence search works without a model download or paid API.",
+      "Optional local inference stays in a worker with bounded read-only tools."
+    ],
+    "caseStudy": {
+      "problem": "An experimental read-only portfolio agent with public-content tools, optional browser-local inference and an inspectable execution trace. The default evidence-search mode requires no model download or paid API.",
+      "decisions": [
+        {
+          "title": "Device compatibility and download cost",
+          "detail": "Make model loading opt-in, keep inference in a worker, show loading progress and cancellation, and retain a lightweight evidence-only fallback."
+        },
+        {
+          "title": "Grounding is not guaranteed",
+          "detail": "Constrain inputs to public evidence, make missing qualifications explicit, and attach source records. These controls do not prove factual accuracy; live model evaluation remains necessary."
+        }
+      ],
+      "validation": "Experimental: browser model quality and cross-device behaviour remain under evaluation. The preserved server provider adapter is optional; browser mode does not use OpenAI or private HomeAI systems. No multi-agent orchestration or semantic claim verifier is implemented."
+    }
   },
   "remplr": {
     "projectName": "Remplr | Meal Planner Platform",
-    "description": "Tailored for nutritionists, offering features like user authentication, recipe discovery, meal planning, and in-depth recipe information."
+    "description": "Tailored for nutritionists, offering features like user authentication, recipe discovery, meal planning, and in-depth recipe information.",
+    "backgroundColor": "#ECEFED",
+    "role": "Full-stack Engineer",
+    "techStack": "React, Node.js, express.js, PostgreSQL, RESTful API",
+    "timeline": "July, 2023 - August, 2023",
+    "id": "remplr",
+    "cardTitle": "Remplr 2.0 | Meal Planner Platform",
+    "tracks": [
+      "Full-stack"
+    ],
+    "impact": [
+      "Built a meal planner for nutritionists with auth and planning flows.",
+      "Designed data models for recipes, clients, and meal tracking."
+    ],
+    "caseStudy": {
+      "problem": "Tailored for nutritionists, offering features like user authentication, recipe discovery, meal planning, and in-depth recipe information.",
+      "decisions": [
+        {
+          "title": "Securing Environment Variables",
+          "detail": "Ensuring sensitive configuration and API keys are kept secure and not exposed in the code. Utilized environment variables to store sensitive information, ensuring that they're not checked into version control and are securely managed in production environments."
+        },
+        {
+          "title": "Linking Nutritionists with Clients and Sharing Meal Plans",
+          "detail": "A major requirement was to connect nutritionists and clients in a way that allowed meal plans to be shared between them seamlessly. Introduced a new table and methods to facilitate the linking of a client to a nutritionist. Only nutritionists or admins have the capability to add a client, which in turn automatically establishes a link between the client and the nutritionist."
+        }
+      ],
+      "validation": "Though the second feature 'Linking Nutritionists with Clients and Sharing Meal Plans' is not implemented on the front end yet, I have successfully solved this challenge at the backend."
+    }
   },
   "remplr-veg": {
     "projectName": "Remplr | Meal Planner Platform",
-    "description": "Tailored for nutritionists, offering features like user authentication, recipe discovery, meal planning, and in-depth recipe information."
+    "description": "Tailored for nutritionists, offering features like user authentication, recipe discovery, meal planning, and in-depth recipe information.",
+    "backgroundColor": "#FFF6F3",
+    "role": "Full-stack Engineer",
+    "techStack": "Python, Flask, wtforms, PostgreSQL and JavaScript",
+    "timeline": "April, 2023 - May, 2023",
+    "id": "remplr-veg",
+    "cardTitle": "Remplr | Vegetarian Meal Planner",
+    "tracks": [
+      "Full-stack"
+    ],
+    "impact": [
+      "Shipped MVP focused on vegetarian meal planning workflows.",
+      "Integrated Flask + PostgreSQL for a data-driven experience."
+    ],
+    "caseStudy": {
+      "problem": "Tailored for nutritionists, offering features like user authentication, recipe discovery, meal planning, and in-depth recipe information.",
+      "decisions": [
+        {
+          "title": "Integration of JavaScript for Dynamic UI",
+          "detail": "Incorporating JavaScript to create a dynamic user interface for the meal planner posed a challenge in terms of synchronizing the frontend with backend functionality. Implemented JavaScript functions to generate and manage the meal planner interface dynamically. This allowed for interactive features like adding, editing, and deleting meals for different days of the week."
+        },
+        {
+          "title": "Implementing Form Handling with WTForms",
+          "detail": "Integrating WTForms for form generation and handling posed a challenge in terms of mapping form data to backend models and managing form validation. Leveraged WTForms to generate forms within the Flask application. Implemented form handling logic to process user input and validate data before submission. Mapped form fields to corresponding database models for seamless data management."
+        }
+      ],
+      "validation": "This is an mvp of first version of Remplr where main features were implemented for nutritionist login"
+    }
   }
 }
