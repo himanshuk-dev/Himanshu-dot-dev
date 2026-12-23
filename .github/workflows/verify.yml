@@ -28,3 +28,7 @@ jobs:
       - run: npm run check:artifacts
         env:
           BUILD_PATH: /tmp/portfolio-validation
+      - run: npm run test:browser
+        env:
+          CI: 'true'
+          BUILD_PATH: /tmp/portfolio-validation
