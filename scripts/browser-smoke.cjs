@@ -200,13 +200,15 @@ async function connect(url) {
     console.log(`Browser smoke checks passed (base path: ${prefix || '/'}).`);
   } finally {
     client?.close();
-    if (browser && browser.exitCode === null) {
+    if (browser && browser.exitCode === null && browser.signalCode === null) {
       browser.kill('SIGTERM');
       await Promise.race([new Promise(resolve => browser.once('exit', resolve)), delay(3000)]);
-      if (browser.exitCode === null) browser.kill('SIGKILL');
+      if (browser.exitCode === null && browser.signalCode === null) browser.kill('SIGKILL');
     }
     server.closeAllConnections();
     await new Promise(resolve => server.close(resolve));
-    fs.rmSync(profile, { recursive: true, force: true });
+    // Linux Chrome children can finish profile writes after the parent exits.
+    // Retry transient ENOTEMPTY/EBUSY failures without masking a persistent error.
+    await fs.promises.rm(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });
