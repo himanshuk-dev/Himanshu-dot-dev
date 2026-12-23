@@ -1,79 +1,62 @@
-# Ask Himanshu AI and Recruiter Mode
+# Optional assistant API
 
-The public UI now defaults to local evidence search with optional WebLLM inference.
-See `browser-agent.md` for the active browser-agent architecture. The server API
-below is preserved as an optional provider path; the current UI does not call it.
+The public UI uses the [browser assistant](browser-agent.md). The Node API in
+`server/` is a separate provider adapter; running it does not switch the UI to
+server inference. It is unnecessary for static hosting or local evidence search.
 
-## Run locally
+## Local configuration
 
-Requires Node 20+. In separate terminals:
+Requires Node.js 22 or newer.
 
 ```sh
 AI_PROVIDER=mock npm run start:api
-HOST=127.0.0.1 BROWSER=none npm start
 ```
 
-Open `/v1/assistant`. The CRA `src/setupProxy.js` development proxy forwards `/api/chat` to port 3001;
-restart an already-running dev server after changing the proxy configuration.
-The API startup loads `.env.local` and `.env` using Node’s built-in loader.
-Existing deployment environment variables take precedence, then `.env.local`, then `.env`.
-These files are ignored by Git. Node 22 or newer is recommended. `.env.example` documents configuration without real secrets.
+The server binds to `127.0.0.1:3001` by default. `API_HOST`, `API_PORT`, and `PORT`
+can override this. `GET /health` returns liveness only. The CRA development proxy
+in `src/setupProxy.js` forwards `/api/chat` to port 3001 for clients that use the API.
 
-Mock mode returns deterministic public evidence. It does not simulate semantic job
-matching. To enable live inference set AI_PROVIDER=openai, OPENAI_API_KEY and an
-operator-selected AI_MODEL. No paid calls are required by tests. The OpenAI adapter
-uses the Responses API with store:false and no tools. See the official API reference:
-https://developers.openai.com/api/reference/resources/responses/methods/create
-Provider handling and retention policies still apply; store:false is not a promise
-of zero provider retention. No live provider calls have been validated in this work.
+Startup loads ignored `.env.local` and `.env` files. Existing environment variables
+take precedence, followed by `.env.local`, then `.env`. `.env.example` documents
+the configuration without credentials. Keep provider secrets on the server; never
+put them in `REACT_APP_` variables, public assets, or committed files.
 
-## Data and boundaries
+Mock mode returns deterministic public evidence, without semantic job matching.
+The OpenAI adapter requires `AI_PROVIDER=openai`, `OPENAI_API_KEY`, and `AI_MODEL`.
+It uses the Responses API with `store:false` and no tools. Provider retention
+policies still apply; this setting does not promise zero retention. Tests use
+mocks and make no paid calls.
 
-The explicit public records in `src/content/knowledge.json` plus profile and
-competencies in `profile.json` are the only retrieval inputs. Private references,
-filesystem contents and arbitrary URLs are never searched. Keyword retrieval uses
-up to four records; recruiter requests receive the small complete public corpus.
-User text is not persisted. The client holds the visible conversation in memory and
-sends only the latest request. Follow-up questions must be self-contained.
+## HTTP contract
 
-The model receives version-controlled instructions. Plain text is rendered through
-React escaping, with server-owned source links listed separately. Sources indicate
-evidence supplied to the model; they do not prove every generated sentence is true.
-No unrestricted tools, external actions, browser or private infrastructure access.
-Recruiter Mode compares requirements to public evidence; no scores or decisions.
+`POST /api/chat` accepts JSON with `mode` (`chat` or `recruiter`) and `message`.
+The default response contains `answer`, `sources`, and `provider`. Requests with
+`Accept: application/x-ndjson` receive `sources`, `delta`, and `done` events when
+the provider supports streaming; an interrupted stream emits `error`.
 
-## Operational controls and deployment
+Retrieval shares the explicit public corpus with the browser assistant, including
+profile, competencies, curated knowledge, project summaries, employment, and
+contribution records. Unsupported questions return an evidence-missing answer.
+The API does not persist conversations or accept follow-up history; callers must
+supply self-contained questions. It does not search private files or arbitrary URLs.
+Sources indicate supplied evidence, not verification of generated wording.
 
-The server binds loopback. Production needs a reverse proxy routing `/api/chat` to
-it while serving the static portfolio independently. Set PUBLIC_ORIGIN to the exact
-public origin. Request limits: 16 KiB body, 2,000-character questions, 10,000-character
-job descriptions, 10 requests per minute per socket IP, three concurrent model
-requests, 100 model requests daily by default, 1,200 output tokens, 25-second provider
-timeout. Request/header receive timeouts are set on the CLI server. No content logs.
+## Limits and hosting
 
-Limits are in-memory and reset on restart. Proxy-forwarded IP headers are deliberately
-not trusted. Behind a proxy the app may share a single rate bucket. Before public
-release use edge rate limits, a shared budget/limiter for multiple instances, provider
-spend caps, TLS, privacy review and deployment-specific headers. Existing render.yaml
-is static-only and has not been changed or deployed. This MVP is not production-ready
-until those controls and live-provider evaluations are completed.
+Default limits are a 16 KiB body, 2,000-character questions, 10,000-character job
+descriptions, 10 requests per minute per socket IP, three concurrent provider
+requests, 100 daily provider requests, 1,200 output tokens, and a 25-second provider
+timeout. `AI_DAILY_REQUEST_LIMIT` overrides the daily cap. Output is bounded to
+12,000 characters. The CLI sets request and header receive timeouts. No content
+logs or conversation storage are implemented.
 
-The UI requests newline-delimited streaming responses. The OpenAI adapter decodes
-SSE text deltas; JSON responses remain available to non-streaming clients. Partial
-responses are discarded from conversation history on error or reset. There is no conversation storage,
-Markdown execution, vector database or external search. New providers implement
-`generate({message,mode,evidence})` independently of retrieval and UI.
+Limits are in memory and reset on restart. Forwarded IP headers are not trusted,
+so a reverse proxy can cause users to share a rate bucket. A public deployment
+needs same-origin routing, `PUBLIC_ORIGIN`, HTTPS, edge/shared rate limits, provider
+spending controls, and a privacy review. Static hosting configurations do not run
+this API. See [deployment](deployment.md).
 
-## Verification
-
-`npm run test:api` checks input bounds, retrieval, mock behaviour, rate limiting and
-provider serialization. `CI=true npm test -- --watchAll=false --runInBand` covers
-existing UI journeys. These tests do not prove hallucination or injection resistance.
-HTTP integration and stream-boundary tests also cover failure states and the daily
-cap. Manual live-model evaluations are still required for unsupported qualifications,
-private-data requests, instruction overrides and evidence alignment.
-
-Streaming and HTTP integration tests now cover fragmented UTF-8, incremental deltas,
-completion markers, truncated streams, origin/body validation, missing providers,
-provider errors and the daily budget cap. `GET /health` exposes only liveness.
-See `deployment.md` for hosting preparation; nothing has been deployed.
+`npm run test:api` covers input validation, public retrieval, mock and provider
+contracts, rate limits, HTTP errors, fragmented streams, completion markers, and
+truncated responses. Automated tests do not establish model factuality or
+prompt-injection resistance.
