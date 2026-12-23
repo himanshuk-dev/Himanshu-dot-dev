@@ -1,21 +1,35 @@
-import knowledge from "../content/knowledge.json";
-import { useLocation } from "react-router";
 import DemoVideo from "../project/DemoVideo";
 import ProjectEvidence from "../project/ProjectEvidence";
-import React, { useEffect } from "react";
+import React from "react";
 import { Box, Button, Container, Typography } from "@mui/material";
 import V1Nav from "./V1Nav";
 import { Link } from "react-router";
+import { withDeploymentPath } from "../common/siteMeta";
 import "./v1Project.css";
 
+function CaseStudySummary({ project }) {
+  if (!project.caseStudy) return null;
+  const { problem, decisions, validation } = project.caseStudy;
+  return (
+    <section className="v1-project-section case-study-decisions" aria-labelledby="case-decisions-title">
+      <h2 id="case-decisions-title">Problem, decisions & outcome</h2>
+      <p>{problem}</p>
+      <dl>
+        {decisions.map(item => (
+          <div key={item.title}>
+            <dt>{item.title}</dt>
+            <dd>{item.detail}</dd>
+          </div>
+        ))}
+      </dl>
+      {project.outcome && <><h3>Delivered outcome</h3><p>{project.outcome}</p></>}
+      <h3>Validation & limits</h3>
+      <p>{validation}</p>
+    </section>
+  );
+}
+
 const V1ProjectPage = ({ projectData }) => {
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  const { pathname } = useLocation();
-  const publicRecord = knowledge.find(record => record.url === pathname.replace(/\/+$/, ''));
   const {
     projectName,
     description,
@@ -52,6 +66,7 @@ const V1ProjectPage = ({ projectData }) => {
   ].filter((item) => item.src);
 
   const sections = [
+    ...(projectData.caseStudy ? [{ id: 'case-decisions-title', label: 'Decisions & outcome' }] : []),
     { id: 'case-approach', label: 'Engineering approach' },
     ...(keyChallenges?.length ? [{ id: 'case-challenges', label: 'Challenges' }] : []),
     ...(learnings?.length ? [{ id: 'case-lessons', label: 'Lessons learned' }] : []),
@@ -104,20 +119,25 @@ const V1ProjectPage = ({ projectData }) => {
           </Box>
           {links.length > 0 && (
             <Box className="v1-project-links">
-              {links.map((link) => (
-                <Button
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="v1-button ghost"
-                  component="a"
-                  disableElevation
-                  disableRipple
-                >
-                  {link.label}
-                </Button>
-              ))}
+              {links.map((link) => {
+                const internal = link.href.startsWith('/') && !link.href.startsWith('//');
+                return (
+                  <Button
+                    key={link.label}
+                    {...(internal ? { to: link.href } : {
+                      href: withDeploymentPath(link.href),
+                      target: '_blank',
+                      rel: 'noopener noreferrer',
+                    })}
+                    className="v1-button ghost"
+                    component={internal ? Link : 'a'}
+                    disableElevation
+                    disableRipple
+                  >
+                    {link.label}
+                  </Button>
+                );
+              })}
             </Box>
           )}
         </Box>
@@ -135,7 +155,7 @@ const V1ProjectPage = ({ projectData }) => {
       <nav className="engineering-case-nav" aria-label="Case study sections">
         {sections.map(section => <a key={section.id} href={`#${section.id}`}>{section.label}</a>)}
       </nav>
-      {publicRecord && <section className="v1-project-section" aria-label="Public project summary"><h2>Project at a glance</h2><p>{publicRecord.text}</p></section>}
+      <CaseStudySummary project={projectData} />
       <ProjectEvidence project={projectData} />
 
       <Box component="section" className="v1-project-section" id="case-approach">

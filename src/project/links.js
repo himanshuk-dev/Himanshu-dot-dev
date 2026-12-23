@@ -1,3 +1,4 @@
+import { withDeploymentPath } from "../common/siteMeta";
 import GitHub from "../static/icons/github.png";
 import live from "../static/icons/live.png";
 import apiIcon from "../static/icons/api.png";
@@ -16,7 +17,7 @@ const Links = ({ github, liveLink, API }) => (
     )}
     {liveLink && (
       <div className="link">
-        <a href={liveLink} target="_blank" rel="noopener noreferrer">
+        <a href={withDeploymentPath(liveLink)} target="_blank" rel="noopener noreferrer">
           <img src={live} alt="Live Link" />
           <p>Live Link</p>
         </a>
