@@ -1,20 +1,16 @@
-import projectSummaries from '../../content/projectSummaries.json';
+import { getProjectRecord } from '../../content/projects';
 import remplr1DbSchema from "../../static/projectData/Remplr1-Database-Schema.webp";
 import remplr1CustomerJourney from "../../static/projectData/Remplr1-customer-journey.webp";
 
 const RemplrData = {
-  ...projectSummaries["remplr-veg"],
-
-  backgroundColor: "#FFF6F3",
+  ...getProjectRecord("remplr-veg"),
 
   demoVideo: "https://www.youtube.com/embed/9KFV8DqMros?si=vAL3LCqUQ4GNw3kI",
   github: "https://github.com/coderhimanshu1/REMPLR-1.0",
   liveLink: "https://remplr.onrender.com/",
   dbSchema: remplr1DbSchema,
   customerJourney: remplr1CustomerJourney,
-  role: "Full-stack Engineer",
-  techStack: "Python, Flask, wtforms, PostgreSQL and JavaScript",
-  timeline: "April, 2023 - May, 2023",
+
   devFlow: {
     headings: [
       {

@@ -1,16 +1,12 @@
-import projectSummaries from '../../content/projectSummaries.json';
+import { getProjectRecord } from '../../content/projects';
 const JobFindrData = {
-  ...projectSummaries["Job-Findr"],
-
-  backgroundColor: "#FFFAE6",
+  ...getProjectRecord("Job-Findr"),
 
   demoVideo: "https://www.youtube.com/embed/7PRzSLfWFjs?si=qW0Dp6FD7h4hjDOI",
   github: "https://github.com/coderhimanshu1/React-Job-Findr",
   liveLink: "https://job-findr.onrender.com/",
   API: "https://coderhimanshu1.github.io/Job-Search-API/",
-  role: "Full-stack Engineer",
-  techStack: "React, Node.js, express.js, PostgreSQL, RESTful API",
-  timeline: "June, 2023 - July, 2023",
+
   //   architecture: remplr2Architecture,
   //   dbSchema: remplr2DbSchema,
   //   componentStructure: Remplr2ComponentStructure,

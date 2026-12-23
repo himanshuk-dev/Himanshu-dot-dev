@@ -1,0 +1,26 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+
+:root {
+  --v1-ink: #192923;
+  --v1-cream: #f5f6f2;
+  --v1-surface: #fff;
+  --v1-surface-strong: #fff;
+  --v1-surface-alt: #ebeee7;
+  --v1-border: #ccd4ca;
+  --v1-sage: #305c45;
+  --v1-gold: var(--v1-sage);
+  --v1-shadow: rgba(27, 26, 24, .12);
+  --v1-font-sans: "Manrope", sans-serif;
+  --v1-font-serif: var(--v1-font-sans);
+}
+
+[data-theme="dark"] {
+  --v1-ink: #e5ece5;
+  --v1-cream: #101b16;
+  --v1-surface: #17241d;
+  --v1-surface-strong: #17241d;
+  --v1-surface-alt: #203128;
+  --v1-border: #405447;
+  --v1-sage: #afd5b6;
+  --v1-shadow: rgba(0, 0, 0, .4);
+}

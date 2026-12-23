@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
 import AIIcon from "./AIIcon";
+import "./aiLinks.css";
 import { Link, useLocation } from "react-router";
 import { withBasePath, withV1BasePath } from "../common/siteMeta";
-import "./v1.css";
-import "./engineering.css";
 import Logo from "../static/icons/logo.png";
 import { Box, Button, ButtonBase, Link as MuiLink, Typography } from "@mui/material";
 
@@ -78,6 +77,7 @@ const V1Nav = () => {
         <Button component={Link} to="/v1/assistant" className="v1-ai-link" startIcon={<AIIcon />}>Ask AI</Button>
         <MuiLink
           className="v1-link-pill"
+          aria-label="View archived v0 portfolio"
           component={Link}
           to={withBasePath("/")}
           underline="none"

@@ -1,20 +1,15 @@
-import projectSummaries from '../../content/projectSummaries.json';
+import { getProjectRecord } from '../../content/projects';
 import mark from '../../static/icons/logo.png';
 const PortfolioAIData = {
-  ...projectSummaries["portfolio-ai"],
+  ...getProjectRecord("portfolio-ai"),
 
-
- role:'Creator and Software Engineer',
- techStack:'React, JavaScript, WebLLM, WebGPU, Web Workers, Node.js, Jest, node:test',
- timeline:'In development · Browser agent evaluation',
  backgroundImage:mark,
- imageAlt:'Himanshu Kumar portfolio identity mark',
- backgroundColor:'#ebeee7',
+
  liveLink:'/v1/assistant',liveLinkLabel:'Try the portfolio agent',
  github:'https://github.com/himanshuk-dev/Himanshu-dot-dev',
- devFlow:{headings:[{heading:'A bounded single-agent workflow',steps:{
+ devFlow:{headings:[{heading:'Search first, generate only when useful',steps:{
    problem:{header:'The problem',text:'Help visitors discover professional evidence while demonstrating applied AI engineering without relying on a paid inference API or exposing private infrastructure.'},
-   plan:{header:'Plan and validate',text:'A browser model can propose a public search query through a structured tool contract. The orchestrator validates the tool name and query. Invalid plans fall back to the original request and fixed tool.'},
+   plan:{header:'Search, then optionally rewrite',text:'Direct public search runs first. Only chat without matches may use a model to rewrite the query through a validated contract. Recruiter comparison never invokes inference; invalid rewrites retain the original search result.'},
    retrieve:{header:'Execute read-only tools',text:'Public profile search and role comparison operate on an explicit local corpus. They cannot browse, execute code, read private files or act on external systems.'},
    compose:{header:'Compose and cite',text:'WebLLM runs a quantized Qwen model in a worker and streams chat responses. Recruiter Mode returns explicit evidence checks for recognized requirements rather than model-generated fit labels. Source links come from the retrieval result, not model-generated URLs. A visible activity panel reports executed stages.'}
  }}]},

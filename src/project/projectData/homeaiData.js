@@ -1,24 +1,21 @@
-import projectSummaries from '../../content/projectSummaries.json';
+import { getProjectRecord } from '../../content/projects';
 import showcase from "../../static/projects/homeai-showcase.png";
 
 // Public case study based on the December 15, 2026 HomeAI evidence snapshot.
 // The linked repository contains the showcase source, not the private runtime.
 const HomeAIData = {
-  ...projectSummaries["homeai"],
+  ...getProjectRecord("homeai"),
 
   tagline: "Personal AI. Private by design. Built at home.",
-  backgroundColor: "#e5eeea",
+
   backgroundImage: showcase,
-  imageAlt: "HomeAI engineering showcase with its private-by-design introduction and conceptual infrastructure diagram",
 
   liveLink: "https://homeai.himanshu.dev",
   liveLinkLabel: "Explore HomeAI Showcase",
   github: "https://github.com/himanshuk-dev/homeai",
   githubLabel: "Showcase Source",
   enableMetadata: true,
-  role: "Creator, Software Engineer and System Architect",
-  techStack: "Proxmox, Linux, Docker, Open WebUI, Ollama, Home Assistant, Joplin; React, CSS and SVG showcase",
-  timeline: "August 2026 – Present · Ongoing personal project",
+
   devFlow: {
     headings: [{
       heading: "From a homelab to a private household ecosystem",

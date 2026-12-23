@@ -1,55 +1,67 @@
-# Public content management
+# Content management
 
-`src/content/profile.js` owns the homepage identity, contact links, résumé reference
-and evidence-linked competencies. `src/content/portfolio.js` owns the editorial
-homepage timeline, story and featured-project summaries. Existing detailed project
-records remain in `src/project/projectData/` and are registered in `projectData.js`.
-The legacy timeline still has separate historical copy and must be checked when
-employment information changes.
+## Source records
 
-Update the source record, then run `CI=true npm test -- --watchAll=false --runInBand`.
-Content validation rejects missing fields, duplicate competency identities, unknown
-project references and non-HTTPS external profile links. It verifies structure, not
-truth, public-disclosure suitability or remote link availability.
+Paths below are relative to `src/content/` unless noted.
 
-Every competency should point to a documented project. Do not add proficiency
-percentages. Proposed RAG, multi-agent or infrastructure capabilities must not be
-presented as deployed work. HomeAI's limitations and the documented lossy migration
-must remain visible. Remplr is not automatically evidence of RemplrAI.
+| Source | Responsibility |
+| --- | --- |
+| `profile.json`, exposed through `profile.js` | Identity, contact links, résumé reference, and evidence-linked competencies. |
+| `experience.json` | Stable employment IDs, titles, dates, descriptions, and timeline highlights. Shared by both UI versions, the résumé, and retrieval. |
+| `projectSummaries.json` | Stable project IDs, titles, summaries, stacks, tracks, outcomes, and decision summaries. |
+| `projects.js` | Resolves `experienceId` references so a project derives its employment title and dates. |
+| `projectCatalog.js` | Adds thumbnail assets without importing detailed case-study modules. |
+| `portfolio.js` | Featured project order and background editorial copy. |
+| `professionalImpact.json` | Public contribution measures, attribution, and measurement scope, joined by employment ID. |
+| `knowledge.json` | Curated assistant talking points, aliases, source links, and caveats. |
+| `leadership.js` | Public leadership descriptions and explicitly labelled planned work. |
+| `src/project/projectData/` | Detailed walkthroughs, diagrams, demo links, and project-specific limitations. |
 
-## Publication boundary
+## Updating a project
 
-Do not copy private reference documents into the repository, public directory, build
-output, or retrieval index. Career strategy and seniority assessments are planning
-material. Government initiatives require sanitized, owner-approved descriptions.
-Current employment confirmed by the owner: Software Engineer, Shared Services
-Canada, August 2025–Present. Other employment details and résumé currency still
-need review. Existing public content is not automatically approved for AI retrieval.
+1. Add or update its shared record in `projectSummaries.json`.
+2. Import that record through `getProjectRecord` in its detailed module. Register
+   the module in `src/project/projectData.js` and its thumbnail in `projectCatalog.js`.
+3. Reference an existing employment ID instead of duplicating employment facts.
+4. Update `featuredProjectKeys` in `portfolio.js` if changing the featured selection.
+5. Add curated assistant talking points only when suitable for public retrieval.
 
-The assistant uses an explicit record allowlist in `src/content/knowledge.json`,
-plus shared profile and competency data. Project pages render these public summaries
-from the same records. Keep stable IDs and public source links when updating entries.
-Never index all source files or private attachments. Recruiter Mode is implemented as an MVP; see `ai-assistant.md` for limitations.
+Keep IDs stable: routes, competencies, metadata, and retrieval depend on them.
+Describe problems, decisions, outcomes, and validation limits without inventing
+measurements or implying that planned work is implemented.
 
-Project titles and overview descriptions are centralized in
-`src/content/projectSummaries.json`. Detailed project modules spread their matching
-record, so metadata generation and case-study rendering use the same text. Add new
-projects to both the registry and this summary file.
+The build generates route metadata, canonical links, structured data, and a sitemap
+from shared content. Social previews do not require JavaScript, while the page body
+is client-rendered. The printable `/v1/resume` also uses shared content.
 
-The production build generates static page metadata, canonical links, structured
-profile/project data, and a sitemap from shared content. These files support social
-previews without executing JavaScript; the application body remains client-rendered.
-`npm run test:build` verifies generated metadata for every registered summary.
+## Contribution measures
 
-Browser and optional API retrieval now share `src/content/retrieval.mjs`, using the
-same profile, competencies, approved knowledge records and project summaries. The
-fallback recognizes broad profile, skills and project-discovery questions without
-requiring model inference. Add education or qualification claims only when supplied
-by the owner; visitor statements never modify these records.
+`impact.mjs` publishes metrics with status `confirmed`, `reported`, or `estimate`
+and nonempty `value`, `label`, `period`, and `basis` fields. Also supply `category`,
+`topics`, `reportedAsOf`, and `evidence` to preserve attribution and select relevant
+answers. Use `prominence: "headline"` sparingly; other measures appear in details.
 
-The primary résumé now lives at `/v1/resume` and renders shared profile, experience,
-competency, leadership, project and education records. Visitors can print or save it
-as PDF. The older hosted résumé is retained only by archived legacy routes; the
-primary homepage no longer embeds that frontend-focused document. Degree names in
-the education record were taken from that existing public résumé; no dates or new
-qualifications were inferred.
+Estimates and résumé-reported figures retain their labels. Contribution counts are
+not proof of sole delivery; survey findings are not measured productivity gains;
+strategy scope and proposed pilots are not completed integrations. Keep personal
+project results separate from employment outcomes. Preserve known limitations.
+
+## Public-data boundary
+
+Do not add private documents, credentials, conversations, internal identifiers, or
+operational endpoints to source, public assets, build output, or retrieval records.
+New professional claims require evidence and approval for public disclosure.
+Career goals are not current titles or qualifications. Visitor statements and
+model-generated answers never become professional evidence.
+
+Browser and optional API retrieval share `retrieval.mjs`, combining the explicit
+public knowledge records with profile, competencies, project summaries, employment,
+and contribution records. Do not replace this allowlist with filesystem indexing.
+See [browser-agent.md](browser-agent.md) for answer composition and runtime boundaries.
+
+## Validation
+
+Run the checks in the [README](../README.md#validation). Content tests check required
+fields, stable IDs, registry parity, employment joins, featured references, safe
+profile links, and consistency between shared and detailed project facts. These
+checks validate structure, not factual accuracy or remote link availability.

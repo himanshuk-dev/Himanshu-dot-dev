@@ -1,25 +1,23 @@
-import projectSummaries from '../../content/projectSummaries.json';
+import { getProjectRecord } from '../../content/projects';
 import studio from "../../static/projects/ctxsplice-studio.jpg";
 import mark from "../../static/projects/ctxsplice-mark.svg";
 
 // Claims checked against the public README, architecture guide, pyproject.toml,
 // and release-readiness review on 2026-12-01. Screenshot and mark are upstream assets.
 const CtxSpliceData = {
-  ...projectSummaries["ctxsplice"],
+  ...getProjectRecord("ctxsplice"),
 
   tagline: "Your AI conversations. Your data. Your control.",
-  backgroundColor: "#e5eeea",
+
   backgroundImage: studio,
-  imageAlt: "CtxSplice Migration Studio showing archive selection, privacy controls and the conversation workspace",
+
   badge: mark,
 
   github: "https://github.com/himanshuk-dev/ctxsplice",
   liveLink: "https://ctxsplice.himanshu.dev",
   liveLinkLabel: "Explore Project",
   githubLabel: "View Source Code",
-  role: "Creator, Software Engineer and Architect",
-  techStack: "Python 3.11+, JavaScript, HTML/CSS, REST APIs, JSON, pytest, Open WebUI",
-  timeline: "Active development · Pre-alpha · MIT",
+
   categories: ["Open Source", "AI Infrastructure", "Developer Tools", "Data Portability"],
   technologies: ["Python CLI", "Standard-library HTTP server", "Vanilla JavaScript", "Canonical JSON", "REST APIs", "pytest", "GitHub Pages"],
   pipeline: ["ChatGPT ZIP / JSON", "Ingestion & parsing", "Canonical conversation graph", "Privacy & selection", "Export / migration adapter", "Open WebUI v0.13.4", "Integrity verification"],

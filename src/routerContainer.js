@@ -1,91 +1,62 @@
-import ResumePage from "./v1/ResumePage";
-import TorchCursor from "./v1/TorchCursor";
-import SiteMetadata from "./common/SiteMetadata";
-import NotFound from "./common/NotFound";
-import AssistantPage from "./assistant/AssistantPage";
-import React, { useRef, useEffect } from "react";
-import {
-  BrowserRouter as Router,
-  Routes,
-  Route,
-  Navigate,
-  useLocation,
-} from "react-router";
-import Home from "./homepage/home";
-import Navbar from "./common/navBar";
-import ProjectPageContainer from "./project/projectPageContainer";
-import AboutPage from "./About/about";
-import Blog from "./Blog/blog";
-import Services from "./services/Services";
-// import Maintenance from "./Maintenance/maintenance";
-import Footer from "./common/footer";
-import Work from "./homepage/work";
-import Resume from "./common/Resume";
-import FrontEndResume from "./common/FrontEndResume";
-import BackEndResume from "./common/BackEndResume";
-import { SITE_BASE_PATH, SITE_V1_BASE_PATH, deploymentBase } from "./common/siteMeta";
-import V1Page from "./v1/V1Page";
-import V1ProjectPageContainer from "./v1/V1ProjectPageContainer";
+import React, { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router';
+import SiteMetadata from './common/SiteMetadata';
+import NotFound from './common/NotFound';
+import { deploymentBase } from './common/siteMeta';
+import V1Page from './v1/V1Page';
+import TorchCursor from './v1/TorchCursor';
+import './v1/v1.css';
+import './v1/engineering.css';
 
-const RouteShell = ({ footerRef, handleContactClick }) => {
-  const location = useLocation();
+const LegacyRoutes = lazy(() => import('./legacy/LegacyRoutes'));
+const ResumePage = lazy(() => import('./v1/ResumePage'));
+const AssistantPage = lazy(() => import('./assistant/AssistantPage'));
+const ProjectPage = lazy(() => import('./v1/V1ProjectPageContainer'));
+
+function RouteScroll() {
+  const { pathname, hash, key } = useLocation();
   useEffect(() => {
-    if (!location.hash) return;
-    const target = document.getElementById(location.hash.slice(1));
-    target?.scrollIntoView?.({ behavior: "auto", block: "start" });
-  }, [location.pathname, location.hash]);
-  const isV1 = !location.pathname.startsWith(SITE_BASE_PATH);
+    if (!hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      return;
+    }
+    // A lazy route may commit after navigation. Observe until its anchor exists.
+    const scroll = () => {
+      const target = document.getElementById(hash.slice(1));
+      target?.scrollIntoView?.({ behavior: 'instant', block: 'start' });
+      return Boolean(target);
+    };
+    if (scroll()) return;
+    const observer = new MutationObserver(() => { if (scroll()) observer.disconnect(); });
+    observer.observe(document.getElementById('root'), { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [pathname, hash, key]);
+  return null;
+}
 
+function RouteShell() {
+  const { pathname } = useLocation();
+  const legacy = /^\/v0(?:\/|$)/.test(pathname);
   return (
     <>
       <SiteMetadata />
-      {isV1 && <TorchCursor />}
-      {!isV1 && <Navbar handleContactClick={handleContactClick} />}
-      <Routes>
-        <Route path="/" element={<Navigate to={SITE_V1_BASE_PATH} replace />} />
-        <Route path={SITE_BASE_PATH} element={<Home footerRef={footerRef} />} />
-
-        <Route path={`${SITE_BASE_PATH}/about`} element={<AboutPage />} />
-        <Route path={`${SITE_BASE_PATH}/projects`} element={<Work />} />
-        <Route path={`${SITE_BASE_PATH}/services`} element={<Services />} />
-        <Route path={`${SITE_BASE_PATH}/blog`} element={<Blog username="himanshu-dev" />} />
-        {/* <Route path="/blog" element={<Maintenance />} /> */}
-        <Route
-          path={`${SITE_BASE_PATH}/projects/:projectKey`}
-          element={<ProjectPageContainer />}
-        />
-        <Route path={`${SITE_BASE_PATH}/resume/full-stack`} element={<Resume />} />
-        <Route path={`${SITE_BASE_PATH}/resume/front-end`} element={<FrontEndResume />} />
-        <Route path={`${SITE_BASE_PATH}/resume/back-end`} element={<BackEndResume />} />
-        <Route path="/v1/resume" element={<ResumePage />} />
-        <Route path="/v1/assistant" element={<AssistantPage />} />
-        <Route path={SITE_V1_BASE_PATH} element={<V1Page />} />
-        <Route
-          path={`${SITE_V1_BASE_PATH}/projects/:projectKey`}
-          element={<V1ProjectPageContainer />}
-        />
-        <Route path="*" element={<NotFound withNavigation={isV1} />} />
-      </Routes>
-      {!isV1 && <Footer footerRef={footerRef} />}
+      <RouteScroll />
+      {!legacy && <TorchCursor />}
+      <Suspense fallback={<main className="route-loading" role="status">Loading portfolio page…</main>}>
+        <Routes>
+          <Route path="/" element={<Navigate to="/v1" replace />} />
+          <Route path="/v0/*" element={<LegacyRoutes />} />
+          <Route path="/v1" element={<V1Page />} />
+          <Route path="/v1/resume" element={<ResumePage />} />
+          <Route path="/v1/assistant" element={<AssistantPage />} />
+          <Route path="/v1/projects/:projectKey" element={<ProjectPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
     </>
   );
-};
+}
 
-const RouteContainer = () => {
-  const footerRef = useRef(null);
-
-  const handleContactClick = () => {
-    footerRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  return (
-    <Router basename={deploymentBase || "/"}>
-      <RouteShell
-        footerRef={footerRef}
-        handleContactClick={handleContactClick}
-      />
-    </Router>
-  );
-};
-
-export default RouteContainer;
+export default function RouteContainer() {
+  return <BrowserRouter basename={deploymentBase || '/'}><RouteShell /></BrowserRouter>;
+}

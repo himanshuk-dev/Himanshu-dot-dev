@@ -1,19 +1,15 @@
-import projectSummaries from '../../content/projectSummaries.json';
+import { getProjectRecord } from '../../content/projects';
 import craftMyCardImage from "../../static/projects/craftmycard.png";
 
 const CraftMyCardData = {
-  ...projectSummaries["craftmycard"],
+  ...getProjectRecord("craftmycard"),
 
-  backgroundColor: "#FFF8F1",
   backgroundImage: craftMyCardImage,
 
   demoVideo: "",
   github: "",
   liveLink: "https://craftmycard.com/",
-  role: "Full-stack Developer, Product Manager, Designer",
-  techStack:
-    "React, Next.js, Tailwind CSS, PostgreSQL, Prisma, AWS S3, Docker, Vercel",
-  timeline: "April, 2024 - Present",
+
   devFlow: {
     headings: [
       {

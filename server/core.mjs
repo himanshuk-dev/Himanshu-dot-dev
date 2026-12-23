@@ -3,7 +3,7 @@ import { readSSE } from './stream.mjs';
 import { readFileSync } from 'node:fs';
 const read = name => JSON.parse(readFileSync(new URL(`../src/content/${name}.json`, import.meta.url)));
 const { profile, competencies } = read('profile');
-export const records = buildPublicRecords({profile,competencies,knowledge:read('knowledge'),summaries:read('projectSummaries'),professionalImpact:read('professionalImpact')});
+export const records = buildPublicRecords({profile,competencies,knowledge:read('knowledge'),summaries:read('projectSummaries'),professionalImpact:read('professionalImpact'),experience:read('experience')});
 export const instructions = readFileSync(new URL('./instructions.txt', import.meta.url),'utf8');
 export function validateRequest(body) {
   if (!body || typeof body !== 'object' || !['chat','recruiter'].includes(body.mode) || typeof body.message !== 'string' || !body.message.trim() || body.message.length > (body.mode === 'recruiter' ? 10000 : 2000)) throw new Error('invalid');

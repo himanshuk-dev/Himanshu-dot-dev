@@ -1,19 +1,15 @@
-import projectSummaries from '../../content/projectSummaries.json';
+import { getProjectRecord } from '../../content/projects';
 import pathosBadge from "../../static/icons/Pathos-badge.PNG";
 
 const PathosData = {
-  ...projectSummaries["pathos"],
-
-  backgroundColor: "#F7F0F9",
+  ...getProjectRecord("pathos"),
 
   demoVideo: "https://www.youtube.com/embed/LbjaO1Lkncc?si=OEo8Cf-yhRpqSyYA",
   github: "https://github.com/coderhimanshu1/Pathos",
   liveLink: "",
   badge: pathosBadge,
   API: "",
-  role: "Frontend-focused Full-stack Developer",
-  techStack: "React, Node.js, Express.js, AI Integration",
-  timeline: "September, 2023 - October, 2023",
+
   devFlow: {
     headings: [
       {

@@ -18,3 +18,33 @@ export function validatePublicContent(profile, competencies, projects) {
   }
   return errors;
 }
+
+export function validateCatalog(projects, experience, featuredIds) {
+  const errors = [];
+  const roleIds = new Set();
+  for (const role of experience) {
+    if (!role.id || roleIds.has(role.id)) errors.push(`Duplicate employment ID: ${role.id}`);
+    roleIds.add(role.id);
+    for (const field of ['company', 'role', 'date', 'description']) {
+      if (typeof role[field] !== 'string' || !role[field].trim()) errors.push(`${role.id}.${field} is required`);
+    }
+  }
+  for (const [id, project] of Object.entries(projects)) {
+    if (id !== project.id) errors.push(`Project ID mismatch: ${id}`);
+    for (const field of ['projectName', 'description', 'cardTitle', 'techStack']) {
+      if (typeof project[field] !== 'string' || !project[field].trim()) errors.push(`${id}.${field} is required`);
+    }
+    if (project.experienceId && !roleIds.has(project.experienceId)) errors.push(`Unknown employment: ${project.experienceId}`);
+    if (project.experienceId && (project.role || project.timeline)) errors.push(`${id} duplicates employment facts`);
+    if (!project.experienceId && (!project.role || !project.timeline)) errors.push(`${id} needs role and timeline`);
+    if (!Array.isArray(project.tracks) || !project.tracks.length) errors.push(`${id} needs project tracks`);
+    if (!Array.isArray(project.impact)) errors.push(`${id} needs an impact array`);
+    if (project.caseStudy && (!project.caseStudy.problem || !project.caseStudy.validation || !project.caseStudy.decisions?.length)) errors.push(`${id} needs complete decision evidence`);
+  }
+  if (new Set(featuredIds).size !== featuredIds.length) errors.push('Duplicate featured project');
+  for (const id of featuredIds) {
+    if (!Object.prototype.hasOwnProperty.call(projects, id)) errors.push(`Unknown featured project: ${id}`);
+    else if (!projects[id].outcome) errors.push(`${id} needs a featured outcome`);
+  }
+  return errors;
+}

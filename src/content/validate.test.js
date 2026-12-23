@@ -1,6 +1,12 @@
 import { profile, competencies } from './profile';
 import projects from '../project/projectData';
-import { validatePublicContent } from './validate';
+import { validatePublicContent, validateCatalog } from './validate';
+import summaries from './projectSummaries.json';
+import experience from './experience.json';
+import { featuredProjectKeys } from './portfolio';
+import { getProjectRecord } from './projects';
+import { buildPublicRecords } from './retrieval.mjs';
+import knowledge from './knowledge.json';
 
 test('public presentation content has valid evidence references and required fields', () => {
   expect(validatePublicContent(profile, competencies, projects)).toEqual([]);
@@ -19,4 +25,29 @@ test('every case study has centralized title and summary', () => {
     expect(project.projectName.length).toBeGreaterThan(0);
     expect(typeof project.description).toBe('string');
   }
+});
+
+test('catalog references are complete and detail modules do not override shared facts', () => {
+  expect(validateCatalog(summaries, experience, featuredProjectKeys)).toEqual([]);
+  expect(Object.keys(projects).sort()).toEqual(Object.keys(summaries).sort());
+  for (const [id, detail] of Object.entries(projects)) {
+    const canonical = getProjectRecord(id);
+    for (const field of ['id', 'projectName', 'description', 'role', 'timeline', 'techStack']) {
+      expect(detail[field]).toBe(canonical[field]);
+    }
+  }
+});
+
+test('content validation catches broken employment joins and featured ordering mistakes', () => {
+  const invalid = { ...summaries, beyondsnack: { ...summaries.beyondsnack, experienceId: 'missing', role: 'Duplicated title' } };
+  expect(validateCatalog(invalid, experience, ['missing', 'missing'])).toEqual(expect.arrayContaining([
+    'Unknown employment: missing', 'beyondsnack duplicates employment facts', 'Duplicate featured project', 'Unknown featured project: missing',
+  ]));
+});
+
+test('changing an employment fact propagates into retrieval without editing curated prose', () => {
+  const changed = experience.map(role => role.id === 'beyondsnack' ? { ...role, role: 'Synthetic fixture title' } : role);
+  const records = buildPublicRecords({ profile, competencies, summaries, knowledge, experience: changed });
+  expect(records.find(record => record.id === 'beyondsnack').answer.intro).toMatch(/Synthetic fixture title/);
+  expect(getProjectRecord('beyondsnack').role).toBe(experience.find(role => role.id === 'beyondsnack').role);
 });
