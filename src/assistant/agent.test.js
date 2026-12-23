@@ -8,10 +8,14 @@ test('evidence fallback makes no model calls and reports actual steps',async()=>
  const trace=jest.fn();const result=await runAgent({message:'HomeAI',mode:'chat',signal:new AbortController().signal,onTrace:trace,onDelta:jest.fn()});
  expect(result.provider).toBe('evidence');expect(result.sources.some(s=>s.id==='homeai')).toBe(true);expect(trace).toHaveBeenCalledWith(expect.objectContaining({phase:'Retrieve'}));
 });
-test('invalid model plans fall back to original query and cannot invoke arbitrary tools',async()=>{
- const create=jest.fn().mockResolvedValueOnce({choices:[{message:{content:'{"tool":"shell","query":"private files"}'}}]}).mockResolvedValueOnce((async function*(){yield {choices:[{delta:{content:'A bounded answer.'}}]};})());
- const trace=jest.fn();const result=await runAgent({engine:{chat:{completions:{create}}},message:'CtxSplice',mode:'chat',signal:new AbortController().signal,onTrace:trace,onDelta:jest.fn()});
- expect(result.answer).toBe('A bounded answer.');expect(trace).toHaveBeenCalledWith(expect.objectContaining({phase:'Plan fallback'}));expect(result.sources.some(s=>s.id==='ctxsplice')).toBe(true);
+test('invalid query rewrites cannot invoke arbitrary tools or fabricate sources', async () => {
+ const create=jest.fn().mockResolvedValue({choices:[{message:{content:'{"tool":"shell","query":"private files"}'}}]});
+ const trace=jest.fn();
+ const result=await runAgent({engine:{chat:{completions:{create}}},message:'zzzxxyy',mode:'chat',signal:new AbortController().signal,onTrace:trace,onDelta:jest.fn()});
+ expect(create).toHaveBeenCalledTimes(1);
+ expect(trace).toHaveBeenCalledWith(expect.objectContaining({phase:'Query fallback'}));
+ expect(result.sources).toEqual([]);
+ expect(result.provider).toBe('evidence');
 });
 test('aborted requests never start inference',async()=>{
  const controller=new AbortController();controller.abort();const engine={interruptGenerate:jest.fn()};
@@ -84,13 +88,34 @@ test('contact requests return only published contact information',async()=>{
  expect(result.answer).toMatch(/linkedin.com/);
 });
 
-test('browser generation gets plain-language guidance and the original named subject',async()=>{
- const create=jest.fn().mockResolvedValueOnce({choices:[{message:{content:'{"tool":"search_public_profile","query":"Remplr"}'}}]}).mockResolvedValueOnce((async function*(){yield {choices:[{delta:{content:'CtxSplice helps recover and check migrations.'}}]};})());
+test('direct evidence skips query planning and gives generation the original subject', async () => {
+ const create=jest.fn().mockResolvedValue((async function*(){yield {choices:[{delta:{content:'CtxSplice helps recover and check migrations.'}}]};})());
  const result=await ask('What impact did CtxSplice have?',{engine:{chat:{completions:{create}}}});
- const request=create.mock.calls[1][0];
+ expect(create).toHaveBeenCalledTimes(1);
+ const request=create.mock.calls[0][0];
+ expect(request.stream).toBe(true);
  expect(request.messages[0].content).toMatch(/friendly, natural English/);
  expect(JSON.parse(request.messages[1].content).evidence.map(r=>r.id)).toEqual(['ctxsplice']);
  expect(result.sources.map(r=>r.id)).toEqual(['ctxsplice']);
+});
+
+test('recruiter comparison never calls the model even when it is loaded', async () => {
+ const create=jest.fn();
+ const trace=jest.fn();
+ const result=await runAgent({engine:{chat:{completions:{create}}},message:'React and PostgreSQL',mode:'recruiter',signal:new AbortController().signal,onTrace:trace,onDelta:jest.fn()});
+ expect(create).not.toHaveBeenCalled();
+ expect(result.provider).toBe('evidence');
+ expect(result.answer).toMatch(/React, PostgreSQL/);
+ expect(trace.mock.calls.map(([step])=>step.phase)).not.toContain('Rewrite query');
+});
+
+test('unmatched chat can rewrite a query before generating from retrieved evidence', async () => {
+ const create=jest.fn().mockResolvedValueOnce({choices:[{message:{content:'{"tool":"search_public_profile","query":"CtxSplice"}'}}]}).mockResolvedValueOnce((async function*(){yield {choices:[{delta:{content:'A migration tool.'}}]};})());
+ const trace=jest.fn();
+ const result=await ask('zzzxxyy',{engine:{chat:{completions:{create}}},onTrace:trace});
+ expect(create).toHaveBeenCalledTimes(2);
+ expect(result.sources.map(record=>record.id)).toContain('ctxsplice');
+ expect(trace).toHaveBeenCalledWith(expect.objectContaining({phase:'Rewrite query'}));
 });
 
 test('AI questions retrieve AI work and agentic claims remain bounded',async()=>{
