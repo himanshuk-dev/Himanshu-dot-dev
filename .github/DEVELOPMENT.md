@@ -1,39 +1,27 @@
-# Development Guide
+# Development guide
 
-Welcome to the development guide for `Himanshu-dot-dev`. Here, you'll find everything you need to get started with contributing to this project.
+Requires Node.js 22 or newer and npm. Fork the repository for your own copy, then
+clone your fork and install the locked dependencies:
 
-## Getting Started
-
-Begin by [forking the repository](https://help.github.com/articles/fork-a-repo) from GitHub and [installing npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) if you haven't already. Then, clone your fork and install the project dependencies:
-
-```shell
-git clone https://github.com/<your-name-here>/Himanshu-dot-dev
+```sh
+git clone https://github.com/<your-username>/Himanshu-dot-dev.git
 cd Himanshu-dot-dev
-npm install
+npm ci
+npm start
 ```
 
-> Tip: I recommend using VS Code as your editor for this project. This repository suggests a list of VS Code extensions that will enhance your development experience. Accepting the suggestion to install these extensions will greatly benefit your coding process.
+Open `http://localhost:3000/v1`. The portfolio and default assistant need no API
+key or backend. The optional provider API is documented [here](../docs/ai-assistant.md).
 
-## Code Formatting
+Use the [README validation commands](../README.md#validation) before opening
+a PR. Build output is tracked, so validate with a temporary `BUILD_PATH`. Browser
+checks need Chrome/Chromium; `CHROME_BIN` can select its executable. Local shell
+commands in the README use POSIX environment-variable syntax.
 
-I use Prettier to ensure consistent formatting across the codebase. Prettier should automatically format your files when you save in VS Code or commit changes.
+Follow the style of the surrounding code and keep formatting changes focused on
+the files you edit. Use `npm start` for development and the scripts in
+`package.json` for validation, builds, and optional API work.
 
-If you need to format all files manually, run the following command:
-
-```
-npm format:write
-```
-
-## Running the Project Locally
-
-To start the project on your local machine, use one of the following commands, depending on your setup:
-
-`npm start`
-or
-
-`npm run dev`
-
-## Development
-
-See [`.github/CONTRIBUTING.md`](./.github/CONTRIBUTING.md), then [`.github/DEVELOPMENT.md`](./.github/DEVELOPMENT.md).
-Thanks!
+See [content management](../docs/content-management.md) for shared factual records,
+[deployment](../docs/deployment.md) for hosting configuration, and
+[contribution guidelines](CONTRIBUTING.md) for the PR process.

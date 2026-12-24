@@ -51,7 +51,7 @@
   "description": "Portfolio site for Himanshu Kumar.\u2728",
   "main": "index.js",
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "devDependencies": {
     "@babel/plugin-proposal-private-property-in-object": "7.21.11"
   },

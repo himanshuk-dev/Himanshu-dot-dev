@@ -1,44 +1,30 @@
 # Contributing
 
-I'm thrilled that you're interested in contributing to `Himanshu-dot-dev`! Your contributions are vital to the success of this project.
+Focused bug fixes, documentation improvements, and pull requests are welcome.
+Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
-> Before diving in, make sure to check out [DEVELOPMENT.md](./DEVELOPMENT.md) for guidelines on local development.
+## Report an issue
 
-## Adhering to the Code of Conduct
+[Open an issue](https://github.com/himanshuk-dev/Himanshu-dot-dev/issues) with the
+route, browser, viewport size, expected behavior, and reproduction steps. Screenshots
+are helpful for UI issues. Discuss substantial features before implementing them.
 
-This project adheres to the standards outlined in our [Contributor Covenant code of conduct](./CODE_OF_CONDUCT.md). All contributors must agree to follow this code.
+Do not include credentials, private conversations, or operational information in
+issues, screenshots, fixtures, or source changes.
 
-## Issue Reporting
+## Submit a pull request
 
-Encountered a bug or have a suggestion? Please [file an issue](https://github.com/himanshuk-dev/Himanshu-dot-dev/issues/new/choose) on our issue tracker. I value your feedback and encourage detailed reports to help us improve.
+1. Follow the [development guide](DEVELOPMENT.md), create a branch, and make a focused change.
+2. Keep commits small and descriptive. Conventional prefixes such as `fix:`, `feat:`, and `docs:` make the intent clear.
+3. Run the relevant [validation commands](../README.md#validation). For application changes, run the frontend, API, metadata, build, artifact, and browser checks.
+4. Describe the problem, resulting behavior, and validation in the PR. For UI changes, include the affected routes and desktop/mobile verification.
 
-## How to Contribute
+Keep factual-content changes separate from implementation changes when practical.
+Preserve stable project and employment IDs, retain known limitations, and avoid
+unsupported qualification or outcome claims. See
+[content management](../docs/content-management.md) for the shared record schema.
 
-Eager to contribute? Great! Here's how you can get started:
-
-1. [Selecting an Issue](#selecting-an-issue)
-2. [Submitting a Pull Request](#submitting-a-pull-request)
-
-### Selecting an Issue
-
-Before making changes, pick an issue to work on. You can find issues labeled as `accepting pr` [here](https://github.com/himanshuk-dev/Himanshu-dot-dev/issues?q=is%3Aopen+is%3Aissue+label%3A%22accepting+pr%22). If you're new, look for issues tagged as `good first issue` [here](https://github.com/himanshuk-dev/Himanshu-dot-dev/issues?q=is%3Aopen+is%3Aissue+label%3A%22accepting+prs%22+label%3A%22good+first+issue%22+no%3Aassignee). If there's no existing issue for what you want to work on, please see [Reporting Issues](#reporting-issues).
-
-### Submitting a Pull Request
-
-Found an issue to tackle? Great! Follow these steps to submit your pull request (PR):
-
-1. Ensure your PR aligns with our [commitlint guidelines](https://github.com/conventional-changelog/commitlint).
-2. Fill out all the necessary information in the PR template.
-3. Check out our [past merged PRs](https://github.com/himanshuk-dev/Himanshu-dot-dev/pulls?q=is%3Apr+is%3Amerged+-label%3Adependencies+) for examples.
-
-#### Draft Pull Requests
-
-Not ready for review? Mark your PR as a draft. Drafts won't be revieId until they're marked ready.
-
-#### Focus Your PRs
-
-Aim for concise, focused PRs that address a single issue. This makes the review process more efficient and increases the likelihood of your PR being merged swiftly.
-
-#### The Review Process
-
-When your PR is ready, it will be revieId by a maintainer. Please avoid tagging maintainers directly. If changes are requested, make them and re-request a review. Avoid force-pushing after a review, as it complicates further review. Don't worry about squashing commits; I'll handle that.
+Do not commit validation build output, environment files, or private material.
+The repository tracks build artifacts, so use a temporary `BUILD_PATH` when testing.
+The verification workflow runs tests, build checks, and browser regressions on PRs;
+merging to `main` also triggers the Pages deployment workflow.
