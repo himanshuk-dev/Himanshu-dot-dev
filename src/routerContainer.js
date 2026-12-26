@@ -1,6 +1,8 @@
 import React, { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router';
 import SiteMetadata from './common/SiteMetadata';
+import BackToTop from './common/BackToTop';
+import { scrollToPageTop } from './common/scrollToTop';
 import NotFound from './common/NotFound';
 import { deploymentBase } from './common/siteMeta';
 import V1Page from './v1/V1Page';
@@ -16,6 +18,10 @@ const ProjectPage = lazy(() => import('./v1/V1ProjectPageContainer'));
 function RouteScroll() {
   const { pathname, hash, key } = useLocation();
   useEffect(() => {
+    if (hash === '#page-top') {
+      scrollToPageTop();
+      return;
+    }
     if (!hash) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       return;
@@ -39,6 +45,7 @@ function RouteShell() {
   const legacy = /^\/v0(?:\/|$)/.test(pathname);
   return (
     <>
+      <BackToTop />
       <SiteMetadata />
       <RouteScroll />
       {!legacy && <TorchCursor />}

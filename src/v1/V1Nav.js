@@ -41,7 +41,7 @@ const V1Nav = () => {
       <Box className="v1-nav-left">
         <MuiLink
           component={Link}
-          to={withV1BasePath("/")}
+          to={`${withV1BasePath("/")}#page-top`}
           underline="none"
           aria-label="Himanshu Kumar home"
           sx={{ display: "inline-flex", alignItems: "center" }}
