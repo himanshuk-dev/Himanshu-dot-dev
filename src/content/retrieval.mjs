@@ -1,3 +1,4 @@
+import { buildBackgroundRecords } from './background.mjs';
 import { publishedMetrics, metricSentence } from './impact.mjs';
 // This is a narrow request-scope guard, not a guarantee against prompt injection.
 export function restrictedQuestion(query) {
@@ -9,7 +10,8 @@ export function buildPublicRecords({
   knowledge,
   summaries,
   professionalImpact = [],
-  experience = []
+  experience = [],
+  background = null
 }) {
   const known = new Set(knowledge.map(record => record.id));
   const records = [{
@@ -82,6 +84,13 @@ export function buildPublicRecords({
         },
         professionalImpact: impact
       });
+    }
+  }
+  if (background) {
+    for (const record of buildBackgroundRecords(background, profile.name)) {
+      const index = records.findIndex(item => item.id === record.id);
+      if (index >= 0) records[index] = record;
+      else records.push(record);
     }
   }
   return records;

@@ -5,18 +5,20 @@ import { profile, competencies } from '../content/profile';
 import knowledge from '../content/knowledge.json';
 import professionalImpact from '../content/professionalImpact.json';
 import experience from '../content/experience.json';
+import background from '../content/background.json';
 export const publicRecords = buildPublicRecords({
   profile,
   competencies,
   knowledge,
   summaries,
   professionalImpact,
-  experience
+  experience,
+  background
 });
 export function searchPublicEvidence(query, mode = 'chat', options) {
   return searchRecords(publicRecords, query, mode, options);
 }
-const roleRequirements = [['React', /\breact\b/i, 'remplr'], ['Node.js', /\bnode(?:\.js)?\b/i, 'remplr'], ['PostgreSQL', /\b(?:postgresql|postgres)\b/i, 'remplr'], ['Python', /\bpython\b/i, 'ctxsplice'], ['Django', /\bdjango\b/i, 'experience'], ['Docker', /\bdocker\b/i, 'homeai'], ['Linux', /\blinux\b/i, 'homeai'], ['Proxmox', /\bproxmox\b/i, 'homeai'], ['Ollama', /\bollama\b/i, 'homeai'], ['Kubernetes', /\bkubernetes\b/i, null], ['Terraform', /\bterraform\b/i, null], ['Certifications', /\bcertificat(?:e|ion|ions|es)\b/i, null]];
+const roleRequirements = [['React', /\breact\b/i, 'remplr'], ['Node.js', /\bnode(?:\.js)?\b/i, 'remplr'], ['PostgreSQL', /\b(?:postgresql|postgres)\b/i, 'remplr'], ['Python', /\bpython\b/i, 'ctxsplice'], ['Django', /\bdjango\b/i, 'experience'], ['Docker', /\bdocker\b/i, 'homeai'], ['Linux', /\blinux\b/i, 'homeai'], ['Proxmox', /\bproxmox\b/i, 'homeai'], ['Ollama', /\bollama\b/i, 'homeai'], ['Kubernetes', /\bkubernetes\b/i, null], ['Terraform', /\bterraform\b/i, null], ['AWS Certified AI Practitioner', /\baws(?: certified)? ai practitioner\b/i, 'aws-ai-practitioner'], ['ITIL 4 Foundation', /\bitil(?:\s*4)?(?: foundation)?\b/i, 'itil-4-foundation']];
 export function compareRoleEvidence(message) {
   const found = roleRequirements.filter(([, pattern]) => pattern.test(message));
   const groups = new Map();
