@@ -48,3 +48,31 @@ export function validateCatalog(projects, experience, featuredIds) {
   }
   return errors;
 }
+
+export function validateBackground(background) {
+  const errors = [];
+  const ids = new Set();
+  const fields = {
+    earlierExperience: ['company', 'role', 'date', 'description'],
+    certifications: ['name'],
+    education: ['name', 'institution', 'period'],
+    training: ['name', 'institution', 'period'],
+  };
+  for (const [group, required] of Object.entries(fields)) {
+    if (!Array.isArray(background[group])) {
+      errors.push(`${group} must be an array`);
+      continue;
+    }
+    for (const item of background[group]) {
+      if (!item.id || ids.has(item.id)) errors.push(`Invalid or duplicate background ID: ${item.id}`);
+      ids.add(item.id);
+      for (const field of required) {
+        if (typeof item[field] !== 'string' || !item[field].trim()) errors.push(`${item.id}.${field} is required`);
+      }
+      if (item.contributions && (!Array.isArray(item.contributions) || item.contributions.some(value => typeof value !== 'string' || !value.trim()))) {
+        errors.push(`${item.id}.contributions must contain nonempty text`);
+      }
+    }
+  }
+  return errors;
+}

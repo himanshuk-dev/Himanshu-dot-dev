@@ -9,6 +9,7 @@ import StorySection from './sections/StorySection';
 import CredibilitySection from './sections/CredibilitySection';
 import WorkSection from './sections/WorkSection';
 import LeadershipSection from './sections/LeadershipSection';
+import EarlierExperienceSection from './sections/EarlierExperienceSection';
 import ContactSection from './sections/ContactSection';
 
 const featuredProjects = featuredProjectKeys.map(id => projectCatalog.find(project => project.id === id));
@@ -24,6 +25,7 @@ export default function V1Page() {
         <WorkSection featuredProjects={featuredProjects} additionalProjects={additionalProjects} />
         <CompetenciesSection />
         <CredibilitySection timelineHighlights={timelineHighlights} />
+        <EarlierExperienceSection />
         <LeadershipSection />
         <StorySection storyBeats={storyBeats} storyTldr={storyTldr} />
         <ContactSection />

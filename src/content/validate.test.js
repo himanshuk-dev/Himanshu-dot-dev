@@ -1,6 +1,7 @@
 import { profile, competencies } from './profile';
 import projects from '../project/projectData';
-import { validatePublicContent, validateCatalog } from './validate';
+import { validatePublicContent, validateCatalog, validateBackground } from './validate';
+import background from './background.json';
 import summaries from './projectSummaries.json';
 import experience from './experience.json';
 import { featuredProjectKeys } from './portfolio';
@@ -50,4 +51,16 @@ test('changing an employment fact propagates into retrieval without editing cura
   const records = buildPublicRecords({ profile, competencies, summaries, knowledge, experience: changed });
   expect(records.find(record => record.id === 'beyondsnack').answer.intro).toMatch(/Synthetic fixture title/);
   expect(getProjectRecord('beyondsnack').role).toBe(experience.find(role => role.id === 'beyondsnack').role);
+});
+
+test('background records require complete periods and unique identities', () => {
+  expect(validateBackground(background)).toEqual([]);
+  const invalid = {
+    ...background,
+    education: [{ ...background.education[0], id: background.certifications[0].id, period: '' }],
+  };
+  expect(validateBackground(invalid)).toEqual(expect.arrayContaining([
+    'Invalid or duplicate background ID: aws-ai-practitioner',
+    'aws-ai-practitioner.period is required',
+  ]));
 });
