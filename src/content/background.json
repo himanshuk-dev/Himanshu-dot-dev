@@ -1,0 +1,97 @@
+{
+  "earlierExperience": [
+    {
+      "id": "concentrix",
+      "company": "Concentrix",
+      "role": "Technical Support Specialist / Team Lead",
+      "date": "March 2021 – November 2022",
+      "description": "Provided Tier-1 and Tier-2 technical support, troubleshooting network, system and software issues.",
+      "contributions": [
+        "Led a team of 10 IT support technicians during the final six months, supporting SLA compliance and issue resolution.",
+        "Created technical documentation, troubleshooting guides and incident reports."
+      ]
+    },
+    {
+      "id": "ethicalhat",
+      "company": "Ethicalhat Cyber Security Pvt. Ltd.",
+      "role": "Team Lead",
+      "date": "March 2018 – November 2018",
+      "description": "Managed infrastructure support and system administration, with incident escalation and technical process documentation."
+    },
+    {
+      "id": "ntt-data",
+      "company": "NTT Data GDS Pvt. Ltd.",
+      "role": "Senior Associate, System Administration / Team Lead",
+      "date": "February 2016 – February 2018",
+      "description": "Supported infrastructure monitoring, server maintenance, backups and patch management, alongside user access and deployment support."
+    },
+    {
+      "id": "genpact",
+      "company": "Genpact LLC",
+      "role": "Process Associate",
+      "date": "May 2014 – February 2016",
+      "description": "Provided helpdesk support for system access, connectivity and software issues, including network and VPN setup."
+    },
+    {
+      "id": "proval",
+      "company": "Proval Technologies Pvt. Ltd.",
+      "role": "Associate System Engineer",
+      "date": "January 2013 – March 2014",
+      "description": "Supported network administration, system monitoring and technical issue triage."
+    }
+  ],
+  "certifications": [
+    {
+      "id": "aws-ai-practitioner",
+      "name": "AWS Certified AI Practitioner",
+      "aliases": [
+        "aws ai practitioner",
+        "aws certification"
+      ]
+    },
+    {
+      "id": "itil-4-foundation",
+      "name": "ITIL 4 Foundation",
+      "aliases": [
+        "itil",
+        "itil 4",
+        "itil4",
+        "itil certification"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "mba",
+      "name": "Master of Business Administration",
+      "institution": "University Canada West",
+      "period": "January 2019 – July 2020"
+    },
+    {
+      "id": "btech",
+      "name": "Bachelor of Technology, Electronics and Communication Engineering",
+      "institution": "Maharshi Dayanand University",
+      "period": "August 2008 – September 2012"
+    }
+  ],
+  "training": [
+    {
+      "id": "udacity-agent-engineer",
+      "name": "AWS Agent Engineer Nanodegree",
+      "institution": "Udacity",
+      "period": "August 2026 – October 2026"
+    },
+    {
+      "id": "springboard-software-engineering",
+      "name": "Software Engineering Career Track",
+      "institution": "Springboard",
+      "period": "November 2022 – October 2023"
+    },
+    {
+      "id": "linkedin-front-end",
+      "name": "Front-End Development",
+      "institution": "LinkedIn Learning",
+      "period": "August 2021 – November 2021"
+    }
+  ]
+}

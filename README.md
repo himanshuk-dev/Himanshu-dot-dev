@@ -11,7 +11,7 @@ experience, and a read-only assistant grounded in published evidence.
 
 - Three featured engineering case studies, with more projects available through filters and an expandable collection.
 - Case studies covering problems, design decisions, outcomes, diagrams, and responsive demo videos.
-- Evidence-linked competencies, an experience timeline, and a printable résumé.
+- Evidence-linked competencies, current and earlier IT experience, education, certifications, and a printable résumé.
 - Light and dark themes, keyboard navigation, reduced-motion support, and an optional torch cursor.
 - Browser-only evidence search with source links and bounded follow-up context.
 - Optional WebLLM inference in a Web Worker, enabled explicitly by the visitor.
@@ -81,7 +81,7 @@ studies, résumé content, metadata, and assistant evidence.
 ## Customize a fork
 
 1. Replace identity, contact links, and competencies in `src/content/profile.json`.
-2. Update `experience.json`, `professionalImpact.json`, `portfolio.js`, and
+2. Update `experience.json`, `background.json`, `professionalImpact.json`, `portfolio.js`, and
    `leadership.js` under `src/content/` for your own background and featured work.
 3. Update `projectSummaries.json`, the detailed records in
    `src/project/projectData/`, and their registry and thumbnail mappings.

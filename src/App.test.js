@@ -122,6 +122,7 @@ test('reserved object names are treated as missing projects', async () => {
 test('resume page uses the current shared professional content', async () =>{
  window.history.replaceState({}, '', '/v1/resume');await renderPortfolio();
  expect(screen.getByRole('heading',{name:'Software Engineer · Shared Services Canada'})).toBeInTheDocument();
+ expect(screen.getByText('10+ years across IT, with 5+ years progressing through software development study, hands-on projects and professional engineering roles since 2021.')).toBeVisible();
  expect(screen.getByRole('button',{name:'Print or save as PDF'})).toBeInTheDocument();
  expect(document.title).toBe('Resume | Himanshu Kumar');
 });
@@ -150,4 +151,44 @@ test('the card CTA, image and heading belong to one navigable link', async () =>
  expect(card.querySelector('a')).toBeNull();
  fireEvent.click(within(card).getByText(/Explore case study/));
  expect(await screen.findByRole('heading', { level: 1, name: /Beyond Snack/ })).toBeInTheDocument();
+});
+
+test('earlier IT experience preserves leadership scope and About includes qualifications', async () => {
+ await renderPortfolio();
+ const earlier = screen.getByRole('region', { name: 'Earlier IT experience' });
+ expect(within(earlier).getByRole('heading', { name: 'Concentrix' })).toBeInTheDocument();
+ expect(within(earlier).getByText(/10 IT support technicians during the final six months/)).toBeInTheDocument();
+ for (const company of ['NTT Data GDS Pvt. Ltd.', 'Ethicalhat Cyber Security Pvt. Ltd.', 'Genpact LLC', 'Proval Technologies Pvt. Ltd.']) {
+   expect(within(earlier).getByRole('heading', { name: company })).toBeInTheDocument();
+ }
+ const about = screen.getByRole('region', { name: 'Background & approach' });
+ expect(within(about).getByText('AWS Certified AI Practitioner')).toBeVisible();
+ expect(within(about).getByText('ITIL 4 Foundation')).toBeVisible();
+ expect(within(about).getByText('University Canada West')).toBeVisible();
+ expect(within(about).getByText('Maharshi Dayanand University')).toBeVisible();
+ expect(within(about).getByText('AWS Agent Engineer Nanodegree')).toBeVisible();
+});
+
+test('logo returns to the page start even when the top hash is already active', async () => {
+ window.history.replaceState({}, '', '/v1#page-top');
+ await renderPortfolio();
+ window.scrollTo.mockClear();
+ const logo = screen.getByRole('link', { name: 'Himanshu Kumar home' });
+ expect(logo).toHaveAttribute('href', '/v1#page-top');
+ fireEvent.click(logo);
+ await waitFor(() => expect(window.scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0, left: 0 })));
+ window.scrollTo.mockClear();
+ fireEvent.click(logo);
+ await waitFor(() => expect(window.scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0, left: 0 })));
+});
+
+test('printable resume shares earlier experience, education and certifications', async () => {
+ window.history.replaceState({}, '', '/v1/resume');
+ await renderPortfolio();
+ expect(screen.getByRole('heading', { name: 'Certifications' })).toBeInTheDocument();
+ const qualifications = document.querySelector('.resume-page .background-qualifications');
+ expect(within(qualifications).getAllByRole('heading', { level: 2 }).map(heading => heading.textContent)).toEqual(['Professional training', 'Education', 'Certifications']);
+ expect(screen.getByText('ITIL 4 Foundation')).toBeInTheDocument();
+ expect(screen.getByText('University Canada West')).toBeInTheDocument();
+ expect(screen.getByText(/10 IT support technicians during the final six months/)).toBeInTheDocument();
 });

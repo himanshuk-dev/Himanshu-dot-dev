@@ -144,6 +144,11 @@ async function connect(url) {
     assert.equal(await evaluate("document.querySelectorAll('.assistant-reply').length"), 0);
     await navigate('/v1/resume/', 'Himanshu Kumar');
     assert(await evaluate("[...document.querySelectorAll('button')].some(b=>b.textContent==='Print or save as PDF')"));
+    await send('Emulation.setEmulatedMedia', { media: 'print' });
+    const printedQualifications = await evaluate("[...document.querySelectorAll('.resume-page .qualification-group')].map(group => ({title:group.querySelector('h2').textContent,top:group.getBoundingClientRect().top}))");
+    assert.deepEqual(printedQualifications.map(group => group.title), ['Professional training', 'Education', 'Certifications']);
+    assert(printedQualifications.every((group, index) => index === 0 || group.top > printedQualifications[index - 1].top), 'Printed qualifications must flow in the requested order');
+    await send('Emulation.setEmulatedMedia', { media: '' });
     await navigate('/v0/projects/ctxsplice/', projects.ctxsplice.projectName);
     console.log('PASS: direct URLs, prefixed internal project link, résumé, legacy project and no-download assistant');
 
@@ -179,6 +184,32 @@ async function connect(url) {
     }
     await send('Network.setBlockedURLs', { urls: [] });
     console.log('PASS: all eight demo players fill their 16:9 frames through four viewport sizes in v1 and v0');
+
+    await navigate('/v1/');
+    assert(await evaluate("document.querySelector('#v1-earlier-experience').textContent.includes('final six months')"));
+    assert(await evaluate("document.querySelector('#v1-story').textContent.includes('AWS Certified AI Practitioner') && document.querySelector('#v1-story').textContent.includes('ITIL 4 Foundation')"));
+    assert(await evaluate("document.querySelector('#v1-story').textContent.includes('University Canada West') && document.querySelector('#v1-story').textContent.includes('Maharshi Dayanand University')"));
+    for (const width of [390, 1440]) {
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
+      for (const reduced of [false, true]) {
+        await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: reduced ? 'reduce' : 'no-preference' }] });
+        await evaluate("window.scrollTo({top:document.querySelector('#v1-contact').offsetTop,behavior:'instant'})");
+        await waitFor(() => evaluate("Boolean(document.querySelector('.back-to-top'))"), 'back-to-top visibility');
+        await click('.back-to-top');
+        await waitFor(() => evaluate("scrollY < 2 && document.activeElement.id === 'page-top'"), 'back-to-top scroll and keyboard focus');
+      }
+    }
+    await send('Emulation.setEmulatedMedia', { features: [] });
+    // Repeated logo clicks must still work when the URL already ends in #page-top.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      await evaluate("window.scrollTo({top:document.querySelector('#v1-contact').offsetTop,behavior:'instant'})");
+      await click('.v1-nav-left a');
+      await waitFor(() => evaluate("scrollY < 2 && location.hash === '#page-top'"), 'repeated logo return to top');
+    }
+    await navigate('/v1/projects/beyondsnack/', projects.beyondsnack.projectName);
+    await click('.v1-nav-left a');
+    await waitFor(() => evaluate("Boolean(document.querySelector('#portfolio-main')) && scrollY < 2"), 'project logo return to homepage top');
+    console.log('PASS: earlier experience, qualifications, back-to-top, reduced motion and repeated logo navigation');
 
     for (const width of [320, 390, 768, 1024, 1440]) {
       await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });

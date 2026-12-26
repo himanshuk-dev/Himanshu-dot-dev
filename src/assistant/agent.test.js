@@ -31,7 +31,7 @@ test('reasoning delimiters and partial reasoning never enter visible streaming t
 test('role comparison retains documented skills and does not invent certifications',()=>{
  const answer=compareRoleEvidence('React, Node.js, PostgreSQL, Kubernetes certification');
  expect(answer).toMatch(/React, Node.js, PostgreSQL:/);expect(answer).toMatch(/meal-planning workflows/);
- expect(answer).toMatch(/don’t have published evidence for Kubernetes, Certifications/);expect(answer).toMatch(/not a hiring recommendation/);
+ expect(answer).toMatch(/don’t have published evidence for Kubernetes/);expect(answer).toMatch(/not a hiring recommendation/);
 });
 
 test('common discovery questions return meaningful evidence without a model',()=>{
@@ -188,4 +188,29 @@ test('approved survey findings remain respondent feedback and a proposed pilot',
  expect(result.answer).toMatch(/94%/);expect(result.answer).toMatch(/4.82 out of 5/);
  expect(result.answer).toMatch(/53% \/ 41% \/ 29%/);expect(result.answer).toMatch(/76%/);
  expect(result.answer).toMatch(/not evidence that it was implemented/);
+});
+
+test('published certifications are discoverable without inventing other credentials', async () => {
+ const result = await ask('What certifications does he have?');
+ expect(result.answer).toMatch(/AWS Certified AI Practitioner/);
+ expect(result.answer).toMatch(/ITIL 4 Foundation/);
+ expect(result.sources.map(source => source.id)).toEqual(['certifications']);
+ expect(searchPublicEvidence('Kubernetes certification')).toEqual([]);
+ const comparison = compareRoleEvidence('AWS AI Practitioner, ITIL 4 Foundation, Kubernetes');
+ expect(comparison).toMatch(/AWS Certified AI Practitioner/);
+ expect(comparison).toMatch(/ITIL 4 Foundation/);
+ expect(comparison).toMatch(/don’t have published evidence for Kubernetes/);
+});
+
+test('earlier experience answers retain the six-month Concentrix leadership scope', async () => {
+ const result = await ask('Tell me about Concentrix');
+ expect(result.answer).toMatch(/March 2021 – November 2022/);
+ expect(result.answer).toMatch(/10 IT support technicians during the final six months/);
+ expect(result.answer).not.toMatch(/30%/);
+ expect(result.sources.map(source => source.id)).toEqual(['concentrix']);
+ const education = await ask('What is his education?');
+ expect(education.answer).toMatch(/University Canada West/);
+ expect(education.answer).toMatch(/Maharshi Dayanand University/);
+ const training = await ask('What did he study at Udacity?');
+ expect(training.answer).toMatch(/AWS Agent Engineer Nanodegree/);
 });

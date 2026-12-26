@@ -1,14 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router';
 import V1Nav from './V1Nav';
-import { profile, competencies } from '../content/profile';
+import { profile, competencies, earlierExperience } from '../content/profile';
 import { timelineHighlights, featuredProjectKeys } from '../content/portfolio';
 import { leadership } from '../content/leadership';
-import knowledge from '../content/knowledge.json';
+import Qualifications from './Qualifications';
 import { getProjectRecord } from '../content/projects';
 import './resumePage.css';
 
-const education = knowledge.find(item => item.id === 'education');
 const selectedProjects = featuredProjectKeys.map(getProjectRecord);
 
 export default function ResumePage() {
@@ -24,6 +23,7 @@ export default function ResumePage() {
         <header>
           <p className="v1-eyebrow">{profile.designation} · {profile.location}</p>
           <h1>{profile.name}</h1>
+          <p><strong>{profile.experienceSummary}</strong></p>
           <p>{profile.summary}</p>
           <p><a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a> · <a href={profile.contact.linkedin}>LinkedIn</a> · <a href={profile.contact.github}>GitHub</a> · <a href="https://himanshu.dev">himanshu.dev</a></p>
         </header>
@@ -42,6 +42,17 @@ export default function ResumePage() {
           ))}
         </section>
         <section>
+          <h2>Earlier IT experience</h2>
+          {earlierExperience.map(item => (
+            <article key={item.id}>
+              <h3>{item.role} · {item.company}</h3>
+              <p className="resume-date">{item.date}</p>
+              <p>{item.description}</p>
+              {item.contributions && <ul>{item.contributions.map(contribution => <li key={contribution}>{contribution}</li>)}</ul>}
+            </article>
+          ))}
+        </section>
+        <section>
           <h2>Technical leadership</h2>
           <ul>{leadership.slice(0, 3).map(item => <li key={item.title}><strong>{item.title}:</strong> {item.description}</li>)}</ul>
         </section>
@@ -54,7 +65,7 @@ export default function ResumePage() {
             </article>
           ))}
         </section>
-        {education && <section><h2>Education and learning</h2><p>{education.text}</p></section>}
+        <Qualifications headingLevel={2} trainingFirst />
       </main>
     </div>
   );

@@ -9,8 +9,8 @@ const Navbar = ({ handleContactClick }) => {
   return (
     <nav className="navbar">
       <div className="navbar-left">
-        <Link to={withV1BasePath("/")}>
-          <img src={Logo} alt="LinkedIn" />
+        <Link to={`${withV1BasePath("/")}#page-top`} aria-label="Himanshu Kumar home">
+          <img src={Logo} alt="Himanshu Kumar" />
         </Link>
       </div>
       <div className="navbar-right">

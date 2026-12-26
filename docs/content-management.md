@@ -7,6 +7,7 @@ Paths below are relative to `src/content/` unless noted.
 | Source | Responsibility |
 | --- | --- |
 | `profile.json`, exposed through `profile.js` | Identity, contact links, résumé reference, and evidence-linked competencies. |
+| `background.json`, exposed through `profile.js` | Earlier IT roles, certifications, degrees, and professional training; shared by About, the résumé, and retrieval. |
 | `experience.json` | Stable employment IDs, titles, dates, descriptions, and timeline highlights. Shared by both UI versions, the résumé, and retrieval. |
 | `projectSummaries.json` | Stable project IDs, titles, summaries, stacks, tracks, outcomes, and decision summaries. |
 | `projects.js` | Resolves `experienceId` references so a project derives its employment title and dates. |

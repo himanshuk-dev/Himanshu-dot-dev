@@ -3,7 +3,7 @@
     "id": "experience",
     "title": "Professional experience",
     "url": "/v1#v1-timeline",
-    "text": "His background spans full-stack applications, React, Django, PostgreSQL, AI-enabled and rule-based systems, mentoring and delivery coordination. He has 3+ years of software engineering experience and approximately eight years of prior IT operations and support.",
+    "text": "His background spans full-stack applications, React, Django, PostgreSQL, AI-enabled and rule-based systems, mentoring and delivery coordination. His earlier career includes enterprise IT operations and technical support.",
     "aliases": [
       "shared services canada",
       "ssc",
@@ -115,8 +115,7 @@
   {
     "id": "education",
     "title": "Education and learning",
-    "url": "/v1#v1-story",
-    "text": "Himanshu holds an MBA from University Canada West and a B.Tech in Electronics and Communication Engineering from Maharshi Dayanand University, as listed in his existing public résumé. He completed the one-year Full Stack Software Engineering program at Springboard, November 2022–October 2023, and the LinkedIn Learning Front-End Web Development program in November 2021.",
+    "url": "/v1#v1-education",
     "aliases": [
       "education",
       "degree",
@@ -124,11 +123,7 @@
       "studied",
       "university",
       "learning"
-    ],
-    "answer": {
-      "intro": "Himanshu holds an MBA from University Canada West and a B.Tech in Electronics and Communication Engineering from Maharshi Dayanand University.",
-      "contribution": "He also completed Springboard’s one-year Full Stack Software Engineering program in 2022–2023 and LinkedIn Learning’s Front-End Web Development program in 2021."
-    }
+    ]
   },
   {
     "id": "positioning",
